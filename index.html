@@ -155,7 +155,14 @@ footer{padding:2rem;text-align:center;font-size:13px;color:var(--muted);font-fam
 /* Portfolio layout */
 .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .project-card{display:flex;flex-direction:column;padding:clamp(1.25rem,3vw,2rem);border-radius:1rem}
-.project-card:nth-child(1),.project-card:nth-child(4){border-top:3px solid var(--accent)}
+.project-card:nth-child(2),.project-card:nth-child(5),.project-card-featured{border-top:3px solid var(--accent)}
+.project-card.project-card-featured{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.25rem;align-items:center}
+.project-card-featured .project-name{font-size:clamp(1.25rem,3vw,1.75rem)}
+.project-figure{margin:0 0 1rem}
+.project-figure img{display:block;width:100%;height:auto;border-radius:.65rem;border:1px solid var(--border)}
+.project-figure figcaption{margin-top:.45rem;color:var(--muted);font-size:.875rem}
+.project-card-featured .project-figure{margin:0}
+.project-result{align-self:flex-start;margin-bottom:.75rem;padding:.4rem .75rem;border-radius:6px;background:var(--accent-light);color:var(--accent);font-size:.9375rem}
 .project-header{flex-wrap:wrap;gap:.5rem 1rem}
 .project-name{font-size:1.25rem;overflow-wrap:anywhere}
 .project-desc{font-size:.94rem}
@@ -173,6 +180,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .avatar-ring{width:7rem;margin:8px}
   .hero-name br{display:none}
   .projects-grid,.skills-grid,.certs-grid,.about-grid,.contact-wrap,.experience-item{grid-template-columns:minmax(0,1fr)}
+  .project-card.project-card-featured{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -210,8 +218,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <p class="hero-desc">Desenvolvedor Full Stack com experiência em React, Node.js, Express, PostgreSQL e Python. Também trabalho com C# e ASP.NET Core.</p>
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-primary">Ver projetos</a>
-        <a href="#contact" class="btn btn-outline">Entre em contato</a>
-        <a href="#certs" class="btn btn-outline">🎓 Ver certificados</a>
+        <a href="assets/curriculo-vinicius-almeida.pdf" class="btn btn-outline" download>Baixar currículo</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -226,6 +233,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <p class="sec-label">Portfólio</p>
     <h2 class="sec-title">Projetos no GitHub</h2>
     <div class="projects-grid">
+      <div class="project-card project-card-featured">
+        <div>
+          <div class="project-header">
+            <p class="project-name">Backup Restore Checker</p>
+            <a class="project-link" href="https://github.com/vinexfg/Backup-Restore-Checker" target="_blank" rel="noopener">Ver no GitHub</a>
+          </div>
+          <p class="project-desc">Desenvolvi uma ferramenta que restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes após a restauração. Criei um painel para acompanhar a execução e a duração de cada etapa e validei o fluxo no GitHub Actions.</p>
+          <div class="project-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">PowerShell</span>
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+        </div>
+        <figure class="project-figure">
+          <img src="assets/backup-restore-checker.png" alt="Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes." width="1200" height="675">
+          <figcaption>Fluxo de restauração e verificação</figcaption>
+        </figure>
+      </div>
       <div class="project-card">
         <div class="project-header">
           <p class="project-name">DenteFácil</p>
@@ -273,9 +301,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="project-card">
         <div class="project-header">
           <p class="project-name">CantinaGO</p>
-          <a class="project-link" href="https://github.com/Rodrygo88/cantina_go" target="_blank">↗ ver repo</a>
+          <a class="project-link" href="https://github.com/Rodrygo88/cantina_go" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
-        <p class="project-desc">Plataforma full stack de pedidos para cantina escolar. Clean Architecture com 175 testes unitários, CI/CD via GitHub Actions, notificações em tempo real com SSE e deploy automático no Render + Vercel.</p>
+        <p class="project-result"><strong>30,2% de aumento na velocidade de atendimento</strong></p>
+        <p class="project-desc">Sistema full stack de pedidos para cantina escolar desenvolvido em equipe. Clean Architecture com 175 testes unitários, CI/CD via GitHub Actions, notificações em tempo real com SSE e deploy automático no Render + Vercel.</p>
         <div class="project-tags">
           <span class="tag">Node.js</span>
           <span class="tag">Express</span>
@@ -291,24 +320,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <div class="project-card">
         <div class="project-header">
-          <p class="project-name">Backup Restore Checker</p>
-          <a class="project-link" href="https://github.com/vinexfg/Backup-Restore-Checker" target="_blank" rel="noopener">Ver no GitHub</a>
-        </div>
-        <p class="project-desc">Desenvolvi uma ferramenta que restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes após a restauração. Criei um painel para acompanhar a execução e a duração de cada etapa e validei o fluxo no GitHub Actions.</p>
-        <div class="project-tags">
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">PowerShell</span>
-          <span class="tag">React</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-header">
           <p class="project-name">Machine Airsoft</p>
+          <a class="project-link" href="https://github.com/Matheuslemos1188/projeto_wendell" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
-        <p class="project-desc">Desenvolvi um aplicativo desktop portátil para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. Usei PostgreSQL embarcado para preservar os dados entre sessões e validei o bloqueio de operações com saldo insuficiente.</p>
+        <p class="project-desc">Desenvolvi um piloto desktop portátil para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. O aplicativo <strong>bloqueia baixas quando o saldo é insuficiente</strong> e usa PostgreSQL embarcado para preservar os dados entre sessões.</p>
+        <figure class="project-figure">
+          <img src="assets/machine-airsoft.png" alt="Diagrama de entrada de compras, validação do saldo antes da baixa e registro de ordens de manutenção." width="1200" height="675" loading="lazy">
+          <figcaption>Fluxo de estoque e manutenção</figcaption>
+        </figure>
         <div class="project-tags">
           <span class="tag">Windows</span>
           <span class="tag">Node.js (API local)</span>

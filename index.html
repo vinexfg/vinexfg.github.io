@@ -162,6 +162,13 @@ footer{padding:2rem;text-align:center;font-size:13px;color:var(--muted);font-fam
 .project-figure img{display:block;width:100%;height:auto;border-radius:.65rem;border:1px solid var(--border)}
 .project-figure figcaption{margin-top:.45rem;color:var(--muted);font-size:.875rem}
 .project-card-featured .project-figure{margin:0}
+.project-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.project-image-link{display:block;color:var(--accent);text-underline-offset:.2em}
+.project-image-link span{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+.image-dialog{position:fixed;inset:0;margin:auto;width:min(96vw,90rem);max-width:none;max-height:94dvh;padding:clamp(.65rem,2vw,1.25rem);border:1px solid var(--border);border-radius:1rem;background:var(--surface);color:var(--text);overflow:auto}
+.image-dialog::backdrop{background:rgba(0,0,0,.82)}
+.image-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
+.image-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 7rem);margin:0 auto;object-fit:contain}
 .project-result{align-self:flex-start;margin-bottom:.75rem;padding:.4rem .75rem;border-radius:6px;background:var(--accent-light);color:var(--accent);font-size:.9375rem}
 .project-header{flex-wrap:wrap;gap:.5rem 1rem}
 .project-name{font-size:1.25rem;overflow-wrap:anywhere}
@@ -181,6 +188,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .hero-name br{display:none}
   .projects-grid,.skills-grid,.certs-grid,.about-grid,.contact-wrap,.experience-item{grid-template-columns:minmax(0,1fr)}
   .project-card.project-card-featured{grid-template-columns:minmax(0,1fr)}
+  .project-gallery{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -250,7 +258,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           </div>
         </div>
         <figure class="project-figure">
-          <img src="assets/backup-restore-checker.png" alt="Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes." width="1200" height="675">
+          <a class="project-image-link" href="assets/backup-restore-checker.png" aria-haspopup="dialog" aria-label="Ampliar imagem: fluxo de restauração e verificação">
+            <img src="assets/backup-restore-checker.png" alt="Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes." width="1200" height="675">
+            <span>Ampliar imagem</span>
+          </a>
           <figcaption>Fluxo de restauração e verificação</figcaption>
         </figure>
       </div>
@@ -263,6 +274,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           </div>
         </div>
         <p class="project-desc">Sistema full stack de gestão para clínica odontológica com autenticação JWT, controle de usuários, geração de relatórios e deploy no Railway.</p>
+        <figure class="project-figure">
+          <a class="project-image-link" href="assets/dentefacil-gestao.png" aria-haspopup="dialog" aria-label="Ampliar imagem: painel de gestão do DenteFácil">
+            <img src="assets/dentefacil-gestao.png" alt="Painel de gestão do DenteFácil com indicadores de pacientes, consultas do dia e cadastros recentes de exemplo." width="1440" height="1120" loading="lazy">
+            <span>Ampliar imagem</span>
+          </a>
+          <figcaption>Painel de gestão com dados fictícios</figcaption>
+        </figure>
         <div class="project-tags">
           <span class="tag">React</span>
           <span class="tag">Node.js</span>
@@ -323,6 +341,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <p class="project-name">Machine Airsoft</p>
         </div>
         <p class="project-desc">Desenvolvi um piloto desktop para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. O sistema usa uma API local em Node.js e PostgreSQL embarcado e <strong>bloqueia baixas quando o saldo é insuficiente.</strong></p>
+        <div class="project-gallery">
+          <figure class="project-figure">
+            <a class="project-image-link" href="assets/machine-airsoft-estoque.png" aria-haspopup="dialog" aria-label="Ampliar imagem: estoque do Machine Airsoft">
+              <img src="assets/machine-airsoft-estoque.png" alt="Tela de peças e estoque com saldos, quantidades mínimas e indicação de estoque baixo." width="1280" height="850" loading="lazy">
+              <span>Ampliar imagem</span>
+            </a>
+            <figcaption>Estoque</figcaption>
+          </figure>
+          <figure class="project-figure">
+            <a class="project-image-link" href="assets/machine-airsoft-manutencoes.png" aria-haspopup="dialog" aria-label="Ampliar imagem: ordens de manutenção do Machine Airsoft">
+              <img src="assets/machine-airsoft-manutencoes.png" alt="Tela de ordens de manutenção com responsáveis, status e custos das peças." width="1280" height="850" loading="lazy">
+              <span>Ampliar imagem</span>
+            </a>
+            <figcaption>Ordens de manutenção</figcaption>
+          </figure>
+        </div>
         <div class="project-tags">
           <span class="tag">Windows</span>
           <span class="tag">Node.js (API local)</span>
@@ -621,11 +655,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 </main>
 
+<dialog class="image-dialog" id="projectImageDialog" aria-labelledby="projectImageTitle">
+  <div class="image-dialog-header">
+    <h2 class="project-name" id="projectImageTitle"></h2>
+    <form method="dialog">
+      <button class="btn btn-outline" autofocus>Fechar</button>
+    </form>
+  </div>
+  <img alt="">
+</dialog>
+
 <footer>
   <p>© 2026 · vinexfg · Feito com HTML, CSS & JS</p>
 </footer>
 
 <script>
+const projectImageDialog = document.getElementById('projectImageDialog');
+const projectImage = projectImageDialog.querySelector('img');
+const projectImageTitle = document.getElementById('projectImageTitle');
+
+document.querySelectorAll('.project-image-link').forEach(link => {
+  link.addEventListener('click', event => {
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const thumbnail = link.querySelector('img');
+    projectImage.src = link.href;
+    projectImage.alt = thumbnail.alt;
+    projectImageTitle.textContent = link.parentElement.querySelector('figcaption').textContent;
+    projectImageDialog.showModal();
+  });
+});
+
 // Dark mode
 const themeBtn = document.getElementById('themeBtn');
 const root = document.documentElement;

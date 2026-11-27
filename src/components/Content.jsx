@@ -208,6 +208,14 @@ export function About() {
               <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}><span style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span> Arquitetura Limpa — Robert C. Martin</li>
               <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}><span style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span> Refatoração com CSS — Enduring CSS</li>
               <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}><span style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span> Aprendendo SQL — Alan Beaulieu</li>
+              <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}>
+                <span aria-hidden="true" style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span>
+                <span><a href="https://www.oreilly.com/library/view/aprende-a-utilizar/9798341641600/" target="_blank" rel="noopener" style={{ color: "inherit" }}>Aprendendo Domain-Driven Design (DDD)</a> — Vlad Khononov</span>
+              </li>
+              <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}>
+                <span aria-hidden="true" style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span>
+                <span><a href="https://www.oreilly.com/library/view/fundamentals-of-software-architecture/9781492043447/" target="_blank" rel="noopener" style={{ color: "inherit" }}>Fundamentos da Arquitetura de Software</a> — Mark Richards e Neal Ford</span>
+              </li>
             </ul>
           </div>
           <div className="about-stats">

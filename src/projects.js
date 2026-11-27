@@ -1,7 +1,7 @@
 export const projects = [
   {
     "name": "Backup Restore Checker",
-    "description": "Desenvolvi uma ferramenta que restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes após a restauração. Criei um painel para acompanhar a execução e a duração de cada etapa e validei o fluxo no GitHub Actions.",
+    "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
     "links": [
       {
         "href": "https://github.com/vinexfg/Backup-Restore-Checker",
@@ -104,7 +104,16 @@ export const projects = [
       "CI/CD",
       "SSE"
     ],
-    "result": "30,2% de aumento na velocidade de atendimento"
+    "result": "30,2% de aumento na velocidade de atendimento",
+    "images": [
+      {
+        "src": "/assets/cantinago-cardapio.png",
+        "alt": "Cardápio do CantinaGO com seleção de cantina, produtos e preços de exemplo.",
+        "width": 760,
+        "height": 560,
+        "caption": "Cardápio do CantinaGO com dados fictícios"
+      }
+    ]
   },
   {
     "name": "Machine Airsoft",

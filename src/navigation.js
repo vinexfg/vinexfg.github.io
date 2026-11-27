@@ -1,11 +1,11 @@
 export const sections = [
   {
-    "href": "#about",
-    "label": "Sobre mim"
-  },
-  {
     "href": "#projects",
     "label": "Projetos"
+  },
+  {
+    "href": "#about",
+    "label": "Sobre mim"
   },
   {
     "href": "#skills",

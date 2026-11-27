@@ -14,8 +14,8 @@ function App() {
       <Navigation />
       <main>
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Skills />
         <Experience />
         <Certificates />

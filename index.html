@@ -61,6 +61,8 @@ section:last-child{border-bottom:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;font-family:inherit}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:#145a3d;transform:translateY(-1px)}
+[data-theme="dark"] .btn-primary{color:#102c24}
+[data-theme="dark"] .btn-primary:hover{background:#a3e4b9}
 .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
 .hero-name strong{color:#a3e4b9}
@@ -109,13 +111,13 @@ section:last-child{border-bottom:none}
 .cert-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .cert-icon{width:44px;height:44px;border-radius:8px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .cert-body{flex:1}
-.cert-name{font-weight:500;font-size:15px;margin-bottom:4px}
-.cert-issuer{font-size:13px;color:var(--muted);margin-bottom:8px}
+.cert-name{font-weight:500;font-size:1rem;margin-bottom:4px}
+.cert-issuer{font-size:.875rem;color:var(--muted);margin-bottom:8px}
 .cert-badge{font-family:'DM Mono',monospace;font-size:11px;background:var(--accent-light);color:var(--accent);padding:3px 10px;border-radius:4px;display:inline-block}
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:15px}
+.about-text p{color:var(--muted);line-height:1.75;margin-bottom:1rem;font-size:1rem}
 .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center}
 .stat-num{font-size:2rem;font-weight:300;color:var(--accent);font-family:'DM Mono',monospace;display:block}
@@ -169,7 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <nav>
   <div class="nav-inner">
     <a class="nav-logo" href="#">vinexfg</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#projects">Projetos</a></li>
       <li><a href="#skills">Habilidades</a></li>
       <li><a href="#experience">Experiência</a></li>
@@ -177,7 +179,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <li><a href="#about">Sobre</a></li>
       <li><a href="#contact">Contato</a></li>
     </ul>
-    <button class="theme-btn" id="themeBtn" aria-label="Alternar modo escuro">🌙</button>
+    <div class="nav-actions">
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Modo escuro" aria-pressed="false">🌙</button>
+    </div>
   </div>
 </nav>
 
@@ -187,18 +192,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <section id="hero">
     <div>
       <p class="hero-tag">Disponível para oportunidades</p>
-      <h1 class="hero-name">Vinicius<br><strong>Almeida</strong></h1>
+      <h1 class="hero-name">Vinicius<br> <strong>Almeida</strong></h1>
       <p class="hero-desc">Desenvolvedor Full Stack com experiência em React, Node.js, Express, PostgreSQL e Python. Também trabalho com C# e ASP.NET Core.</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-outline">Entre em contato</a>
         <a href="#projects" class="btn btn-primary">Ver projetos</a>
+        <a href="#contact" class="btn btn-outline">Entre em contato</a>
         <a href="#certs" class="btn btn-outline">🎓 Ver certificados</a>
       </div>
     </div>
     <div class="hero-visual">
       <div class="avatar-ring">
         <img class="avatar-photo" src="https://github.com/vinexfg.png?size=360" alt="Foto de Vinicius Almeida" width="180" height="180"/>
-        <div class="status-dot" title="Disponível"></div>
       </div>
     </div>
   </section>
@@ -340,18 +344,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <!-- EXPERIENCE -->
   <section id="experience">
     <h2 class="sec-title">Experiência profissional</h2>
-    <div class="skills-grid">
-      <article class="skill-card">
-        <h3 class="skill-name">LacPoint</h3>
-        <p>Estagiário em Desenvolvimento Full Stack</p>
-        <p class="cert-issuer">2025 · 6 meses</p>
-        <p class="skill-desc">Desenvolvi interfaces, implementei operações de CRUD e criei gráficos com dados do banco.</p>
+    <div class="experience-list">
+      <article class="experience-item">
+        <header>
+          <h3>LacPoint</h3>
+          <p class="experience-period">2025 · 6 meses</p>
+        </header>
+        <div>
+          <p class="experience-role">Estagiário em Desenvolvimento Full Stack</p>
+          <p class="skill-desc">Desenvolvi interfaces, implementei operações de CRUD e criei gráficos com dados do banco.</p>
+        </div>
       </article>
-      <article class="skill-card">
-        <h3 class="skill-name">Teleperformance (TP)</h3>
-        <p>Expert em Atendimento ao Cliente</p>
-        <p class="cert-issuer">out. 2024 a mar. 2025</p>
-        <p class="skill-desc">Atendimento e suporte a clientes, com esclarecimento de dúvidas e auxílio na resolução de solicitações.</p>
+      <article class="experience-item">
+        <header>
+          <h3>Teleperformance (TP)</h3>
+          <p class="experience-period">out. 2024 a mar. 2025</p>
+        </header>
+        <div>
+          <p class="experience-role">Expert em Atendimento ao Cliente</p>
+          <p class="skill-desc">Atendimento e suporte a clientes, com esclarecimento de dúvidas e auxílio na resolução de solicitações.</p>
+        </div>
       </article>
     </div>
   </section>
@@ -566,42 +578,34 @@ const root = document.documentElement;
 if(localStorage.getItem('theme') === 'dark'){
   root.dataset.theme = 'dark';
   themeBtn.textContent = '☀️';
+  themeBtn.setAttribute('aria-pressed', 'true');
 }
 themeBtn.addEventListener('click', () => {
   const dark = root.dataset.theme === 'dark';
   root.dataset.theme = dark ? '' : 'dark';
   themeBtn.textContent = dark ? '🌙' : '☀️';
+  themeBtn.setAttribute('aria-pressed', String(!dark));
   localStorage.setItem('theme', dark ? 'light' : 'dark');
 });
 
-// Animate skill bars on scroll
-const bars = document.querySelectorAll('.skill-bar');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.style.width = e.target.dataset.width + '%';
-    }
-  });
-}, {threshold: 0.3});
-bars.forEach(b => observer.observe(b));
+// Mobile navigation
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-// Animate cards on scroll
-const cards = document.querySelectorAll('.skill-card, .project-card, .stat-box');
-const cardObs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if(e.isIntersecting){
-      setTimeout(() => {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-      }, 60 * i);
-    }
-  });
-}, {threshold: 0.1});
-cards.forEach(c => {
-  c.style.opacity = '0';
-  c.style.transform = 'translateY(12px)';
-  c.style.transition = 'opacity 0.4s ease, transform 0.4s ease, border-color 0.2s';
-  cardObs.observe(c);
+function setMenuOpen(open){
+  navLinks.toggleAttribute('data-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+
+menuBtn.addEventListener('click', () => setMenuOpen(!navLinks.hasAttribute('data-open')));
+navLinks.addEventListener('click', event => {
+  if(event.target.closest('a')) setMenuOpen(false);
+});
+document.querySelector('nav').addEventListener('keydown', event => {
+  if(event.key === 'Escape' && navLinks.hasAttribute('data-open')){
+    setMenuOpen(false);
+    menuBtn.focus();
+  }
 });
 
 function handleForm(e){

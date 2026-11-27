@@ -202,7 +202,7 @@ export function About() {
         <h2 className="sec-title">Sobre mim</h2>
         <div className="about-grid">
           <div className="about-text">
-            <p>Desenvolvedor Full Stack com experiência em React, Node.js, Express, PostgreSQL e Python. Também trabalho com C# e ASP.NET Core. Desenvolvo aplicações do banco de dados à interface, com arquitetura em camadas, testes automatizados e integração contínua.</p>
+            <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>
             <p className="sec-label" style={{ marginTop: "1.5rem", marginBottom: "0.75rem" }}>Leituras técnicas</p>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
               <li style={{ fontSize: "14px", color: "var(--muted)", display: "flex", alignItems: "center", gap: "8px" }}><span style={{ color: "var(--accent)", fontFamily: "'DM Mono',monospace" }}>→</span> Arquitetura Limpa — Robert C. Martin</li>

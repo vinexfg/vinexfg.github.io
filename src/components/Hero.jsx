@@ -4,7 +4,7 @@ export function Hero() {
         <div>
           <p className="hero-tag">Disponível para oportunidades</p>
           <h1 className="hero-name">Vinicius<br /> <strong>Almeida</strong></h1>
-          <p className="hero-desc">Desenvolvedor Full Stack com experiência em React, Node.js, Express, PostgreSQL e Python. Também trabalho com C# e ASP.NET Core.</p>
+          <p className="hero-desc"><strong>Desenvolvedor Full Stack com foco em Node.js.</strong> Crio aplicações web com Express, PostgreSQL e React.</p>
           <div className="hero-ctas">
             <a href="#projects" className="btn btn-primary">Ver projetos</a>
             <a href="/assets/Curriculo_Vinicius_Almeida__.pdf" className="btn btn-outline" download>Baixar currículo</a>

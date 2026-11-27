@@ -52,7 +52,20 @@ section{padding:clamp(3rem,7vw,5rem) 0;border-bottom:1px solid var(--border);scr
 section:last-child{border-bottom:none}
 
 /* HERO */
-#hero{margin-top:clamp(1rem,4vw,3rem);padding:clamp(1.5rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,6vw,5rem);align-items:center;border:1px solid #2d5547;border-radius:clamp(1rem,3vw,2rem);background:radial-gradient(ellipse at 88% 20%,#245747,transparent 56%),#102c24;color:#f4faf5}
+#hero{
+  margin-top:clamp(1rem,4vw,3rem);padding:clamp(1.5rem,6vw,5rem);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,6vw,5rem);align-items:center;
+  border:1px solid #2d5547;border-radius:clamp(1rem,3vw,2rem);
+  background:#102c24 radial-gradient(ellipse at 78% 32%,#245747,transparent 58%) 72% 28% / 150% 132% no-repeat;
+  color:#f4faf5;
+}
+@media(prefers-reduced-motion:no-preference){
+  #hero{animation:hero-gradient 32s ease-in-out infinite}
+}
+@keyframes hero-gradient{
+  0%,100%{background-position:72% 28%}
+  50%{background-position:100% 70%}
+}
 .hero-tag{font-family:'DM Mono',monospace;font-size:12px;color:#a3e4b9;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
 .hero-name{font-size:clamp(2.75rem,7vw,5.75rem);font-weight:300;line-height:1;letter-spacing:-.055em;margin-bottom:1.25rem}
 .hero-name strong{font-weight:500}
@@ -68,7 +81,7 @@ section:last-child{border-bottom:none}
 .hero-name strong{color:#a3e4b9}
 #hero .btn-primary{background:#a3e4b9;color:#102c24}
 #hero .btn-primary:hover{background:#c2f1d0}
-#hero .btn-outline{color:#f4faf5;border-color:#6b8e80}
+#hero .btn-outline{color:#f4faf5;border-color:#a3e4b9}
 #hero .btn-outline:hover{background:#254b3e;border-color:#a3e4b9}
 #hero a:focus-visible{outline-color:#a3e4b9}
 .avatar-ring{width:clamp(10rem,24vw,17rem);aspect-ratio:1;border-radius:50%;background:#264d3f;border:1px solid #6b8e80;padding:8px;position:relative;box-shadow:0 0 0 12px #ffffff10}
@@ -90,6 +103,7 @@ section:last-child{border-bottom:none}
 .experience-list{border-top:1px solid var(--border)}
 .experience-item{display:grid;grid-template-columns:minmax(11rem,1fr) minmax(0,2fr);gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
 .experience-item h3{font-size:1.25rem;font-weight:500;line-height:1.25}
+.experience-item h3 a{color:var(--accent);text-underline-offset:.2em}
 .experience-period{color:var(--muted);font:400 .875rem/1.5 'DM Mono',monospace;margin-top:.4rem}
 .experience-role{font-weight:500;margin-bottom:.35rem}
 
@@ -275,6 +289,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <span class="tag">SSE</span>
         </div>
       </div>
+      <div class="project-card">
+        <div class="project-header">
+          <p class="project-name">Backup Restore Checker</p>
+          <a class="project-link" href="https://github.com/vinexfg/Backup-Restore-Checker" target="_blank" rel="noopener">Ver no GitHub</a>
+        </div>
+        <p class="project-desc">Desenvolvi uma ferramenta que restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes após a restauração. Criei um painel para acompanhar a execução e a duração de cada etapa e validei o fluxo no GitHub Actions.</p>
+        <div class="project-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <p class="project-name">Machine Airsoft</p>
+        </div>
+        <p class="project-desc">Desenvolvi um aplicativo desktop portátil para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. Usei PostgreSQL embarcado para preservar os dados entre sessões e validei o bloqueio de operações com saldo insuficiente.</p>
+        <div class="project-tags">
+          <span class="tag">Windows</span>
+          <span class="tag">Node.js (API local)</span>
+          <span class="tag">PostgreSQL embarcado</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -347,7 +387,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <div class="experience-list">
       <article class="experience-item">
         <header>
-          <h3>LacPoint</h3>
+          <h3><a href="https://lacpoint.com.br/">LacPoint</a></h3>
           <p class="experience-period">2025 · 6 meses</p>
         </header>
         <div>
@@ -357,7 +397,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </article>
       <article class="experience-item">
         <header>
-          <h3>Teleperformance (TP)</h3>
+          <h3><a href="https://www.tp.com/pt-br/localizacoes/brasil/">Teleperformance (TP)</a></h3>
           <p class="experience-period">out. 2024 a mar. 2025</p>
         </header>
         <div>

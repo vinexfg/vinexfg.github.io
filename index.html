@@ -56,15 +56,41 @@ section:last-child{border-bottom:none}
   margin-top:clamp(1rem,4vw,3rem);padding:clamp(1.5rem,6vw,5rem);
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,6vw,5rem);align-items:center;
   border:1px solid #2d5547;border-radius:clamp(1rem,3vw,2rem);
-  background:#102c24 radial-gradient(ellipse at 78% 32%,#245747,transparent 58%) 72% 28% / 150% 132% no-repeat;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#102c24;
   color:#f4faf5;
 }
+#hero::before,#hero::after{
+  content:"";position:absolute;pointer-events:none;
+}
+#hero::before{
+  z-index:-2;inset:-40%;
+  background:
+    radial-gradient(ellipse at 69% 35%,#2b9d89 0%,transparent 34%),
+    radial-gradient(ellipse at 75% 73%,#4b713e 0%,transparent 30%),
+    linear-gradient(115deg,#0a201b 20%,#12372d 58%,#236651);
+}
+#hero::after{
+  z-index:-1;inset:0;
+  background:
+    linear-gradient(90deg,#0c211bee 0%,#0c211bb8 37%,#0c211b24 80%),
+    repeating-linear-gradient(0deg,#d9ffeb14 0 1px,transparent 1px 36px),
+    repeating-linear-gradient(90deg,#d9ffeb14 0 1px,transparent 1px 36px);
+}
 @media(prefers-reduced-motion:no-preference){
-  #hero{animation:hero-gradient 32s ease-in-out infinite}
+  #hero::before{animation:hero-gradient 12s ease-in-out infinite alternate}
 }
 @keyframes hero-gradient{
-  0%,100%{background-position:72% 28%}
-  50%{background-position:100% 70%}
+  from{transform:translate(-6%,-4%) scale(1)}
+  to{transform:translate(7%,7%) scale(1.12)}
+}
+@media(max-width:680px){
+  #hero::after{
+    background:
+      linear-gradient(0deg,#0c211bf5 0%,#0c211bbe 54%,#0c211b10 100%),
+      repeating-linear-gradient(0deg,#d9ffeb14 0 1px,transparent 1px 32px),
+      repeating-linear-gradient(90deg,#d9ffeb14 0 1px,transparent 1px 32px);
+  }
 }
 .hero-tag{font-family:'DM Mono',monospace;font-size:12px;color:#a3e4b9;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem}
 .hero-name{font-size:clamp(2.75rem,7vw,5.75rem);font-weight:300;line-height:1;letter-spacing:-.055em;margin-bottom:1.25rem}

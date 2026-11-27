@@ -1,5 +1,9 @@
 export const sections = [
   {
+    "href": "#about",
+    "label": "Sobre mim"
+  },
+  {
     "href": "#projects",
     "label": "Projetos"
   },
@@ -14,10 +18,6 @@ export const sections = [
   {
     "href": "#certs",
     "label": "Certificados"
-  },
-  {
-    "href": "#about",
-    "label": "Sobre"
   },
   {
     "href": "#contact",

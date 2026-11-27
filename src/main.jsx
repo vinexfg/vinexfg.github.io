@@ -14,11 +14,11 @@ function App() {
       <Navigation />
       <main>
         <Hero />
+        <About />
         <Projects />
         <Skills />
         <Experience />
         <Certificates />
-        <About />
         <Contact />
       </main>
       <footer><p>© 2026 · vinexfg · Feito com React e Vite</p></footer>

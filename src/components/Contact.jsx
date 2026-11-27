@@ -1,4 +1,5 @@
-const contactEmail = "mailto:vinysilvaa22v@gmail.com";
+const contactEmail = 'viniciusalmeida20v@gmail.com';
+const contactMailto = `mailto:${contactEmail}`;
 
 function openEmail(event) {
   event.preventDefault();
@@ -7,7 +8,7 @@ function openEmail(event) {
   const body = encodeURIComponent(
     `Nome: ${fields.get('name')}\nE-mail: ${fields.get('email')}\n\n${fields.get('message')}`
   );
-  window.location.href = `${contactEmail}?subject=${subject}&body=${body}`;
+  window.location.href = `${contactMailto}?subject=${subject}&body=${body}`;
 }
 
 export function Contact() {
@@ -24,9 +25,9 @@ export function Contact() {
                 github.com/vinexfg
                 <span>GitHub</span>
               </a>
-              <a className="contact-link" href={contactEmail}>
+              <a className="contact-link" href={contactMailto}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                vinysilvaa22v@gmail.com
+                {contactEmail}
                 <span>Email</span>
               </a>
               <a className="contact-link" href="https://www.linkedin.com/in/vinicius-almeida-63bb42213/" target="_blank" rel="noopener">

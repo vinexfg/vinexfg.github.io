@@ -74,9 +74,9 @@ export const projects = [
     "images": [
       {
         "src": "/assets/biblioteca-floca-emprestimos.webp",
-        "alt": "Tela da Biblioteca Floca com formulário, filtros e tabela de empréstimos preenchida com um registro fictício.",
-        "width": 1082,
-        "height": 712,
+        "alt": "Tela da Biblioteca Floca com formulário, busca, filtros e tabela de empréstimos preenchida com quatro registros fictícios.",
+        "width": 1180,
+        "height": 810,
         "caption": "Empréstimos com dados fictícios"
       }
     ]

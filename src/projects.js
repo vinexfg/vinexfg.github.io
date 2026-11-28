@@ -19,14 +19,14 @@ export const projects = [
     "featured": true,
     "images": [
       {
-        "src": "/assets/backup-restore-checker-painel.png",
+        "src": "/assets/backup-restore-checker-painel.webp",
         "alt": "Painel de testes de restauração com resultados fictícios, taxa de aprovação e duração média por etapa.",
         "width": 1440,
         "height": 900,
         "caption": "Painel de restauração com dados fictícios"
       },
       {
-        "src": "/assets/backup-restore-checker.png",
+        "src": "/assets/backup-restore-checker.webp",
         "alt": "Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes.",
         "width": 1200,
         "height": 675,
@@ -58,7 +58,7 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/dentefacil-gestao.png",
+        "src": "/assets/dentefacil-gestao.webp",
         "alt": "Painel de gestão do DenteFácil com indicadores de pacientes, consultas do dia e cadastros recentes de exemplo.",
         "width": 1440,
         "height": 1120,
@@ -82,7 +82,7 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/biblioteca-floca-emprestimos.jpg",
+        "src": "/assets/biblioteca-floca-emprestimos.webp",
         "alt": "Tela da Biblioteca Floca com formulário, filtros e tabela de empréstimos preenchida com um registro fictício.",
         "width": 1082,
         "height": 712,
@@ -114,7 +114,7 @@ export const projects = [
     "result": "30,2% de aumento na velocidade de atendimento",
     "images": [
       {
-        "src": "/assets/cantinago-cardapio.png",
+        "src": "/assets/cantinago-cardapio.webp",
         "alt": "Cardápio do CantinaGO com seleção de cantina, produtos e preços de exemplo.",
         "width": 760,
         "height": 560,
@@ -138,14 +138,14 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/machine-airsoft-estoque.png",
+        "src": "/assets/machine-airsoft-estoque.webp",
         "alt": "Tela de peças e estoque com saldos, quantidades mínimas e indicação de estoque baixo.",
         "width": 1280,
         "height": 850,
         "caption": "Estoque"
       },
       {
-        "src": "/assets/machine-airsoft-manutencoes.png",
+        "src": "/assets/machine-airsoft-manutencoes.webp",
         "alt": "Tela de ordens de manutenção com responsáveis, status e custos das peças.",
         "width": 1280,
         "height": 850,

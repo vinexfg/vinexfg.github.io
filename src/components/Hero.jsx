@@ -12,7 +12,7 @@ export function Hero() {
         </div>
         <div className="hero-visual">
           <div className="avatar-ring">
-            <img className="avatar-photo" src="/assets/vinicius-almeida.png" alt="Foto de Vinicius Almeida" width="180" height="180"/>
+            <img className="avatar-photo" src="/assets/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560"/>
           </div>
         </div>
       </section>

@@ -2,12 +2,7 @@ export const projects = [
   {
     "name": "Backup Restore Checker",
     "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
-    "links": [
-      {
-        "href": "https://github.com/vinexfg/Backup-Restore-Checker",
-        "label": "Ver no GitHub"
-      }
-    ],
+    "links": [],
     "tags": [
       "PostgreSQL",
       "Node.js",
@@ -41,10 +36,6 @@ export const projects = [
       {
         "href": "https://github.com/vinexfg/fabs",
         "label": "↗ ver repo"
-      },
-      {
-        "href": "https://fabs-production.up.railway.app/",
-        "label": "↗ demo"
       }
     ],
     "tags": [
@@ -124,17 +115,24 @@ export const projects = [
   },
   {
     "name": "Machine Airsoft",
-    "description": "Desenvolvi um piloto desktop para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. O sistema usa uma API local em Node.js e PostgreSQL embarcado e bloqueia baixas quando o saldo é insuficiente.",
+    "description": "Painel full-stack para gestão de equipamentos, compras, estoque e manutenção de airsoft. A versão nuvem usa Supabase com autenticação por e-mail e senha, RLS por operador e transações para compras e baixas; o piloto desktop roda com Electron e PostgreSQL embarcado.",
     "links": [
       {
-        "href": "https://github.com/Matheuslemos1188/projeto_wendell",
+        "href": "https://github.com/vinexfg/machineAirsoft.git",
         "label": "Ver no GitHub"
+      },
+      {
+        "href": "https://richard-peer-damaged-martha.trycloudflare.com",
+        "label": "Ver demo"
       }
     ],
     "tags": [
-      "Windows",
-      "Node.js (API local)",
-      "PostgreSQL embarcado"
+      "Node.js",
+      "Supabase",
+      "RLS",
+      "PostgreSQL",
+      "Electron",
+      "Vite"
     ],
     "images": [
       {

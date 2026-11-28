@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz · Malware e resposta a incidentes</title>
+  <meta name="description" content="Quiz de 20 situações sobre malware e resposta a incidentes, da oficina Privacidade e Segurança Digital.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <section id="screen-intro" class="screen">
+      <p class="eyebrow">Oficina · Privacidade e Segurança Digital</p>
+      <h1>Malware e resposta a incidentes</h1>
+      <p class="lead">Vinte situações do dia a dia no laboratório. Escolha o que você faria: você tem <strong>2 minutos</strong> por questão e vê a explicação na hora.</p>
+      <ul class="facts">
+        <li>20 questões</li>
+        <li>2 minutos cada</li>
+        <li>Sem cadastro</li>
+      </ul>
+      <button id="start" class="btn primary" type="button">Começar o quiz</button>
+      <p class="note">As mensagens, arquivos e janelas citados são fictícios, criados para a oficina.</p>
+    </section>
+
+    <section id="screen-quiz" class="screen" hidden>
+      <header class="quiz-head">
+        <div class="counter"><span id="q-index">1</span> de <span id="q-total">20</span></div>
+        <div id="timer" class="timer"><span id="timer-num">60</span>s</div>
+      </header>
+      <div class="timebar" aria-hidden="true"><span id="timebar-fill"></span></div>
+
+      <h2 id="q-text" class="q-text"></h2>
+      <div id="options" class="options" role="group" aria-labelledby="q-text"></div>
+
+      <div id="feedback" class="feedback" hidden>
+        <p id="feedback-title" class="feedback-title"></p>
+        <p id="feedback-text" class="feedback-text"></p>
+      </div>
+
+      <div class="actions">
+        <button id="confirm" class="btn primary" type="button" disabled>Confirmar resposta</button>
+        <button id="next" class="btn primary" type="button" hidden>Próxima questão</button>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <p class="eyebrow">Resultado</p>
+      <p id="result-score" class="score"></p>
+      <p id="result-msg" class="lead"></p>
+
+      <section class="cases" aria-labelledby="cases-title">
+        <h2 id="cases-title" class="review-title">Casos reais</h2>
+        <p class="cases-lead">Três incidentes documentados. Em todos, a defesa era básica — nada de gênio do crime.</p>
+
+        <article class="case">
+          <p class="case-tag">Internacional · 2017</p>
+          <h3>WannaCry no sistema de saúde britânico</h3>
+          <p class="case-line"><strong>O que aconteceu:</strong> um ransomware se espalhou sozinho entre computadores com Windows sem as atualizações de segurança que já estavam disponíveis.</p>
+          <p class="case-line"><strong>O estrago:</strong> cerca de 80 dos 236 trusts de saúde da Inglaterra afetados e quase 20 mil consultas e cirurgias canceladas.</p>
+          <p class="case-line case-fix"><strong>Teria evitado:</strong> aplicar as atualizações pendentes e manter backup fora da rede.</p>
+          <a class="case-source" href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" target="_blank" rel="noopener">Fonte: National Audit Office, 2017</a>
+        </article>
+
+        <article class="case">
+          <p class="case-tag">Brasil · 2017</p>
+          <h3>Hospital de Câncer de Barretos</h3>
+          <p class="case-line"><strong>O que aconteceu:</strong> invasores bloquearam os sistemas e pediram resgate em bitcoin; todas as unidades do hospital foram afetadas.</p>
+          <p class="case-line"><strong>O estrago:</strong> cerca de 3 mil consultas e exames suspensos e cinco dias para o atendimento voltar ao normal.</p>
+          <p class="case-line case-fix"><strong>Teria evitado:</strong> backup íntegro e testado, e um plano de atendimento manual enquanto os sistemas voltam.</p>
+          <a class="case-source" href="https://g1.globo.com/sp/ribeirao-preto-franca/noticia/apos-ciberataque-hospital-de-cancer-de-barretos-estima-5-dias-para-normalizar-atendimentos-em-todo-o-pais.ghtml" target="_blank" rel="noopener">Fonte: G1, 28/06/2017</a>
+        </article>
+
+        <article class="case">
+          <p class="case-tag">Brasil · 2021</p>
+          <h3>JBS: frigoríficos parados e resgate de US$ 11 milhões</h3>
+          <p class="case-line"><strong>O que aconteceu:</strong> um ransomware paralisou operações da empresa nos EUA, no Canadá e na Austrália.</p>
+          <p class="case-line"><strong>O estrago:</strong> plantas paradas por dias, risco de desabastecimento — e o pagamento de US$ 11 milhões em resgate.</p>
+          <p class="case-line case-fix"><strong>Teria evitado:</strong> segmentar a rede, manter backup fora do alcance do ataque e detectar a invasão mais cedo.</p>
+          <a class="case-source" href="https://www.reuters.com/technology/jbs-paid-11-mln-response-ransomware-attack-2021-06-09" target="_blank" rel="noopener">Fonte: Reuters e comunicado da JBS, 09/06/2021</a>
+        </article>
+      </section>
+
+      <div id="review" class="review"></div>
+      <button id="restart" class="btn primary" type="button">Refazer o quiz</button>
+    </section>
+
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

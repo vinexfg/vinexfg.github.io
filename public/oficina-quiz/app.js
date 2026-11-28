@@ -1,0 +1,239 @@
+(function () {
+  "use strict";
+
+  const QUESTIONS = window.QUIZ_QUESTIONS || [];
+  const TOTAL = QUESTIONS.length;
+  const SEGUNDOS = 120;
+  const LETRAS = ["A", "B", "C", "D"];
+
+  const el = {
+    intro: document.getElementById("screen-intro"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    start: document.getElementById("start"),
+    restart: document.getElementById("restart"),
+    qIndex: document.getElementById("q-index"),
+    qTotal: document.getElementById("q-total"),
+    qText: document.getElementById("q-text"),
+    options: document.getElementById("options"),
+    timer: document.getElementById("timer"),
+    timerNum: document.getElementById("timer-num"),
+    timebar: document.getElementById("timebar-fill"),
+    feedback: document.getElementById("feedback"),
+    feedbackTitle: document.getElementById("feedback-title"),
+    feedbackText: document.getElementById("feedback-text"),
+    confirm: document.getElementById("confirm"),
+    next: document.getElementById("next"),
+    resultScore: document.getElementById("result-score"),
+    resultMsg: document.getElementById("result-msg"),
+    review: document.getElementById("review")
+  };
+
+  let indice = 0;
+  let acertos = 0;
+  let selecionada = null;
+  let travada = false;
+  let prazo = 0;
+  let intervalo = null;
+  const erros = [];
+
+  el.qTotal.textContent = String(TOTAL);
+
+  function mostrar(tela) {
+    [el.intro, el.quiz, el.result].forEach(function (s) {
+      s.hidden = s !== tela;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function iniciar() {
+    indice = 0;
+    acertos = 0;
+    erros.length = 0;
+    mostrar(el.quiz);
+    renderizar();
+  }
+
+  function renderizar() {
+    const q = QUESTIONS[indice];
+    el.qIndex.textContent = String(indice + 1);
+    el.qText.textContent = q.text;
+    el.options.innerHTML = "";
+    selecionada = null;
+    travada = false;
+
+    q.options.forEach(function (texto, i) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "option";
+      botao.setAttribute("aria-pressed", "false");
+      botao.dataset.indice = String(i);
+      botao.innerHTML = '<span class="letter" aria-hidden="true">' + LETRAS[i] + "</span><span>" + texto + "</span>";
+      botao.addEventListener("click", function () {
+        escolher(i);
+      });
+      el.options.appendChild(botao);
+    });
+
+    el.feedback.hidden = true;
+    el.feedbackTitle.classList.remove("bad");
+    el.confirm.hidden = false;
+    el.confirm.disabled = true;
+    el.next.hidden = true;
+    el.next.textContent = indice === TOTAL - 1 ? "Ver resultado" : "Próxima questão";
+
+    iniciarTempo();
+  }
+
+  function escolher(i) {
+    if (travada) return;
+    selecionada = i;
+    el.confirm.disabled = false;
+    Array.from(el.options.children).forEach(function (b, j) {
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+  }
+
+  function iniciarTempo() {
+    pararTempo();
+    prazo = Date.now() + SEGUNDOS * 1000;
+    pintarTempo(SEGUNDOS * 1000);
+    intervalo = window.setInterval(function () {
+      const restante = Math.max(0, prazo - Date.now());
+      pintarTempo(restante);
+      if (restante <= 0) {
+        pararTempo();
+        responder(null);
+      }
+    }, 100);
+  }
+
+  function pararTempo() {
+    if (intervalo !== null) {
+      window.clearInterval(intervalo);
+      intervalo = null;
+    }
+  }
+
+  function pintarTempo(restante) {
+    const fracao = Math.max(0, Math.min(1, restante / (SEGUNDOS * 1000)));
+    const baixo = restante <= 15000;
+    el.timebar.style.width = (fracao * 100).toFixed(1) + "%";
+    el.timerNum.textContent = String(Math.ceil(restante / 1000));
+    el.timebar.classList.toggle("low", baixo);
+    el.timer.classList.toggle("low", baixo);
+  }
+
+  function registrarResposta(q, escolha) {
+    if (location.protocol === "file:") return;
+    try {
+      fetch("/api/resposta", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ q: q, escolha: escolha }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function responder(escolha) {
+    if (travada) return;
+    travada = true;
+    pararTempo();
+    registrarResposta(indice, escolha);
+
+    const q = QUESTIONS[indice];
+    const certa = q.answer;
+    const botoes = Array.from(el.options.children);
+
+    botoes.forEach(function (b, i) {
+      b.setAttribute("aria-pressed", i === escolha ? "true" : "false");
+      b.disabled = true;
+      if (i === certa) b.classList.add("is-correct");
+      if (escolha !== null && i === escolha && i !== certa) b.classList.add("is-wrong");
+    });
+
+    if (escolha === certa) {
+      acertos += 1;
+      el.feedbackTitle.textContent = "Resposta certa";
+      el.feedbackTitle.classList.remove("bad");
+    } else {
+      el.feedbackTitle.textContent = escolha === null
+        ? "Tempo esgotado. A resposta certa é " + LETRAS[certa] + "."
+        : "Não é essa. A resposta certa é " + LETRAS[certa] + ".";
+      el.feedbackTitle.classList.add("bad");
+      erros.push({ indice: indice, escolha: escolha });
+    }
+
+    el.feedbackText.textContent = q.explain;
+    el.feedback.hidden = false;
+    el.confirm.hidden = true;
+    el.next.hidden = false;
+    el.next.focus();
+  }
+
+  function avancar() {
+    if (indice < TOTAL - 1) {
+      indice += 1;
+      renderizar();
+    } else {
+      finalizar();
+    }
+  }
+
+  function finalizar() {
+    pararTempo();
+    const pct = Math.round((acertos / TOTAL) * 100);
+    el.resultScore.textContent = acertos + " de " + TOTAL + " · " + pct + "%";
+
+    let msg;
+    if (pct >= 90) {
+      msg = "Muito bom. Você já pensa como quem responde a um incidente.";
+    } else if (pct >= 70) {
+      msg = "Bom caminho. Falta afinar alguns pontos — revise as questões abaixo.";
+    } else if (pct >= 50) {
+      msg = "Metade do caminho. Vale reler as explicações das questões que escaparam.";
+    } else {
+      msg = "Vale revisar o básico: confirmar antes de instalar, parar a máquina e avisar o suporte.";
+    }
+    el.resultMsg.textContent = msg;
+
+    el.review.innerHTML = "";
+    if (erros.length === 0) {
+      const p = document.createElement("p");
+      p.className = "lead";
+      p.textContent = "Nenhuma questão errada.";
+      el.review.appendChild(p);
+    } else {
+      const titulo = document.createElement("h2");
+      titulo.className = "review-title";
+      titulo.textContent = "Para revisar";
+      el.review.appendChild(titulo);
+
+      erros.forEach(function (erro) {
+        const q = QUESTIONS[erro.indice];
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const h = document.createElement("h3");
+        h.textContent = (erro.indice + 1) + ". " + q.text;
+
+        const p = document.createElement("p");
+        p.textContent = "Certa: " + LETRAS[q.answer] + ") " + q.options[q.answer] + " — " + q.explain;
+
+        item.appendChild(h);
+        item.appendChild(p);
+        el.review.appendChild(item);
+      });
+    }
+
+    mostrar(el.result);
+  }
+
+  el.start.addEventListener("click", iniciar);
+  el.restart.addEventListener("click", iniciar);
+  el.confirm.addEventListener("click", function () {
+    if (selecionada !== null) responder(selecionada);
+  });
+  el.next.addEventListener("click", avancar);
+})();

@@ -125,7 +125,12 @@ export const projects = [
   {
     "name": "Machine Airsoft",
     "description": "Desenvolvi um piloto desktop para registrar compras, controlar baixas de estoque e gerenciar ordens de manutenção. O sistema usa uma API local em Node.js e PostgreSQL embarcado e bloqueia baixas quando o saldo é insuficiente.",
-    "links": [],
+    "links": [
+      {
+        "href": "https://github.com/Matheuslemos1188/projeto_wendell",
+        "label": "Ver no GitHub"
+      }
+    ],
     "tags": [
       "Windows",
       "Node.js (API local)",

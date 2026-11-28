@@ -1,70 +1,48 @@
 import { ReadingShelf } from './ReadingShelf';
 
+const skillGroups = [
+  {
+    title: 'Back-end e APIs',
+    description: 'APIs REST com autenticação JWT, arquitetura em camadas e automação de tarefas.',
+    tools: ['Node.js', 'Express', 'Python', 'C#', 'ASP.NET Core'],
+  },
+  {
+    title: 'Front-end',
+    description: 'Interfaces responsivas e acessíveis, com componentes reutilizáveis e integração com APIs.',
+    tools: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    title: 'Banco de dados e BI',
+    description: 'Modelagem relacional, consultas SQL, otimização de desempenho e criação de dashboards.',
+    tools: ['PostgreSQL', 'MySQL', 'Power BI'],
+  },
+  {
+    title: 'Versionamento e entrega',
+    description: 'Colaboração em repositórios, testes automatizados e integração contínua.',
+    tools: ['Git', 'GitHub', 'GitHub Actions', 'Vitest'],
+  },
+];
+
 export function Skills() {
   return (
     <section id="skills">
-        <p className="sec-label">Especialidades</p>
-        <h2 className="sec-title">Habilidades técnicas</h2>
-        <div className="skills-grid">
-          <div className="skill-card">
-            <div className="skill-icon">🐍</div>
-            <p className="skill-name">Python</p>
-            <p className="skill-desc">Desenvolvimento back-end, automação, scripts e integração com APIs REST.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">⚛️</div>
-            <p className="skill-name">React</p>
-            <p className="skill-desc">Criação de interfaces modernas com componentes reutilizáveis, hooks e estado global.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🟢</div>
-            <p className="skill-name">Node.js & Express</p>
-            <p className="skill-desc">Criação de APIs REST com autenticação JWT, middlewares de segurança e arquitetura em camadas.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon" aria-hidden="true">⚙️</div>
-            <p className="skill-name">C# e ASP.NET Core</p>
-            <p className="skill-desc">Desenvolvimento back-end com C# e ASP.NET Core.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🌐</div>
-            <p className="skill-name">HTML & CSS</p>
-            <p className="skill-desc">Estruturação e estilização de interfaces web responsivas, acessíveis e modernas.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">⚡</div>
-            <p className="skill-name">JavaScript</p>
-            <p className="skill-desc">Lógica client-side, manipulação do DOM, eventos e integração com APIs externas.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🔷</div>
-            <p className="skill-name">TypeScript</p>
-            <p className="skill-desc">Tipagem estática, interfaces e desenvolvimento seguro para aplicações front-end e back-end.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🗄️</div>
-            <p className="skill-name">PostgreSQL</p>
-            <p className="skill-desc">Modelagem relacional, queries avançadas, joins e otimização de banco de dados.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🗄️</div>
-            <p className="skill-name">MySQL</p>
-            <p className="skill-desc">Banco de dados relacional com foco em modelagem, consultas e performance.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">📊</div>
-            <p className="skill-name">Power BI</p>
-            <p className="skill-desc">Criação de dashboards interativos e visualização de dados para tomada de decisão.</p>
-          </div>
-          <div className="skill-card">
-            <div className="skill-icon">🔧</div>
-            <p className="skill-name">Git & GitHub</p>
-            <p className="skill-desc">Versionamento de código, colaboração em equipe e gestão de repositórios.</p>
-          </div>
-        </div>
-      </section>
+      <p className="sec-label">Especialidades</p>
+      <h2 className="sec-title">Habilidades técnicas</h2>
+      <div className="skills-grid">
+        {skillGroups.map(({ title, description, tools }) => (
+          <article className="skill-card" key={title}>
+            <h3 className="skill-name">{title}</h3>
+            <p className="skill-desc">{description}</p>
+            <ul className="skill-tools">
+              {tools.map(tool => <li key={tool}>{tool}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
+
 
 export function Certificates() {
   return (

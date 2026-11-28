@@ -135,11 +135,12 @@ section:last-child{border-bottom:none}
 .sec-title{font-size:clamp(1.85rem,4vw,3rem);font-weight:500;line-height:1.12;letter-spacing:-.04em;margin-bottom:clamp(1.5rem,4vw,2.5rem)}
 
 /* SKILLS */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(1rem,2.8vw,1.5rem);transition:border-color 0.2s,transform 0.2s}
-.skill-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.skill-icon{width:40px;height:40px;border-radius:8px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:18px}
-.skill-name{font-weight:500;font-size:1.0625rem;margin-bottom:4px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.skill-card{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;background:var(--surface);border:1px solid var(--border);border-radius:.9rem;padding:clamp(1rem,2.5vw,1.45rem)}
+.skill-name{font-size:1.15rem;font-weight:700;line-height:1.3}
+.skill-name::before{content:"";display:block;width:1.5rem;height:3px;margin-bottom:.75rem;border-radius:1rem;background:var(--accent)}
+.skill-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.25rem;list-style:none}
+.skill-tools li{padding:.2rem .55rem;border-radius:.35rem;background:var(--accent-light);color:var(--accent);font-size:.875rem;font-weight:600}
 .skill-desc{font-size:.9375rem;color:var(--muted);line-height:1.55}
 
 /* EXPERIENCE */
@@ -176,31 +177,21 @@ section:last-child{border-bottom:none}
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
 .about-text p{color:var(--muted);line-height:1.75;margin-bottom:1rem;font-size:1rem}
-.reading-shelf{margin-top:2.5rem;min-width:0;padding:0;border:0}
-.reading-shelf h3{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:500;margin-bottom:.75rem}
-.reading-carousel{--reading-card-width:min(60%,31rem);position:relative;isolation:isolate;max-width:55rem;height:clamp(10rem,30vw,16rem);margin-inline:auto;touch-action:pan-y}
-.reading-card,.reading-active-cover{position:absolute;top:50%;left:50%;width:var(--reading-card-width);height:90%;border-radius:clamp(.65rem,2vw,1.25rem)}
+.reading-shelf{margin-top:2rem;padding:0;border:0}
+.reading-shelf h3{margin-bottom:.8rem;font-size:1.35rem;font-weight:700}
+.reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none}
 .reading-card{
-  display:grid;place-items:center;overflow:hidden;background:#173e33;
-  color:#fff;box-shadow:0 8px 24px #0d261f38;
-  transform:translate(-50%,-50%) scale(.65);opacity:0;
-  transition:transform .42s cubic-bezier(.2,.7,.25,1),opacity .42s;
+  display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:center;gap:.8rem;
+  height:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:.75rem;
+  background:var(--surface);color:var(--text);text-decoration:none;
+  transition:border-color .2s,background .2s;
 }
-.reading-card[data-offset="0"]{z-index:3;transform:translate(-50%,-50%);opacity:1}
-.reading-card[data-offset="-1"]{z-index:2;transform:translate(-76%,-50%) scale(.84);opacity:.8}
-.reading-card[data-offset="1"]{z-index:2;transform:translate(-24%,-50%) scale(.84);opacity:.8}
-.reading-card[data-offset="-2"]{z-index:1;transform:translate(-96%,-50%) scale(.69);opacity:.48}
-.reading-card[data-offset="2"]{z-index:1;transform:translate(-4%,-50%) scale(.69);opacity:.48}
-.reading-backdrop{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(20px) brightness(.58);transform:scale(1.2)}
-.reading-card img{position:absolute;inset:8%;display:block;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 6px 10px #0005);user-select:none;pointer-events:none}
-.reading-active-cover{z-index:4;transform:translate(-50%,-50%)}
-.reading-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;max-width:40rem;margin:.5rem auto 0}
-.reading-controls{display:flex;gap:.5rem}
-.reading-controls .btn{padding:0;min-width:44px;min-height:44px;justify-content:center;font-size:1.5rem;background:var(--surface)}
-.reading-book{display:flex;flex-direction:column;gap:.25rem;min-width:0}
-.reading-book a{font-weight:500;color:var(--text);line-height:1.3;text-decoration-color:var(--accent);text-underline-offset:.2em}
-.reading-book a:hover{color:var(--accent)}
-.reading-book span{font-size:.875rem;color:var(--muted)}
+.reading-card:hover,.reading-card:focus-visible{border-color:var(--accent);background:var(--accent-light)}
+.reading-card img{display:block;width:100%;height:4.8rem;object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}
+.reading-book{display:grid;gap:.25rem}
+.reading-name{font-size:.9375rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.reading-card:hover .reading-name{text-decoration:underline;text-underline-offset:.18em}
+.reading-author{font-size:.875rem;color:var(--muted);line-height:1.35}
 .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center}
 .stat-num{font-size:2rem;font-weight:300;color:var(--accent);font-family:'DM Mono',monospace;display:block}
@@ -247,6 +238,7 @@ footer{padding:2rem;text-align:center;font-size:13px;color:var(--muted);font-fam
 .project-tags{margin-top:auto}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:800px){
+  .reading-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .menu-btn{display:block}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:.75rem 1rem;background:var(--surface);border-bottom:1px solid var(--border)}
   .nav-links[data-open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
@@ -260,6 +252,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .projects-grid,.skills-grid,.certs-grid,.about-grid,.contact-wrap,.experience-item{grid-template-columns:minmax(0,1fr)}
   .project-card.project-card-featured{grid-template-columns:minmax(0,1fr)}
   .project-gallery{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .reading-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

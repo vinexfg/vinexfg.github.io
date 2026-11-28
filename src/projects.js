@@ -122,7 +122,7 @@ export const projects = [
         "label": "Ver no GitHub"
       },
       {
-        "href": "https://richard-peer-damaged-martha.trycloudflare.com",
+        "href": "https://vinexfg.github.io/machineAirsoft/",
         "label": "Ver demo"
       }
     ],

@@ -15,7 +15,7 @@ export const projects = [
     "images": [
       {
         "src": "/assets/backup-restore-checker-painel.webp",
-        "alt": "Painel de testes de restauração com resultados fictícios, taxa de aprovação e duração média por etapa.",
+        "alt": "Painel de testes de restauração com dados fictícios: cartão de novo teste, taxa de aprovação e duração média por etapa.",
         "width": 1440,
         "height": 900,
         "caption": "Painel de restauração com dados fictícios"

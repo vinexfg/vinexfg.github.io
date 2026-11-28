@@ -118,10 +118,6 @@ export const projects = [
     "description": "Painel full-stack para gestão de equipamentos, compras, estoque e manutenção de airsoft. A versão nuvem usa Supabase com autenticação por e-mail e senha, RLS por operador e transações para compras e baixas; o piloto desktop roda com Electron e PostgreSQL embarcado.",
     "links": [
       {
-        "href": "https://github.com/vinexfg/machineAirsoft.git",
-        "label": "Ver no GitHub"
-      },
-      {
         "href": "https://vinexfg.github.io/machineAirsoft/",
         "label": "Ver demo"
       }

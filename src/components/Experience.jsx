@@ -1,6 +1,7 @@
 export function Experience() {
   return (
     <section id="experience">
+        <p className="sec-label">Trajetória</p>
         <h2 className="sec-title">Experiência profissional</h2>
         <div className="experience-list">
           <article className="experience-item">

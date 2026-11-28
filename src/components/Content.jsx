@@ -49,7 +49,7 @@ export function Certificates() {
     <section id="certs">
         <p className="sec-label">Formação</p>
         <h2 className="sec-title">Formação e certificados</h2>
-        <article className="cert-card" style={{ marginBottom: "1rem" }}>
+        <article className="cert-card cert-card-formation">
           <div className="cert-icon" aria-hidden="true">🎓</div>
           <div className="cert-body">
             <h3 className="cert-name">Engenharia de Software</h3>
@@ -57,7 +57,7 @@ export function Certificates() {
             <span className="cert-badge">Em andamento</span>
           </div>
         </article>
-        <article className="cert-card" style={{ marginBottom: "1rem" }}>
+        <article className="cert-card cert-card-formation">
           <div className="cert-icon" aria-hidden="true">🎓</div>
           <div className="cert-body">
             <h3 className="cert-name">Técnico em Análise e Desenvolvimento de Sistemas</h3>
@@ -154,20 +154,20 @@ export function Certificates() {
               <span className="cert-badge">↗ ver certificado</span>
             </div>
           </a>
-          <div className="cert-card" style={{ cursor: "default" }}>
+          <div className="cert-card cert-card-static">
             <div className="cert-icon">🤖</div>
             <div className="cert-body">
               <p className="cert-name">Mestres da Automação</p>
               <p className="cert-issuer">Mestres da Automação · Fevereiro 2025</p>
-              <span className="cert-badge" style={{ background: "var(--tag-bg)", color: "var(--muted)" }}>30 horas</span>
+              <span className="cert-badge cert-badge-muted">30 horas</span>
             </div>
           </div>
-          <div className="cert-card" style={{ cursor: "default" }}>
+          <div className="cert-card cert-card-static">
             <div className="cert-icon">🏛️</div>
             <div className="cert-body">
               <p className="cert-name">Inteligência Estratégica</p>
               <p className="cert-issuer">UNIFACEX · Dezembro 2023</p>
-              <span className="cert-badge" style={{ background: "var(--tag-bg)", color: "var(--muted)" }}>Conclusão</span>
+              <span className="cert-badge cert-badge-muted">Conclusão</span>
             </div>
           </div>
         </div>

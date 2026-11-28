@@ -41,7 +41,7 @@ export function ReadingShelf() {
   return (
     <section className="reading-shelf" aria-labelledby="reading-title">
       <h3 id="reading-title">Leituras técnicas</h3>
-      <ul className="reading-grid">
+      <ul className="reading-grid" tabIndex={0} aria-label="Livros; use a rolagem horizontal para explorar">
         {books.map(({ title, author, href, cover }) => (
           <li key={href}>
             <a className="reading-card" href={href} target="_blank" rel="noopener">

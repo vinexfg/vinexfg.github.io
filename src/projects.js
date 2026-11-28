@@ -114,7 +114,7 @@ export const projects = [
     ]
   },
   {
-    "name": "Machine Airsoft",
+    "name": "Airsoft Ops",
     "description": "Painel full-stack para gestão de equipamentos, compras, estoque e manutenção de airsoft. A versão nuvem usa Supabase com autenticação por e-mail e senha, RLS por operador e transações para compras e baixas; o piloto desktop roda com Electron e PostgreSQL embarcado.",
     "links": [
       {

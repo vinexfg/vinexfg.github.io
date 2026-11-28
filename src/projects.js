@@ -19,6 +19,13 @@ export const projects = [
     "featured": true,
     "images": [
       {
+        "src": "/assets/backup-restore-checker-painel.png",
+        "alt": "Painel de testes de restauração com resultados fictícios, taxa de aprovação e duração média por etapa.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Painel de restauração com dados fictícios"
+      },
+      {
         "src": "/assets/backup-restore-checker.png",
         "alt": "Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes.",
         "width": 1200,

@@ -90,59 +90,11 @@ export function Certificates() {
               <span className="cert-badge">↗ ver certificado</span>
             </div>
           </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-e48ea78b-fc7e-4b94-aa86-b176839190d6/" target="_blank" rel="noopener">
-            <div className="cert-icon">⚡</div>
-            <div className="cert-body">
-              <p className="cert-name">JavaScript do Zero ao Avançado 2025</p>
-              <p className="cert-issuer">Udemy · Novembro 2025</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-50d1f3df-8229-4954-a301-7dc8660008fa/" target="_blank" rel="noopener">
-            <div className="cert-icon">⚡</div>
-            <div className="cert-body">
-              <p className="cert-name">JavaScript</p>
-              <p className="cert-issuer">Udemy · Novembro 2025</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
           <a className="cert-card" href="https://www.udemy.com/certificate/UC-5e2facf7-8439-4609-9896-5974b2b34c22/" target="_blank" rel="noopener">
             <div className="cert-icon">🗄️</div>
             <div className="cert-body">
               <p className="cert-name">Banco de Dados SQL do Zero ao Avançado</p>
               <p className="cert-issuer">Udemy · Março 2026</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-ec92ebf5-56d6-4589-98a0-92fb0f42e491/" target="_blank" rel="noopener">
-            <div className="cert-icon">🗄️</div>
-            <div className="cert-body">
-              <p className="cert-name">Banco de Dados SQLite com Python 3</p>
-              <p className="cert-issuer">Udemy · Agosto 2024</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-f3d1968c-6f16-4864-9328-eff4a8b5a954/" target="_blank" rel="noopener">
-            <div className="cert-icon">💡</div>
-            <div className="cert-body">
-              <p className="cert-name">Algoritmos e Lógica de Programação — Curso Completo</p>
-              <p className="cert-issuer">Udemy · Junho 2024</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-53333fcc-c949-4faa-82c3-a54de285cff7.pdf" target="_blank" rel="noopener">
-            <div className="cert-icon">🐍</div>
-            <div className="cert-body">
-              <p className="cert-name">Programação Python do Zero ao Avançado + Projetos Reais</p>
-              <p className="cert-issuer">Udemy · Junho 2024</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-ca0a657a-b0fc-48b3-b344-b2e66596449d/" target="_blank" rel="noopener">
-            <div className="cert-icon">💻</div>
-            <div className="cert-body">
-              <p className="cert-name">Fundamentos de Programação — Aprenda do Zero!</p>
-              <p className="cert-issuer">Udemy · Março 2024</p>
               <span className="cert-badge">↗ ver certificado</span>
             </div>
           </a>
@@ -154,23 +106,16 @@ export function Certificates() {
               <span className="cert-badge">↗ ver certificado</span>
             </div>
           </a>
-          <div className="cert-card cert-card-static">
-            <div className="cert-icon">🤖</div>
-            <div className="cert-body">
-              <p className="cert-name">Mestres da Automação</p>
-              <p className="cert-issuer">Mestres da Automação · Fevereiro 2025</p>
-              <span className="cert-badge cert-badge-muted">30 horas</span>
-            </div>
-          </div>
-          <div className="cert-card cert-card-static">
-            <div className="cert-icon">🏛️</div>
-            <div className="cert-body">
-              <p className="cert-name">Inteligência Estratégica</p>
-              <p className="cert-issuer">UNIFACEX · Dezembro 2023</p>
-              <span className="cert-badge cert-badge-muted">Conclusão</span>
-            </div>
-          </div>
         </div>
+        <p className="certs-more">
+          Também concluí:{' '}
+          <a href="https://www.udemy.com/certificate/UC-e48ea78b-fc7e-4b94-aa86-b176839190d6/" target="_blank" rel="noopener">JavaScript do Zero ao Avançado</a>,{' '}
+          <a href="https://www.udemy.com/certificate/UC-50d1f3df-8229-4954-a301-7dc8660008fa/" target="_blank" rel="noopener">JavaScript</a>,{' '}
+          <a href="https://www.udemy.com/certificate/UC-ec92ebf5-56d6-4589-98a0-92fb0f42e491/" target="_blank" rel="noopener">SQLite com Python</a>,{' '}
+          <a href="https://www.udemy.com/certificate/UC-f3d1968c-6f16-4864-9328-eff4a8b5a954/" target="_blank" rel="noopener">Algoritmos e Lógica</a>,{' '}
+          <a href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-53333fcc-c949-4faa-82c3-a54de285cff7.pdf" target="_blank" rel="noopener">Python do Zero ao Avançado</a>,{' '}
+          <a href="https://www.udemy.com/certificate/UC-ca0a657a-b0fc-48b3-b344-b2e66596449d/" target="_blank" rel="noopener">Fundamentos de Programação</a>, Mestres da Automação (30h) e Inteligência Estratégica (UNIFACEX).
+        </p>
       </section>
   );
 }
@@ -183,23 +128,24 @@ export function About() {
         <div className="about-grid">
           <div className="about-text">
             <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>
+            <p className="about-note">688 contribuições e 30+ repositórios públicos no GitHub em 2026.</p>
           </div>
           <div className="about-stats">
             <div className="stat-box">
-              <span className="stat-num">688</span>
-              <p className="stat-lbl">Contribuições em 2026</p>
+              <span className="stat-num">175</span>
+              <p className="stat-lbl">Testes unitários no CantinaGO</p>
             </div>
             <div className="stat-box">
-              <span className="stat-num">30+</span>
-              <p className="stat-lbl">Repositórios</p>
+              <span className="stat-num">30,2%</span>
+              <p className="stat-lbl">Ganho de velocidade no atendimento</p>
             </div>
             <div className="stat-box">
-              <span className="stat-num">96%</span>
-              <p className="stat-lbl">Taxa de commits</p>
+              <span className="stat-num">6</span>
+              <p className="stat-lbl">Meses de estágio Full Stack</p>
             </div>
             <div className="stat-box">
-              <span className="stat-num">8+</span>
-              <p className="stat-lbl">Tecnologias</p>
+              <span className="stat-num">5</span>
+              <p className="stat-lbl">Projetos com demo ou código</p>
             </div>
           </div>
         </div>

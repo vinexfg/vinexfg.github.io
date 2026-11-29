@@ -46,6 +46,7 @@ export function Projects() {
     <section id="projects">
       <p className="sec-label">Portfólio</p>
       <h2 className="sec-title">Projetos no GitHub</h2>
+      <p className="projects-note">Capturas com dados fictícios de demonstração.</p>
       <div className="projects-grid">
         {projects.map(project => <ProjectCard key={project.name} project={project} onOpen={openImage} />)}
       </div>

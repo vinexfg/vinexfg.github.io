@@ -419,6 +419,7 @@ section:last-child{border-bottom:none}
 .project-image-link span::before{content:"⤢";font-size:.8rem;line-height:1}
 .project-image-link:hover span,.project-image-link:focus-visible span{opacity:1;transform:none}
 .project-figure figcaption{margin-top:.5rem;color:var(--muted);font-size:.8125rem;line-height:1.45}
+.projects-note{margin:-1.1rem 0 1.4rem;color:var(--muted);font-size:.8125rem;line-height:1.5}
 
 .image-dialog{
   position:fixed;inset:0;margin:auto;width:min(96vw,90rem);max-width:none;max-height:94dvh;
@@ -475,10 +476,14 @@ section:last-child{border-bottom:none}
   font-family:'DM Mono',monospace;font-size:.68rem;
 }
 .cert-badge-muted{background:var(--tag-bg);color:var(--muted)}
+.certs-more{margin-top:1rem;color:var(--muted);font-size:.8125rem;line-height:1.7}
+.certs-more a{color:var(--accent);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.certs-more a:hover{color:var(--accent-deep)}
 
 /* ============================ ABOUT ============================ */
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.75rem,4vw,3.5rem);align-items:start}
 .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:1.0625rem}
+.about-text .about-note{font-size:.875rem;line-height:1.6;margin-top:-.25rem;opacity:.85}
 .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 .stat-box{
   position:relative;padding:1.35rem 1.1rem;

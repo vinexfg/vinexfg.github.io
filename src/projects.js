@@ -15,10 +15,10 @@ export const projects = [
     "images": [
       {
         "src": "/assets/backup-restore-checker-painel.webp",
-        "alt": "Painel de testes de restauração com dados fictícios: cartão de novo teste, taxa de aprovação e duração média por etapa.",
+        "alt": "Painel de testes de restauração: cartão de novo teste, taxa de aprovação e duração média por etapa.",
         "width": 1440,
         "height": 900,
-        "caption": "Painel de restauração com dados fictícios"
+        "caption": "Painel de restauração"
       },
       {
         "src": "/assets/backup-restore-checker.webp",
@@ -50,16 +50,16 @@ export const projects = [
     "images": [
       {
         "src": "/assets/dentefacil-gestao.webp",
-        "alt": "Painel de gestão do DenteFácil com indicadores de pacientes, consultas do dia e cadastros recentes de exemplo.",
+        "alt": "Painel de gestão do DenteFácil com indicadores de pacientes, consultas do dia e cadastros recentes.",
         "width": 1440,
         "height": 1120,
-        "caption": "Painel de gestão com dados fictícios"
+        "caption": "Painel de gestão"
       }
     ]
   },
   {
     "name": "BIBLIOTECA_FLOCA",
-    "description": "Sistema de gerenciamento de biblioteca desenvolvido em Python com cadastro, busca e controle de acervo.",
+    "description": "Aplicativo desktop em Python/Tkinter para empréstimos de biblioteca: cadastro com máscaras, busca e filtros por status, renovação, importação/exportação de CSV e backups rotacionados. Coberto por 22 testes automatizados.",
     "links": [
       {
         "href": "https://github.com/vinexfg/BIBLIOTECA_FLOCA",
@@ -68,16 +68,17 @@ export const projects = [
     ],
     "tags": [
       "Python",
-      "CRUD",
-      "Sistema"
+      "Tkinter",
+      "CSV",
+      "pytest"
     ],
     "images": [
       {
         "src": "/assets/biblioteca-floca-emprestimos.webp",
-        "alt": "Tela da Biblioteca Floca com formulário, busca, filtros e tabela de empréstimos preenchida com quatro registros fictícios.",
+        "alt": "Tela da Biblioteca Floca com formulário, busca, filtros e tabela de empréstimos com registros de exemplo.",
         "width": 1180,
         "height": 810,
-        "caption": "Empréstimos com dados fictícios"
+        "caption": "Empréstimos"
       }
     ]
   },
@@ -106,10 +107,10 @@ export const projects = [
     "images": [
       {
         "src": "/assets/cantinago-cardapio.webp",
-        "alt": "Cardápio do CantinaGO com seleção de cantina, produtos e preços de exemplo.",
+        "alt": "Cardápio do CantinaGO com seleção de cantina, produtos e preços.",
         "width": 760,
         "height": 560,
-        "caption": "Cardápio do CantinaGO com dados fictícios"
+        "caption": "Cardápio"
       }
     ]
   },

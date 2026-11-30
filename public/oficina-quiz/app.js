@@ -157,6 +157,7 @@
       acertos += 1;
       el.feedbackTitle.textContent = "Resposta certa";
       el.feedbackTitle.classList.remove("bad");
+      celebrar(botoes[certa]);
     } else {
       el.feedbackTitle.textContent = escolha === null
         ? "Tempo esgotado. A resposta certa é " + LETRAS[certa] + "."
@@ -165,11 +166,43 @@
       erros.push({ indice: indice, escolha: escolha });
     }
 
+    el.feedback.classList.toggle("good", escolha === certa);
     el.feedbackText.textContent = q.explain;
     el.feedback.hidden = false;
     el.confirm.hidden = true;
     el.next.hidden = false;
     el.next.focus();
+  }
+
+  // Comemora só quando a pessoa acertou: cartão pulsa e solta partículas.
+  function celebrar(botao) {
+    if (!botao) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    botao.classList.add("just-right");
+
+    const antigo = el.options.querySelector(".burst");
+    if (antigo) antigo.remove();
+
+    const burst = document.createElement("span");
+    burst.className = "burst";
+    burst.setAttribute("aria-hidden", "true");
+
+    const PARTES = 10;
+    for (let i = 0; i < PARTES; i++) {
+      const angulo = (Math.PI * 2 * i) / PARTES - Math.PI / 2;
+      const distancia = 34 + (i % 3) * 11;
+      const parte = document.createElement("i");
+      parte.style.setProperty("--dx", Math.round(Math.cos(angulo) * distancia) + "px");
+      parte.style.setProperty("--dy", Math.round(Math.sin(angulo) * distancia) + "px");
+      parte.style.setProperty("--atraso", (i % 4) * 0.02 + "s");
+      burst.appendChild(parte);
+    }
+
+    botao.appendChild(burst);
+    window.setTimeout(function () {
+      burst.remove();
+    }, 1000);
   }
 
   function avancar() {

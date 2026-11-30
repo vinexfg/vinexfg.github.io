@@ -7,7 +7,7 @@ export function Hero() {
           <p className="hero-desc"><strong>Desenvolvedor Full Stack com foco em Node.js.</strong> Crio aplicações web com Express, PostgreSQL e React.</p>
           <div className="hero-ctas">
             <a href="#projects" className="btn btn-primary">Ver projetos</a>
-            <a href="/assets/Curriculo_Vinicius_Almeida__.pdf" className="btn btn-outline" download>Baixar currículo</a>
+            <a href="/assets/curriculo-vinicius-almeida.pdf" className="btn btn-outline" download>Baixar currículo</a>
           </div>
         </div>
         <div className="hero-visual">

@@ -19,51 +19,41 @@
   html, body { margin: 0; padding: 0; }
   body {
     width: 210mm;
-    padding: 4mm 14mm 4mm;
+    padding: 5mm 17mm 8mm;
     font-family: 'DejaVuCV', "DejaVu Sans", Verdana, Arial, sans-serif;
-    font-size: 8.9pt;
-    line-height: 1.28;
+    font-size: 9.4pt;
+    line-height: 1.34;
     color: #203044;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   a { color: #16586f; text-decoration: none; }
-  h1 {
-    margin: 0;
-    font-size: 24pt;
-    line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -.01em;
-  }
-  .role { margin: 2px 0 0; font-size: 10.6pt; }
-  .contact { margin: 5px 0 0; font-size: 9pt; line-height: 1.45; }
+  h1 { margin: 0; font-size: 25pt; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; }
+  .role { margin: 2px 0 0; font-size: 11pt; }
+  .contact { margin: 5px 0 0; font-size: 9.4pt; line-height: 1.45; }
   .contact b { font-weight: 400; color: #203044; }
-  .contact .sep { color: #7c8894; padding: 0 3px; }
+  .contact .sep { color: #7c8894; padding: 0 4px; }
   h2 {
-    margin: 7px 0 3px;
-    font-size: 10pt;
+    margin: 12px 0 4px;
+    font-size: 10.2pt;
     font-weight: 700;
-    letter-spacing: .06em;
+    letter-spacing: .05em;
     text-transform: uppercase;
     color: #164e66;
   }
   p { margin: 0; }
-  ul { margin: 1px 0 0; padding-left: 12px; list-style: none; }
-  li { position: relative; margin-bottom: 1px; padding-left: 2px; }
-  li::before {
-    content: "-";
-    position: absolute; left: -10px;
-    color: #7c8894;
-  }
-  .item { margin-bottom: 4px; page-break-inside: avoid; }
+  ul { margin: 1px 0 0; padding-left: 13px; list-style: none; }
+  li { position: relative; margin-bottom: 0; }
+  li::before { content: "-"; position: absolute; left: -11px; color: #7c8894; }
+  .item { margin-bottom: 6px; page-break-inside: avoid; }
   .item:last-child { margin-bottom: 0; }
   .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .t { font-weight: 700; font-size: 10pt; }
+  .t { font-weight: 700; }
   .t span { font-weight: 400; }
-  .meta { font-size: 8.6pt; color: #42556a; white-space: nowrap; }
+  .meta { font-size: 8.8pt; color: #42556a; white-space: nowrap; }
   .stack { font-size: 8.5pt; color: #42556a; margin-top: 1px; }
   .link { font-size: 8.5pt; }
-  .block { margin-bottom: 3px; }
+  .block { margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -81,7 +71,7 @@
 
 <section>
   <h2>Resumo Profissional</h2>
-  <p>Desenvolvedor Full Stack, formado pelo SENAC (Programador Full Stack, 388h) e cursando Engenharia de Software na Estácio. Há três anos desenvolvo software sob demanda para clientes, com aplicações em produção: sistema de pedidos com 175 testes automatizados e deploy contínuo, e painel de validação de backups. Trabalho com React, Node.js, Express e PostgreSQL, com arquitetura em camadas, testes e CI/CD. Busco estágio ou vaga júnior em desenvolvimento, em Natal/RN ou remoto.</p>
+  <p>Desenvolvedor Full Stack, formado pelo SENAC e cursando Engenharia de Software. Três anos de projetos sob demanda para clientes, com React, Node.js, Express e PostgreSQL. Busco estágio ou vaga júnior, em Natal/RN ou remoto.</p>
 </section>
 
 <section>
@@ -90,7 +80,7 @@
     <li>Front-end: React, TypeScript, JavaScript, HTML e CSS</li>
     <li>Back-end: Node.js, Express e Python</li>
     <li>Dados: PostgreSQL, MySQL e Power BI</li>
-    <li>Arquitetura e práticas: Clean Architecture, testes automatizados (Vitest, pytest), CI/CD, Git e GitHub</li>
+    <li>Práticas: Clean Architecture, testes automatizados (Vitest, pytest), CI/CD, Git e GitHub</li>
   </ul>
 </section>
 
@@ -100,23 +90,22 @@
   <div class="item">
     <p class="line"><span class="t">Freelance <span>- Desenvolvedor de software sob demanda</span></span><span class="meta">2023 - atual | remoto</span></p>
     <ul>
-      <li>Desenvolvo sites, sistemas e automações para pequenos negócios e profissionais, do levantamento do problema à entrega, com escopo e prazo combinados direto com o cliente.</li>
-      <li>Entrego em React, Node.js/Express e PostgreSQL, com versionamento no GitHub e deploy na Vercel e no Render.</li>
+      <li>Desenvolvo sites, sistemas e automações para pequenos negócios, do escopo à entrega.</li>
     </ul>
   </div>
 
   <div class="item">
     <p class="line"><span class="t">LacPoint <span>- Estagiário em Desenvolvimento Full Stack</span></span><span class="meta">2025 | 6 meses</span></p>
     <ul>
-      <li>Desenvolvi as interfaces em React que consumiam a API em Node.js/Express do sistema interno.</li>
-      <li>Implementei operações de CRUD e modelei as consultas PostgreSQL que alimentavam os gráficos de acompanhamento.</li>
+      <li>Desenvolvi interfaces em React consumindo a API em Node.js/Express.</li>
+      <li>Implementei CRUD e criei gráficos com dados do PostgreSQL.</li>
     </ul>
   </div>
 
   <div class="item">
     <p class="line"><span class="t">Teleperformance (TP) <span>- Expert em Atendimento ao Cliente</span></span><span class="meta">out. 2024 - mar. 2025</span></p>
     <ul>
-      <li>Atendi e dei suporte a clientes, resolvendo solicitações sob metas de tempo e qualidade.</li>
+      <li>Atendimento e suporte a clientes, com esclarecimento de dúvidas e resolução de solicitações.</li>
     </ul>
   </div>
 </section>
@@ -126,10 +115,10 @@
 
   <div class="item">
     <p class="line"><span class="t">CantinaGO</span><a class="link" href="https://github.com/Rodrygo88/cantina_go">github.com/Rodrygo88/cantina_go</a></p>
-    <p class="stack">Node.js, Express, PostgreSQL, React 19, JWT, Vitest, SSE e CI/CD</p>
+    <p class="stack">Node.js, Express, PostgreSQL, React 19, JWT, Vitest, CI/CD e SSE</p>
     <ul>
-      <li>Desenvolvi em equipe um sistema de pedidos para as cantinas da instituição, que aumentou em 30,2% a velocidade de atendimento.</li>
-      <li>Implementei notificações em tempo real via SSE e 175 testes unitários com Vitest, com CI no GitHub Actions e deploy no Render e na Vercel.</li>
+      <li>Desenvolvi em equipe um sistema de pedidos, com aumento de 30,2% na velocidade de atendimento.</li>
+      <li>Implementei notificações via SSE e 175 testes unitários com Vitest, com CI e deploy automático.</li>
       <li>Adaptei o sistema para pessoas com deficiência visual ou mobilidade reduzida nas mãos.</li>
     </ul>
   </div>
@@ -139,8 +128,8 @@
     <p class="stack">PostgreSQL, Node.js, PowerShell, React, TypeScript e GitHub Actions</p>
     <ul>
       <li>Restaurei backups em um PostgreSQL isolado e detectei registros ausentes após a restauração.</li>
-      <li>Criei um painel para acompanhar a execução e a duração de cada etapa da validação.</li>
-      <li>Validei o fluxo completo no GitHub Actions, com execução aprovada.</li>
+      <li>Criei um painel para acompanhar a execução e a duração de cada etapa.</li>
+      <li>Validei o fluxo no GitHub Actions, com execução aprovada.</li>
     </ul>
   </div>
 
@@ -148,8 +137,8 @@
     <p class="line"><span class="t">Machine Airsoft</span><span class="meta">projeto pessoal</span></p>
     <p class="stack">Windows, API local em Node.js e PostgreSQL embarcado</p>
     <ul>
-      <li>Desenvolvi um aplicativo desktop para compras, baixas de estoque e ordens de manutenção, com PostgreSQL embarcado para manter os dados entre sessões.</li>
-      <li>Validei os fluxos de compra, baixa, bloqueio por saldo insuficiente, manutenção e reabertura.</li>
+      <li>Desenvolvi um aplicativo desktop para compras, baixas de estoque e ordens de manutenção, com PostgreSQL embarcado.</li>
+      <li>Validei compra, baixa, bloqueio por saldo insuficiente, manutenção e reabertura.</li>
     </ul>
   </div>
 
@@ -157,7 +146,7 @@
     <p class="line"><span class="t">DenteFácil</span><a class="link" href="https://github.com/vinexfg/fabs">github.com/vinexfg/fabs</a></p>
     <p class="stack">React, Node.js, Express, PostgreSQL, JWT, Tailwind CSS, Vite e Railway</p>
     <ul>
-      <li>Desenvolvi um sistema full stack para gestão de clínica odontológica, com autenticação JWT e controle de usuários.</li>
+      <li>Desenvolvi um sistema full stack para clínica odontológica, com autenticação JWT e controle de usuários.</li>
       <li>Implementei a geração de relatórios e publiquei o sistema no Railway.</li>
     </ul>
   </div>

@@ -98,14 +98,14 @@ export function Certificates() {
               <span className="cert-badge">↗ ver certificado</span>
             </div>
           </a>
-          <a className="cert-card" href="https://www.cursoenvideo.com/certificates/certificado/?course_id=41356&cert-nonce=28ab4e2f46" target="_blank" rel="noopener">
+          <div className="cert-card cert-card-static">
             <div className="cert-icon">🔧</div>
             <div className="cert-body">
               <p className="cert-name">Git e GitHub</p>
               <p className="cert-issuer">Curso em Vídeo · Março 2024</p>
-              <span className="cert-badge">↗ ver certificado</span>
+              <span className="cert-badge cert-badge-muted">concluído</span>
             </div>
-          </a>
+          </div>
         </div>
         <p className="certs-more-title">Outros cursos e certificações</p>
         <div className="certs-grid certs-grid-compact">

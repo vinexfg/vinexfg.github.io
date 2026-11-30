@@ -2,106 +2,111 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Vinicius Almeida — Currículo</title>
+<title>Vinicius Almeida - Curriculo</title>
 <style>
   @page { size: A4; margin: 0; }
+  @font-face {
+    font-family: 'DejaVuCV';
+    src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: 'DejaVuCV';
+    src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal; font-display: block;
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     width: 210mm;
-    padding: 7mm 12.5mm 4mm;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 8.35pt;
+    padding: 4mm 14mm 4mm;
+    font-family: 'DejaVuCV', "DejaVu Sans", Verdana, Arial, sans-serif;
+    font-size: 8.9pt;
     line-height: 1.28;
-    color: #1d1d1b;
+    color: #203044;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  a { color: #1a6b4a; text-decoration: none; }
-  h1, h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; }
-  h1 { font-size: 19.5pt; line-height: 1.05; letter-spacing: -.01em; }
-  .role {
-    margin: 3px 0 0;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase;
-    color: #1a6b4a;
+  a { color: #16586f; text-decoration: none; }
+  h1 {
+    margin: 0;
+    font-size: 24pt;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -.01em;
   }
-  .contact {
-    margin: 6px 0 0;
-    font-size: 8.2pt; color: #4a4a45;
-  }
-  .contact .sep { color: #b9b9ae; padding: 0 4px; }
-  header { padding-bottom: 6px; border-bottom: 2px solid #1d1d1b; }
-  section { margin-top: 3.5px; }
+  .role { margin: 2px 0 0; font-size: 10.6pt; }
+  .contact { margin: 5px 0 0; font-size: 9pt; line-height: 1.45; }
+  .contact b { font-weight: 400; color: #203044; }
+  .contact .sep { color: #7c8894; padding: 0 3px; }
   h2 {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase;
-    color: #4a4a43; font-weight: 400;
-    padding-bottom: 2px; border-bottom: 1px solid #dcdcd2;
-    margin-bottom: 4px;
+    margin: 7px 0 3px;
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #164e66;
   }
-  .summary { margin: 0; }
-  .item { margin-bottom: 3px; page-break-inside: avoid; }
+  p { margin: 0; }
+  ul { margin: 1px 0 0; padding-left: 12px; list-style: none; }
+  li { position: relative; margin-bottom: 1px; padding-left: 2px; }
+  li::before {
+    content: "-";
+    position: absolute; left: -10px;
+    color: #7c8894;
+  }
+  .item { margin-bottom: 4px; page-break-inside: avoid; }
   .item:last-child { margin-bottom: 0; }
-  .item-head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  }
-  .item-title { font-weight: 600; font-size: 9.4pt; }
-  .item-title span { font-weight: 400; color: #3d3d38; }
-  .item-meta {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.2pt; color: #6b6b63; white-space: nowrap;
-  }
-  .item-sub { color: #3d3d38; font-style: italic; margin-top: 1px; }
-  ul { margin: 3px 0 0; padding-left: 11px; }
-  li { margin-bottom: .5px; }
-  .stack {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 7.4pt; color: #6b6b63; letter-spacing: .02em;
-  }
-  .link { font-size: 8pt; }
-  .skills p { margin: 0 0 1.5px; }
-  .skills b { font-weight: 600; }
-  .certs { margin: 0; padding-left: 11px; columns: 2; column-gap: 9mm; }
-  .certs li { margin-bottom: 1px; break-inside: avoid; }
-  .education p { margin: 0 0 2px; }
-  .education .when { color: #6b6b63; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .t { font-weight: 700; font-size: 10pt; }
+  .t span { font-weight: 400; }
+  .meta { font-size: 8.6pt; color: #42556a; white-space: nowrap; }
+  .stack { font-size: 8.5pt; color: #42556a; margin-top: 1px; }
+  .link { font-size: 8.5pt; }
+  .block { margin-bottom: 3px; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Vinicius Almeida</h1>
-  <p class="role">Desenvolvedor Full Stack</p>
+  <p class="role">Desenvolvedor Full Stack | React, Node.js e PostgreSQL</p>
   <p class="contact">
-    viniciusalmeida20v@gmail.com<span class="sep">·</span>(84) 99844-1514<span class="sep">·</span>Natal, RN<span class="sep">·</span><a href="https://github.com/vinexfg">github.com/vinexfg</a><span class="sep">·</span><a href="https://www.linkedin.com/in/vinicius-almeida/">linkedin.com/in/vinicius-almeida</a><span class="sep">·</span><a href="https://vinexfg.github.io">vinexfg.github.io</a>
+    <b>E-mail:</b> viniciusalmeida20v@gmail.com<span class="sep">|</span><b>Telefone:</b> (84) 99844-1514<span class="sep">|</span><b>Local:</b> Natal, RN
+  </p>
+  <p class="contact">
+    <b>GitHub:</b> <a href="https://github.com/vinexfg">github.com/vinexfg</a><span class="sep">|</span><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/vinicius-almeida/">linkedin.com/in/vinicius-almeida</a><span class="sep">|</span><b>Portfólio:</b> <a href="https://vinexfg.github.io">vinexfg.github.io</a>
   </p>
 </header>
 
 <section>
-  <h2>Resumo</h2>
-  <p class="summary">Desenvolvedor Full Stack formado pelo SENAC (Programador Full Stack, 388h), cursando Engenharia de Software (Estácio), com software em produção: sistema de pedidos com 175 testes automatizados e deploy contínuo, painel de validação de backups e três anos de projetos sob demanda para clientes. Busco estágio ou vaga júnior em desenvolvimento, em Natal/RN ou remoto.</p>
+  <h2>Resumo Profissional</h2>
+  <p>Desenvolvedor Full Stack, formado pelo SENAC (Programador Full Stack, 388h) e cursando Engenharia de Software na Estácio. Há três anos desenvolvo software sob demanda para clientes, com aplicações em produção: sistema de pedidos com 175 testes automatizados e deploy contínuo, e painel de validação de backups. Trabalho com React, Node.js, Express e PostgreSQL, com arquitetura em camadas, testes e CI/CD. Busco estágio ou vaga júnior em desenvolvimento, em Natal/RN ou remoto.</p>
 </section>
 
 <section>
-  <h2>Experiência</h2>
+  <h2>Habilidades</h2>
+  <ul>
+    <li>Front-end: React, TypeScript, JavaScript, HTML e CSS</li>
+    <li>Back-end: Node.js, Express e Python</li>
+    <li>Dados: PostgreSQL, MySQL e Power BI</li>
+    <li>Arquitetura e práticas: Clean Architecture, testes automatizados (Vitest, pytest), CI/CD, Git e GitHub</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Experiência Profissional</h2>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title">Freelance <span>— Desenvolvedor de software sob demanda</span></p>
-      <p class="item-meta">2023 – atual · remoto</p>
-    </div>
+    <p class="line"><span class="t">Freelance <span>- Desenvolvedor de software sob demanda</span></span><span class="meta">2023 - atual | remoto</span></p>
     <ul>
       <li>Desenvolvo sites, sistemas e automações para pequenos negócios e profissionais, do levantamento do problema à entrega, com escopo e prazo combinados direto com o cliente.</li>
-      <li>Stack de entrega: React, Node.js/Express e PostgreSQL, com versionamento no GitHub e deploy na Vercel e no Render.</li>
+      <li>Entrego em React, Node.js/Express e PostgreSQL, com versionamento no GitHub e deploy na Vercel e no Render.</li>
     </ul>
   </div>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title"><a href="https://lacpoint.com.br/">LacPoint</a> <span>— Estagiário em Desenvolvimento Full Stack</span></p>
-      <p class="item-meta">2025 · 6 meses</p>
-    </div>
+    <p class="line"><span class="t">LacPoint <span>- Estagiário em Desenvolvimento Full Stack</span></span><span class="meta">2025 | 6 meses</span></p>
     <ul>
       <li>Desenvolvi as interfaces em React que consumiam a API em Node.js/Express do sistema interno.</li>
       <li>Implementei operações de CRUD e modelei as consultas PostgreSQL que alimentavam os gráficos de acompanhamento.</li>
@@ -109,12 +114,9 @@
   </div>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title"><a href="https://www.tp.com/pt-br/localizacoes/brasil/">Teleperformance (TP)</a> <span>— Expert em Atendimento ao Cliente</span></p>
-      <p class="item-meta">out. 2024 – mar. 2025</p>
-    </div>
+    <p class="line"><span class="t">Teleperformance (TP) <span>- Expert em Atendimento ao Cliente</span></span><span class="meta">out. 2024 - mar. 2025</span></p>
     <ul>
-      <li>Atendimento e suporte a clientes, com resolução de solicitações sob metas de tempo e qualidade.</li>
+      <li>Atendi e dei suporte a clientes, resolvendo solicitações sob metas de tempo e qualidade.</li>
     </ul>
   </div>
 </section>
@@ -123,77 +125,66 @@
   <h2>Projetos</h2>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title">CantinaGO</p>
-      <p class="item-meta"><a class="link" href="https://github.com/Rodrygo88/cantina_go">código</a></p>
-    </div>
-    <p class="stack">Node.js · Express · PostgreSQL · React 19 · JWT · Vitest · SSE · CI/CD</p>
+    <p class="line"><span class="t">CantinaGO</span><a class="link" href="https://github.com/Rodrygo88/cantina_go">github.com/Rodrygo88/cantina_go</a></p>
+    <p class="stack">Node.js, Express, PostgreSQL, React 19, JWT, Vitest, SSE e CI/CD</p>
     <ul>
-      <li>Sistema de pedidos para as cantinas da instituição, desenvolvido em equipe; aumentou em 30,2% a velocidade de atendimento.</li>
-      <li>Implementei notificações em tempo real via SSE e 175 testes unitários com Vitest, além do CI no GitHub Actions e do deploy no Render e na Vercel.</li>
+      <li>Desenvolvi em equipe um sistema de pedidos para as cantinas da instituição, que aumentou em 30,2% a velocidade de atendimento.</li>
+      <li>Implementei notificações em tempo real via SSE e 175 testes unitários com Vitest, com CI no GitHub Actions e deploy no Render e na Vercel.</li>
       <li>Adaptei o sistema para pessoas com deficiência visual ou mobilidade reduzida nas mãos.</li>
     </ul>
   </div>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title">Backup Restore Checker</p>
-      <p class="item-meta"><a class="link" href="https://github.com/vinexfg/Backup-Restore-Checker">código</a></p>
-    </div>
-    <p class="stack">PostgreSQL · Node.js · PowerShell · React · TypeScript · GitHub Actions</p>
+    <p class="line"><span class="t">Backup Restore Checker</span><a class="link" href="https://github.com/vinexfg/Backup-Restore-Checker">github.com/vinexfg/Backup-Restore-Checker</a></p>
+    <p class="stack">PostgreSQL, Node.js, PowerShell, React, TypeScript e GitHub Actions</p>
     <ul>
       <li>Restaurei backups em um PostgreSQL isolado e detectei registros ausentes após a restauração.</li>
-      <li>Criei um painel para acompanhar a execução e a duração de cada etapa, com o fluxo validado no GitHub Actions.</li>
+      <li>Criei um painel para acompanhar a execução e a duração de cada etapa da validação.</li>
+      <li>Validei o fluxo completo no GitHub Actions, com execução aprovada.</li>
     </ul>
   </div>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title">Machine Airsoft</p>
-      <p class="item-meta">projeto pessoal</p>
-    </div>
-    <p class="stack">Windows · API local em Node.js · PostgreSQL embarcado</p>
+    <p class="line"><span class="t">Machine Airsoft</span><span class="meta">projeto pessoal</span></p>
+    <p class="stack">Windows, API local em Node.js e PostgreSQL embarcado</p>
     <ul>
-      <li>Aplicativo desktop para compras, baixas de estoque e ordens de manutenção, com PostgreSQL embarcado para manter os dados entre sessões; validei os fluxos de compra, baixa, bloqueio por saldo insuficiente, manutenção e reabertura.</li>
+      <li>Desenvolvi um aplicativo desktop para compras, baixas de estoque e ordens de manutenção, com PostgreSQL embarcado para manter os dados entre sessões.</li>
+      <li>Validei os fluxos de compra, baixa, bloqueio por saldo insuficiente, manutenção e reabertura.</li>
     </ul>
   </div>
 
   <div class="item">
-    <div class="item-head">
-      <p class="item-title">DenteFácil</p>
-      <p class="item-meta"><a class="link" href="https://github.com/vinexfg/fabs">código</a></p>
-    </div>
-    <p class="stack">React · Node.js · Express · PostgreSQL · JWT · Tailwind CSS · Vite · Railway</p>
+    <p class="line"><span class="t">DenteFácil</span><a class="link" href="https://github.com/vinexfg/fabs">github.com/vinexfg/fabs</a></p>
+    <p class="stack">React, Node.js, Express, PostgreSQL, JWT, Tailwind CSS, Vite e Railway</p>
     <ul>
-      <li>Sistema full stack para gestão de clínica odontológica com autenticação JWT e controle de usuários; implementei a geração de relatórios e publiquei no Railway.</li>
+      <li>Desenvolvi um sistema full stack para gestão de clínica odontológica, com autenticação JWT e controle de usuários.</li>
+      <li>Implementei a geração de relatórios e publiquei o sistema no Railway.</li>
     </ul>
   </div>
 </section>
 
-<section class="skills">
-  <h2>Habilidades técnicas</h2>
-  <p><b>Front-end:</b> React, TypeScript, JavaScript, HTML e CSS</p>
-  <p><b>Back-end:</b> Node.js, Express e Python</p>
-  <p><b>Dados:</b> PostgreSQL, MySQL e Power BI</p>
-  <p><b>Arquitetura e práticas:</b> Clean Architecture, testes automatizados (Vitest, pytest), CI/CD, Git e GitHub</p>
-</section>
-
-<section class="education">
-  <h2>Formação acadêmica</h2>
-  <p>Engenharia de Software — Estácio <span class="when">· em andamento</span></p>
-  <p>Técnico em Análise e Desenvolvimento de Sistemas — SENAC <span class="when">· em andamento</span></p>
-  <p>Programador Full Stack — SENAC <span class="when">· 388h · concluído em maio de 2026</span></p>
+<section>
+  <h2>Formação Acadêmica</h2>
+  <div class="block">
+    <p class="line"><span class="t">Programador Full Stack <span>- SENAC</span></span><span class="meta">388h | concluído em maio de 2026</span></p>
+  </div>
+  <div class="block">
+    <p class="line"><span class="t">Engenharia de Software <span>- Estácio</span></span><span class="meta">graduação em andamento</span></p>
+  </div>
+  <div class="block">
+    <p class="line"><span class="t">Técnico em Análise e Desenvolvimento de Sistemas <span>- SENAC</span></span><span class="meta">em andamento</span></p>
+  </div>
 </section>
 
 <section>
   <h2>Certificações</h2>
-  <ul class="certs">
-    <li>Banco de Dados SQL do Zero ao Avançado — Udemy · mar 2026</li>
-    <li>Aperfeiçoamento em Python com IA — SENAC · jun 2026</li>
-    <li>Microsoft Power BI — Básico (24h) — SENAC · jun 2025</li>
-    <li>Mestres da Automação (30h) · fev 2025</li>
-    <li>Git e GitHub — Curso em Vídeo · mar 2024</li>
-    <li>Inteligência Estratégica — UNIFACEX · dez 2023</li>
+  <ul>
+    <li>Aperfeiçoamento em Python com IA - SENAC, jun. 2026</li>
+    <li>Banco de Dados SQL do Zero ao Avançado - Udemy, mar. 2026 (3 meses)</li>
+    <li>Microsoft Power BI Básico - SENAC, jun. 2025 (24h)</li>
+    <li>Mestres da Automação - fev. 2025 (30h)</li>
+    <li>Git e GitHub - Curso em Vídeo, mar. 2024</li>
+    <li>Inteligência Estratégica - UNIFACEX, dez. 2023</li>
   </ul>
 </section>
 

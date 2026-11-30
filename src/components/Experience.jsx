@@ -7,11 +7,11 @@ export function Experience() {
           <article className="experience-item">
             <header>
               <h3>Freelance</h3>
-              <p className="experience-period">atual · sob demanda</p>
+              <p className="experience-period">2023 – atual · sob demanda</p>
             </header>
             <div>
               <p className="experience-role">Desenvolvedor de software para clientes</p>
-              <p className="skill-desc">Desenvolvo sites, sistemas e automações sob demanda para pequenos negócios e profissionais: entendo o problema, defino escopo e prazo direto com o cliente e entrego em React, Node.js e PostgreSQL.</p>
+              <p className="skill-desc">Há três anos desenvolvo sites, sistemas e automações sob demanda para pequenos negócios e profissionais: entendo o problema, defino escopo e prazo direto com o cliente e entrego em React, Node.js e PostgreSQL.</p>
             </div>
           </article>
           <article className="experience-item">

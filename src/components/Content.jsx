@@ -107,15 +107,65 @@ export function Certificates() {
             </div>
           </a>
         </div>
-        <p className="certs-more">
-          Também concluí:{' '}
-          <a href="https://www.udemy.com/certificate/UC-e48ea78b-fc7e-4b94-aa86-b176839190d6/" target="_blank" rel="noopener">JavaScript do Zero ao Avançado</a>,{' '}
-          <a href="https://www.udemy.com/certificate/UC-50d1f3df-8229-4954-a301-7dc8660008fa/" target="_blank" rel="noopener">JavaScript</a>,{' '}
-          <a href="https://www.udemy.com/certificate/UC-ec92ebf5-56d6-4589-98a0-92fb0f42e491/" target="_blank" rel="noopener">SQLite com Python</a>,{' '}
-          <a href="https://www.udemy.com/certificate/UC-f3d1968c-6f16-4864-9328-eff4a8b5a954/" target="_blank" rel="noopener">Algoritmos e Lógica</a>,{' '}
-          <a href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-53333fcc-c949-4faa-82c3-a54de285cff7.pdf" target="_blank" rel="noopener">Python do Zero ao Avançado</a>,{' '}
-          <a href="https://www.udemy.com/certificate/UC-ca0a657a-b0fc-48b3-b344-b2e66596449d/" target="_blank" rel="noopener">Fundamentos de Programação</a>, Mestres da Automação (30h) e Inteligência Estratégica (UNIFACEX).
-        </p>
+        <p className="certs-more-title">Outros cursos e certificações</p>
+        <div className="certs-grid certs-grid-compact">
+          <a className="cert-card" href="https://www.udemy.com/certificate/UC-e48ea78b-fc7e-4b94-aa86-b176839190d6/" target="_blank" rel="noopener">
+            <div className="cert-icon">⚡</div>
+            <div className="cert-body">
+              <p className="cert-name">JavaScript do Zero ao Avançado</p>
+              <p className="cert-issuer">Udemy · Novembro 2025</p>
+              <span className="cert-badge">↗ ver</span>
+            </div>
+          </a>
+          <div className="cert-card cert-card-static">
+            <div className="cert-icon">🤖</div>
+            <div className="cert-body">
+              <p className="cert-name">Mestres da Automação</p>
+              <p className="cert-issuer">Mestres da Automação · Fevereiro 2025</p>
+              <span className="cert-badge cert-badge-muted">30 horas</span>
+            </div>
+          </div>
+          <a className="cert-card" href="https://www.udemy.com/certificate/UC-ec92ebf5-56d6-4589-98a0-92fb0f42e491/" target="_blank" rel="noopener">
+            <div className="cert-icon">🗄️</div>
+            <div className="cert-body">
+              <p className="cert-name">Banco de Dados SQLite com Python 3</p>
+              <p className="cert-issuer">Udemy · Agosto 2024</p>
+              <span className="cert-badge">↗ ver</span>
+            </div>
+          </a>
+          <a className="cert-card" href="https://www.udemy.com/certificate/UC-f3d1968c-6f16-4864-9328-eff4a8b5a954/" target="_blank" rel="noopener">
+            <div className="cert-icon">💡</div>
+            <div className="cert-body">
+              <p className="cert-name">Algoritmos e Lógica de Programação</p>
+              <p className="cert-issuer">Udemy · Junho 2024</p>
+              <span className="cert-badge">↗ ver</span>
+            </div>
+          </a>
+          <a className="cert-card" href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-53333fcc-c949-4faa-82c3-a54de285cff7.pdf" target="_blank" rel="noopener">
+            <div className="cert-icon">🐍</div>
+            <div className="cert-body">
+              <p className="cert-name">Programação Python do Zero ao Avançado</p>
+              <p className="cert-issuer">Udemy · Junho 2024</p>
+              <span className="cert-badge">↗ ver</span>
+            </div>
+          </a>
+          <a className="cert-card" href="https://www.udemy.com/certificate/UC-ca0a657a-b0fc-48b3-b344-b2e66596449d/" target="_blank" rel="noopener">
+            <div className="cert-icon">💻</div>
+            <div className="cert-body">
+              <p className="cert-name">Fundamentos de Programação</p>
+              <p className="cert-issuer">Udemy · Março 2024</p>
+              <span className="cert-badge">↗ ver</span>
+            </div>
+          </a>
+          <div className="cert-card cert-card-static">
+            <div className="cert-icon">🏛️</div>
+            <div className="cert-body">
+              <p className="cert-name">Inteligência Estratégica</p>
+              <p className="cert-issuer">UNIFACEX · Dezembro 2023</p>
+              <span className="cert-badge cert-badge-muted">Conclusão</span>
+            </div>
+          </div>
+        </div>
       </section>
   );
 }

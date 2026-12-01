@@ -8,12 +8,16 @@ import { Experience } from './components/Experience';
 import { About, Certificates, Skills } from './components/Content';
 import { Contact } from './components/Contact';
 import { CursorGlow } from './components/CursorGlow';
+import { SiteGrid } from './components/SiteGrid';
+import { ScrollReveal } from './components/ScrollReveal';
 import './styles.css';
 
 function App() {
   return (
     <>
+      <SiteGrid />
       <CursorGlow />
+      <ScrollReveal />
       <Navigation />
       <main>
         <Hero />

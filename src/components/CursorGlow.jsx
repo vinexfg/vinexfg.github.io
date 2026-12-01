@@ -27,6 +27,22 @@ export function CursorGlow() {
     let raf = 0;
     let pintado = false;
 
+    // Cores vindas do tema (styles.css): tinta do rastro, ponto e faísca central.
+    let temaEscuro = null;
+    let tinta = '26,107,74';
+    let pontoCor = '#12543A';
+    let faisca = '255,255,255';
+
+    function lerTema() {
+      const escuro = document.documentElement.dataset.theme === 'dark';
+      if (escuro === temaEscuro) return;
+      temaEscuro = escuro;
+      const cs = getComputedStyle(document.documentElement);
+      tinta = (cs.getPropertyValue('--cursor-ink') || tinta).trim() || tinta;
+      pontoCor = (cs.getPropertyValue('--cursor-dot') || pontoCor).trim() || pontoCor;
+      faisca = (cs.getPropertyValue('--cursor-spark') || faisca).trim() || faisca;
+    }
+
     function dimensionar() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       largura = window.innerWidth;
@@ -66,27 +82,34 @@ export function CursorGlow() {
 
     function desenharPonta(x, y) {
       const brilho = ctx.createRadialGradient(x, y, 0, x, y, HEAD_GLOW);
-      brilho.addColorStop(0, 'rgba(255, 236, 214, .95)');
-      brilho.addColorStop(0.28, 'rgba(255, 138, 40, .8)');
-      brilho.addColorStop(1, 'rgba(255, 106, 0, 0)');
+      if (temaEscuro) {
+        brilho.addColorStop(0, `rgba(${faisca}, .9)`);
+        brilho.addColorStop(0.3, `rgba(${tinta}, .55)`);
+        brilho.addColorStop(1, `rgba(${tinta}, 0)`);
+      } else {
+        brilho.addColorStop(0, `rgba(${tinta}, .28)`);
+        brilho.addColorStop(0.35, `rgba(${tinta}, .16)`);
+        brilho.addColorStop(1, `rgba(${tinta}, 0)`);
+      }
       ctx.fillStyle = brilho;
       ctx.beginPath();
       ctx.arc(x, y, HEAD_GLOW, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#ff7a10';
+      ctx.fillStyle = pontoCor;
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = 'rgba(255, 245, 230, .9)';
+      ctx.fillStyle = `rgba(${faisca}, .9)`;
       ctx.beginPath();
-      ctx.arc(x - 0.8, y - 1, 1.5, 0, Math.PI * 2);
+      ctx.arc(x - 0.8, y - 1, 1.4, 0, Math.PI * 2);
       ctx.fill();
     }
 
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
+      lerTema();
 
       while (pontos.length && agora - pontos[0].t > TRAIL_AGE) pontos.shift();
       const rastro = pontos.filter(p => agora - p.t <= TRAIL_AGE);
@@ -101,14 +124,20 @@ export function CursorGlow() {
 
       ctx.clearRect(0, 0, largura, altura);
       pintado = true;
-      ctx.globalCompositeOperation = 'lighter';
+      // No escuro o brilho soma luz; no claro a tinta precisa cobrir o fundo.
+      ctx.globalCompositeOperation = temaEscuro ? 'lighter' : 'source-over';
 
       for (let i = 1; i < rastro.length; i++) {
         const forca = i / rastro.length;
         const a = rastro[i - 1];
         const b = rastro[i];
-        reta(a, b, `rgba(255, 106, 0, ${0.04 + forca * 0.12})`, 2 + forca * 16);
-        reta(a, b, `rgba(255, 198, 138, ${0.1 + forca * 0.45})`, 0.6 + forca * 3);
+        if (temaEscuro) {
+          reta(a, b, `rgba(${tinta}, ${0.05 + forca * 0.14})`, 2 + forca * 15);
+          reta(a, b, `rgba(${faisca}, ${0.06 + forca * 0.3})`, 0.6 + forca * 2.6);
+        } else {
+          reta(a, b, `rgba(${tinta}, ${0.04 + forca * 0.1})`, 2 + forca * 11);
+          reta(a, b, `rgba(${tinta}, ${0.12 + forca * 0.45})`, 0.5 + forca * 2.2);
+        }
       }
 
       if (ponta) desenharPonta(ponta.x, ponta.y);

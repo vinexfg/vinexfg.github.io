@@ -28,6 +28,9 @@
   --radius-sm:11px;
   --maxw:1120px;
   --nav-h:68px;
+  --cursor-ink:26,107,74;
+  --cursor-dot:#12543A;
+  --cursor-spark:255,255,255;
 }
 
 [data-theme="dark"]{
@@ -51,6 +54,9 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 10px 24px -18px rgba(0,0,0,.85);
   --shadow-md:0 2px 4px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.9);
   --shadow-lg:0 32px 70px -34px rgba(0,0,0,.95);
+  --cursor-ink:55,211,148;
+  --cursor-dot:#37D394;
+  --cursor-spark:236,255,246;
 }
 
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

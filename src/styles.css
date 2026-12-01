@@ -394,7 +394,8 @@ section:last-child{border-bottom:none}
 }
 .gh-heat-legend span:first-child{margin-right:.35rem}
 .gh-heat-legend span:last-child{margin-left:.35rem}
-.gh-heat-legend .gh-heat-cell{width:11px;height:11px}
+.gh-heat-legend .gh-heat-cell{width:11px;height:11px;flex:none}
+.gh-heat-legend .gh-heat-cell:hover{transform:none}
 .gh-heat-cell[data-level="1"]{background:var(--accent);opacity:.3}
 .gh-heat-cell[data-level="2"]{background:var(--accent);opacity:.52}
 .gh-heat-cell[data-level="3"]{background:var(--accent);opacity:.76}

@@ -21,7 +21,13 @@ export function Experience() {
             </header>
             <div>
               <p className="experience-role">Estagiário em Desenvolvimento Full Stack</p>
-              <p className="skill-desc">Desenvolvi interfaces, implementei operações de CRUD e criei gráficos com dados do banco.</p>
+              <p className="skill-desc">Ao longo dos seis meses, trabalhei na interface e nas operações de dados do sistema: React no front-end consumindo a API em Node.js/Express, com PostgreSQL por trás.</p>
+              <ul className="experience-bullets">
+                <li><strong>Front-end em React:</strong> desenvolvi telas que consomem a API em Node.js/Express e mantêm os dados do sistema visíveis e editáveis.</li>
+                <li><strong>CRUD:</strong> implementei as operações de cadastro, leitura, edição e exclusão dos registros usados pelas telas.</li>
+                <li><strong>Gráficos:</strong> criei visualizações a partir de consultas ao PostgreSQL para acompanhar os números do sistema.</li>
+                <li><strong>Integração:</strong> acompanhei o caminho completo de cada informação, da consulta no banco até a renderização na interface.</li>
+              </ul>
             </div>
           </article>
           <article className="experience-item">

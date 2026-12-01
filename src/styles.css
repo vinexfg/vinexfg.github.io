@@ -478,6 +478,17 @@ section:last-child{border-bottom:none}
 }
 .experience-role{font-weight:500;margin-bottom:.3rem}
 .experience-item .skill-desc{color:var(--muted)}
+.experience-bullets{display:grid;gap:.42rem;margin:.8rem 0 0;padding:0;list-style:none}
+.experience-bullets li{
+  position:relative;padding-left:1.1rem;
+  font-size:.9375rem;line-height:1.6;color:var(--muted);
+}
+.experience-bullets li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:.4rem;height:.4rem;border-radius:2px;
+  background:var(--accent);opacity:.55;
+}
+.experience-bullets strong{color:var(--text);font-weight:500}
 
 /* ============================ PROJECTS ============================ */
 .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}

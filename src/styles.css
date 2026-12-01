@@ -196,6 +196,8 @@ section:last-child{border-bottom:none}
     repeating-linear-gradient(0deg,#d9ffeb0a 0 1px,transparent 1px 38px),
     repeating-linear-gradient(90deg,#d9ffeb0a 0 1px,transparent 1px 38px);
 }
+.hero-grid{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+#hero>div{position:relative;z-index:1}
 @media(prefers-reduced-motion:no-preference){
   #hero::before{animation:hero-gradient 20s ease-in-out infinite alternate}
 }

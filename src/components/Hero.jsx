@@ -1,6 +1,9 @@
+import { HeroGrid } from './HeroGrid';
+
 export function Hero() {
   return (
     <section id="hero">
+        <HeroGrid />
         <div>
           <p className="hero-tag">Estágio ou júnior · Remoto · Disponível</p>
           <h1 className="hero-name">Vinicius<br /> <strong>Almeida</strong></h1>

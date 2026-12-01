@@ -1,0 +1,137 @@
+import { useEffect, useRef } from 'react';
+
+const TRAIL_LIMIT = 24; // pontos guardados
+const TRAIL_AGE = 240; // ms até o rastro sumir
+const HEAD_GLOW = 26; // raio do brilho da ponta
+
+export function CursorGlow() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const apontaFino = window.matchMedia('(pointer: fine)');
+    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!apontaFino.matches || menosMovimento.matches) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const root = document.documentElement;
+    root.classList.add('has-glow-cursor');
+
+    let largura = 0;
+    let altura = 0;
+    let raf = 0;
+    let pintado = false;
+
+    function dimensionar() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      largura = window.innerWidth;
+      altura = window.innerHeight;
+      canvas.width = Math.round(largura * dpr);
+      canvas.height = Math.round(altura * dpr);
+      canvas.style.width = `${largura}px`;
+      canvas.style.height = `${altura}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pintado = false;
+    }
+
+    const pontos = [];
+    let ponta = null;
+
+    function mover(evento) {
+      const agora = performance.now();
+      ponta = { x: evento.clientX, y: evento.clientY };
+      pontos.push({ x: evento.clientX, y: evento.clientY, t: agora });
+      while (pontos.length > TRAIL_LIMIT) pontos.shift();
+    }
+
+    function saiu() {
+      ponta = null;
+      pontos.length = 0;
+    }
+
+    function reta(a, b, cor, espessura) {
+      ctx.strokeStyle = cor;
+      ctx.lineWidth = espessura;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
+    function desenharPonta(x, y) {
+      const brilho = ctx.createRadialGradient(x, y, 0, x, y, HEAD_GLOW);
+      brilho.addColorStop(0, 'rgba(255, 236, 214, .95)');
+      brilho.addColorStop(0.28, 'rgba(255, 138, 40, .8)');
+      brilho.addColorStop(1, 'rgba(255, 106, 0, 0)');
+      ctx.fillStyle = brilho;
+      ctx.beginPath();
+      ctx.arc(x, y, HEAD_GLOW, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ff7a10';
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 245, 230, .9)';
+      ctx.beginPath();
+      ctx.arc(x - 0.8, y - 1, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function quadro(agora) {
+      raf = requestAnimationFrame(quadro);
+
+      while (pontos.length && agora - pontos[0].t > TRAIL_AGE) pontos.shift();
+      const rastro = pontos.filter(p => agora - p.t <= TRAIL_AGE);
+
+      if (!ponta && rastro.length < 2) {
+        if (pintado) {
+          ctx.clearRect(0, 0, largura, altura);
+          pintado = false;
+        }
+        return;
+      }
+
+      ctx.clearRect(0, 0, largura, altura);
+      pintado = true;
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = 1; i < rastro.length; i++) {
+        const forca = i / rastro.length;
+        const a = rastro[i - 1];
+        const b = rastro[i];
+        reta(a, b, `rgba(255, 106, 0, ${0.04 + forca * 0.12})`, 2 + forca * 16);
+        reta(a, b, `rgba(255, 198, 138, ${0.1 + forca * 0.45})`, 0.6 + forca * 3);
+      }
+
+      if (ponta) desenharPonta(ponta.x, ponta.y);
+
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    dimensionar();
+    window.addEventListener('resize', dimensionar);
+    window.addEventListener('pointermove', mover, { passive: true });
+    document.addEventListener('pointerleave', saiu);
+    window.addEventListener('blur', saiu);
+    raf = requestAnimationFrame(quadro);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', dimensionar);
+      window.removeEventListener('pointermove', mover);
+      document.removeEventListener('pointerleave', saiu);
+      window.removeEventListener('blur', saiu);
+      root.classList.remove('has-glow-cursor');
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="glow-cursor" aria-hidden="true" />;
+}

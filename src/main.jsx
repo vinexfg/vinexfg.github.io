@@ -6,11 +6,13 @@ import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { About, Certificates, Skills } from './components/Content';
 import { Contact } from './components/Contact';
+import { CursorGlow } from './components/CursorGlow';
 import './styles.css';
 
 function App() {
   return (
     <>
+      <CursorGlow />
       <Navigation />
       <main>
         <Hero />

@@ -55,6 +55,13 @@
 
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
+/* Cursor cometa (canvas desenhado por CursorGlow) */
+.glow-cursor{position:fixed;top:0;left:0;z-index:9999;display:block;pointer-events:none}
+html.has-glow-cursor,
+html.has-glow-cursor *{cursor:none}
+html.has-glow-cursor input,
+html.has-glow-cursor textarea{cursor:text}
+
 body{
   min-height:100vh;
   font-family:'DM Sans',system-ui,sans-serif;

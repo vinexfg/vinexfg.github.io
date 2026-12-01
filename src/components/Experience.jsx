@@ -12,6 +12,11 @@ export function Experience() {
             <div>
               <p className="experience-role">Desenvolvedor de software para clientes</p>
               <p className="skill-desc">Há três anos desenvolvo sites, sistemas e automações sob demanda para pequenos negócios e profissionais: entendo o problema, defino escopo e prazo direto com o cliente e entrego em React, Node.js e PostgreSQL.</p>
+              <ul className="experience-bullets">
+                <li><strong>Do escopo à entrega:</strong> conversa direta com quem contrata para entender o problema, combinar o que entra no projeto e acertar o prazo.</li>
+                <li><strong>Stack:</strong> React no front-end, Node.js com Express no back-end e PostgreSQL para os dados, com versionamento em Git.</li>
+                <li><strong>Automações:</strong> rotinas que substituem tarefas manuais e repetitivas no dia a dia do negócio.</li>
+              </ul>
             </div>
           </article>
           <article className="experience-item">
@@ -37,7 +42,12 @@ export function Experience() {
             </header>
             <div>
               <p className="experience-role">Expert em Atendimento ao Cliente</p>
-              <p className="skill-desc">Atendimento e suporte a clientes, com esclarecimento de dúvidas e auxílio na resolução de solicitações.</p>
+              <p className="skill-desc">Atendimento ao cliente em uma operação terceirizada para a Amazon: esclarecimento de dúvidas e acompanhamento das solicitações até a resolução.</p>
+              <ul className="experience-bullets">
+                <li><strong>Operação Amazon:</strong> atendimento dentro da conta da Amazon, seguindo os procedimentos e o padrão de atendimento definidos pelo cliente.</li>
+                <li><strong>Suporte ao cliente:</strong> análise de cada caso, explicação do que aconteceu e orientação sobre o próximo passo.</li>
+                <li><strong>Registro e acompanhamento:</strong> cada solicitação fica documentada até ser concluída.</li>
+              </ul>
             </div>
           </article>
         </div>

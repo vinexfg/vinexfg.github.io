@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
+import { GitHubActivity } from './components/GitHubActivity';
 import { Experience } from './components/Experience';
 import { About, Certificates, Skills } from './components/Content';
 import { Contact } from './components/Contact';
@@ -18,6 +19,7 @@ function App() {
         <Hero />
         <About />
         <Projects />
+        <GitHubActivity />
         <Skills />
         <Experience />
         <Certificates />

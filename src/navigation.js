@@ -8,6 +8,10 @@ export const sections = [
     "label": "Projetos"
   },
   {
+    "href": "#github",
+    "label": "GitHub"
+  },
+  {
     "href": "#skills",
     "label": "Habilidades"
   },

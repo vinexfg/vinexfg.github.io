@@ -39,6 +39,25 @@ const books = [
   },
 ];
 
+// Livros em andamento. `progress` aceita 0 a 100; use null enquanto não
+// quiser mostrar a porcentagem (a barra fica em estado "em andamento").
+const currentReads = [
+  {
+    title: 'Observability Engineering',
+    author: 'Charity Majors, Liz Fong-Jones e George Miranda',
+    href: 'https://www.oreilly.com/library/view/observability-engineering/9781492076438/',
+    cover: '/assets/livros/observability-engineering.webp',
+    progress: null,
+  },
+  {
+    title: 'Fundamentos da Arquitetura de Software',
+    author: 'Mark Richards e Neal Ford',
+    href: 'https://www.oreilly.com/library/view/fundamentals-of-software-architecture/9781492043447/',
+    cover: '/assets/livros/fundamentos-arquitetura.webp',
+    progress: null,
+  },
+];
+
 const SPACING = 56; // distância lateral entre capas, em % da largura do card
 const ROTATION = 34; // inclinação das capas laterais, em graus
 
@@ -90,6 +109,48 @@ export function ReadingShelf() {
 
   return (
     <section className="reading-shelf" aria-labelledby="reading-title">
+      <div className="reading-now">
+        <div className="reading-head">
+          <h3 id="reading-now-title">Lendo agora</h3>
+          <p className="reading-count">
+            <strong>{currentReads.length}</strong> em andamento
+          </p>
+        </div>
+        <ul className="reading-now-list" aria-labelledby="reading-now-title">
+          {currentReads.map(book => {
+            const pct = book.progress;
+            return (
+              <li key={book.href}>
+                <a className="reading-now-card" href={book.href} target="_blank" rel="noopener">
+                  <div className="reading-now-cover">
+                    <img src={book.cover} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="reading-now-body">
+                    <span className="reading-name">{book.title}</span>
+                    <span className="reading-author">{book.author}</span>
+                    <div className="reading-progress">
+                      <div
+                        className={pct === null ? 'reading-progress-track is-open' : 'reading-progress-track'}
+                        role="progressbar"
+                        aria-label={`Progresso de ${book.title}`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={pct === null ? undefined : pct}
+                      >
+                        <span style={pct === null ? undefined : { width: `${pct}%` }} />
+                      </div>
+                      <span className="reading-progress-label">
+                        {pct === null ? 'em andamento' : `${pct}% lido`}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
       <div className="reading-head">
         <h3 id="reading-title">Leituras técnicas</h3>
         <p className="reading-count">

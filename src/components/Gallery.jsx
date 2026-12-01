@@ -16,7 +16,14 @@ export function Gallery({ images, onOpen, eager }) {
               onOpen(image, event.currentTarget);
             }}
           >
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} />
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+            />
             <span>Ampliar imagem</span>
           </a>
           <figcaption>{image.caption}</figcaption>
@@ -41,7 +48,7 @@ export function ImageDialog({ image, onClose }) {
           <button className="btn btn-outline" autoFocus>Fechar</button>
         </form>
       </div>
-      {image && <img src={image.src} alt={image.alt} />}
+      {image && <img src={image.src} alt={image.alt} decoding="async" />}
     </dialog>
   );
 }

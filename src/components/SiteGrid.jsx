@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 const LINHAS = 18;
 const ESPACO_HORIZONTE = 22; // px entre pontos no horizonte
 const ESPACO_ATE_PERTO = 150; // px entre pontos perto de quem olha
+const RAIO_LUZ = 260; // alcance do brilho ao redor do cursor
 
 export function SiteGrid() {
   const canvasRef = useRef(null);
@@ -21,15 +22,16 @@ export function SiteGrid() {
     let fase = 0.42;
     let anterior = 0;
     let tinta = '18,84,58';
-    let forca = 0.16;
+    let forca = 0.11;
 
     const alvo = { x: 0.5, y: 0.5 };
     const suave = { x: 0.5, y: 0.5 };
+    const ponteiro = { x: 0, y: 0, ativo: false };
 
     function lerTema() {
       const estilo = getComputedStyle(raiz);
       tinta = estilo.getPropertyValue('--grid-rgb').trim() || '18,84,58';
-      forca = parseFloat(estilo.getPropertyValue('--grid-alpha')) || 0.16;
+      forca = parseFloat(estilo.getPropertyValue('--grid-alpha')) || 0.11;
     }
 
     function dimensionar() {
@@ -60,14 +62,28 @@ export function SiteGrid() {
         if (y > altura + 6) continue;
         const profundidade = (y - horizonte) / span;
         const espaco = ESPACO_HORIZONTE + ESPACO_ATE_PERTO * profundidade;
-        const raio = 0.6 + 2 * profundidade;
         const colunas = Math.min(colunasMax, Math.ceil(largura / espaco) + 2);
         const inicio = centroX - (colunas * espaco) / 2;
+        const base = forca * (0.12 + 0.88 * profundidade);
+        const raioBase = 0.6 + 2 * profundidade;
 
-        ctx.globalAlpha = forca * (0.12 + 0.88 * profundidade);
         for (let coluna = 0; coluna < colunas; coluna++) {
           const x = inicio + coluna * espaco;
           if (x < -8 || x > largura + 8) continue;
+
+          let brilho = 0;
+          if (ponteiro.ativo) {
+            const dx = x - ponteiro.x;
+            const dy = y - ponteiro.y;
+            const distancia = Math.sqrt(dx * dx + dy * dy);
+            if (distancia < RAIO_LUZ) {
+              const perto = 1 - distancia / RAIO_LUZ;
+              brilho = perto * perto * 0.5;
+            }
+          }
+
+          const raio = raioBase + brilho * 2.4;
+          ctx.globalAlpha = Math.min(1, base + brilho);
           if (raio < 1.2) {
             ctx.fillRect(x, y, raio * 2, raio * 2);
           } else {
@@ -93,8 +109,15 @@ export function SiteGrid() {
     }
 
     function mirar(evento) {
+      ponteiro.x = evento.clientX;
+      ponteiro.y = evento.clientY;
+      ponteiro.ativo = true;
       alvo.x = Math.min(1, Math.max(0, evento.clientX / Math.max(largura, 1)));
       alvo.y = Math.min(1, Math.max(0, evento.clientY / Math.max(altura, 1)));
+    }
+
+    function sair() {
+      ponteiro.ativo = false;
     }
 
     lerTema();
@@ -115,12 +138,16 @@ export function SiteGrid() {
     }
 
     window.addEventListener('pointermove', mirar, { passive: true });
+    window.addEventListener('pointerleave', sair);
+    window.addEventListener('blur', sair);
     raf = requestAnimationFrame(quadro);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
       window.removeEventListener('pointermove', mirar);
+      window.removeEventListener('pointerleave', sair);
+      window.removeEventListener('blur', sair);
       tema.disconnect();
     };
   }, []);

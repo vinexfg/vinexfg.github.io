@@ -178,7 +178,7 @@ export function About() {
         <div className="about-grid">
           <div className="about-text">
             <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>
-            <p className="about-note">688 contribuições e 30+ repositórios públicos no GitHub em 2026.</p>
+            <p className="about-note">Mantenho meus projetos públicos no GitHub — os números atualizados de repositórios, estrelas e linguagens ficam na seção de atividade logo acima.</p>
           </div>
           <div className="about-stats">
             <div className="stat-box">

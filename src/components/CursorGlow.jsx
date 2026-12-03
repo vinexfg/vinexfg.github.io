@@ -11,16 +11,13 @@ export function CursorGlow() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const apontaFino = window.matchMedia('(pointer: fine)');
     const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (!apontaFino.matches || menosMovimento.matches) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const root = document.documentElement;
-    root.classList.add('has-glow-cursor');
 
     let largura = 0;
     let altura = 0;
@@ -59,6 +56,11 @@ export function CursorGlow() {
     let ponta = null;
 
     function mover(evento) {
+      if (menosMovimento.matches || (evento.pointerType !== 'mouse' && evento.pointerType !== 'pen')) {
+        saiu();
+        return;
+      }
+
       const agora = performance.now();
       ponta = { x: evento.clientX, y: evento.clientY };
       pontos.push({ x: evento.clientX, y: evento.clientY, t: agora });
@@ -68,6 +70,15 @@ export function CursorGlow() {
     function saiu() {
       ponta = null;
       pontos.length = 0;
+      root.classList.remove('has-glow-cursor');
+      if (pintado) {
+        ctx.clearRect(0, 0, largura, altura);
+        pintado = false;
+      }
+    }
+
+    function iniciouToque(evento) {
+      if (evento.pointerType === 'touch') saiu();
     }
 
     function reta(a, b, cor, espessura) {
@@ -143,22 +154,27 @@ export function CursorGlow() {
       if (ponta) desenharPonta(ponta.x, ponta.y);
 
       ctx.globalCompositeOperation = 'source-over';
+      root.classList.add('has-glow-cursor');
     }
 
     dimensionar();
     window.addEventListener('resize', dimensionar);
     window.addEventListener('pointermove', mover, { passive: true });
+    window.addEventListener('pointerdown', iniciouToque, { passive: true });
     document.addEventListener('pointerleave', saiu);
     window.addEventListener('blur', saiu);
+    menosMovimento.addEventListener('change', saiu);
     raf = requestAnimationFrame(quadro);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
       window.removeEventListener('pointermove', mover);
+      window.removeEventListener('pointerdown', iniciouToque);
       document.removeEventListener('pointerleave', saiu);
       window.removeEventListener('blur', saiu);
-      root.classList.remove('has-glow-cursor');
+      menosMovimento.removeEventListener('change', saiu);
+      saiu();
     };
   }, []);
 

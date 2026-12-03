@@ -2,7 +2,12 @@ export const projects = [
   {
     "name": "Backup Restore Checker",
     "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
-    "links": [],
+    "links": [
+      {
+        "href": "/projeto/backup-restore-checker/",
+        "label": "↗ estudo de caso"
+      }
+    ],
     "tags": [
       "PostgreSQL",
       "Node.js",

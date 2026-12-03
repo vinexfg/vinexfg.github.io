@@ -23,7 +23,8 @@ export function Footer() {
           <li><a href="https://github.com/vinexfg" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/vinicius-almeida-63bb42213/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="mailto:viniciusalmeida20v@gmail.com">E-mail</a></li>
-          <li><a href="/assets/curriculo-vinicius-almeida.pdf" download>Currículo</a></li>
+          <li><a href="/curriculo/">Currículo</a></li>
+          <li><a href="/assets/curriculo-vinicius-almeida.pdf" download>Currículo em PDF</a></li>
         </ul>
         <div className="footer-end">
           <p>© 2026 · vinexfg · Feito com React e Vite{atualizado && <> · atualizado em {atualizado}</>}</p>

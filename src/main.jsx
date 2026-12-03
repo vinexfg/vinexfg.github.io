@@ -20,7 +20,7 @@ function App() {
       <CursorGlow />
       <ScrollReveal />
       <Navigation />
-      <main>
+      <main id="conteudo">
         <Hero />
         <About />
         <Projects />

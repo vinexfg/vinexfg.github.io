@@ -15,6 +15,8 @@ html, body { margin: 0; padding: 0; }
 
 html { -webkit-text-size-adjust: 100%; }
 
+body.sem-rolagem { overflow: hidden; }
+
 body {
   background: var(--paper);
   color: var(--ink);
@@ -356,9 +358,13 @@ h1 {
   position: relative;
   width: 100%;
   max-width: 420px;
+  max-height: calc(100vh - 36px);
   max-height: calc(100dvh - 36px);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 20px 20px 16px;
+  text-align: left;
   border: 1px solid #6b5228;
   border-radius: 18px;
   background: linear-gradient(180deg, #1b2338, #0d2438);
@@ -475,6 +481,24 @@ h1 {
   .ad-overlay, .ad-pop { animation: none; }
 }
 
+/* Telas baixas (celular deitado): texto mais compacto e botão sempre alcançável. */
+@media (max-height: 520px) {
+  .ad-pop { padding: 12px 14px 10px; }
+  .ad-title { font-size: 19px; }
+  .ad-reveal .ad-title { font-size: 18px; }
+  .ad-kicker { display: none; }
+  .ad-line { font-size: 13px; margin-bottom: 10px; }
+  .ad-signs { font-size: 12.5px; margin-bottom: 10px; }
+  .ad-signs li { margin-bottom: 4px; }
+  .ad-fix { font-size: 12.5px; margin-bottom: 10px; }
+
+  #ad-done {
+    position: sticky;
+    bottom: 0;
+    background: rgba(14, 58, 52, .96);
+  }
+}
+
 .cases { margin: 30px 0 8px; }
 
 .cases-lead {
@@ -575,6 +599,18 @@ h1 {
     padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
   }
 
+  /* O tempo fica à vista enquanto a pessoa rola a questão. */
+  .quiz-head {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding: 6px 0;
+    background: var(--paper);
+    box-shadow: 0 10px 14px -12px rgba(3, 10, 20, .95);
+  }
+
+  .timebar { margin: 6px 0 16px; }
+
   h1 { margin-bottom: 12px; }
   .lead { font-size: 15px; }
   .facts { margin: 18px 0 22px; }
@@ -585,12 +621,20 @@ h1 {
   .feedback { margin-top: 14px; padding-left: 12px; }
   .feedback-text { font-size: 14.5px; }
   .score { font-size: clamp(34px, 12vw, 48px); }
-  .ad-overlay { padding: 12px; }
-  .ad-pop { padding: 16px 16px 12px; border-radius: 16px; max-height: calc(100dvh - 24px); }
+  .ad-overlay {
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .ad-pop {
+    padding: 16px 16px 12px;
+    border-radius: 16px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
   .ad-title { font-size: 21px; }
   .ad-reveal .ad-title { font-size: 19px; }
   .ad-line { font-size: 14px; }
   .ad-signs { font-size: 13.5px; }
+  .ad-skip { min-height: 46px; padding: 13px 10px; font-size: 13.5px; }
   .case { padding: 12px 14px; }
   .case-line { font-size: 13.5px; }
   .review-item { padding: 12px; }
@@ -607,5 +651,5 @@ h1 {
     box-shadow: 0 -14px 18px -10px rgba(6, 24, 42, .95);
   }
 
-  .case-source { padding: 4px 0; }
+  .case-source { padding: 6px 0; }
 }

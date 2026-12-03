@@ -91,6 +91,7 @@
     acertos = 0;
     erros.length = 0;
     pararContagem();
+    travarRolagem(false);
     if (el.simulacao) el.simulacao.hidden = true;
     if (el.adReveal) el.adReveal.hidden = true;
     mostrar(el.quiz);
@@ -262,6 +263,10 @@
     } catch (e) {}
   }
 
+  function travarRolagem(ligado) {
+    document.body.classList.toggle("sem-rolagem", !!ligado);
+  }
+
   function pararContagem() {
     if (contagemSim !== null) {
       window.clearInterval(contagemSim);
@@ -288,6 +293,7 @@
     pintar();
     el.adReveal.hidden = true;
     el.simulacao.hidden = false;
+    travarRolagem(true);
 
     const caixa = el.simulacao.querySelector(".ad-pop");
     if (caixa) caixa.focus();
@@ -324,6 +330,7 @@
 
     el.adRevealFix.innerHTML = "<strong>O que fazer:</strong> fechar o anúncio, não informar dado nenhum e avisar o suporte ou o professor.";
     el.adReveal.hidden = false;
+    travarRolagem(true);
     el.adRevealTitle.focus();
   }
 
@@ -374,6 +381,7 @@
       el.simulacao.hidden = true;
       if (el.adReveal) el.adReveal.hidden = true;
       // O pop-up entra com um respiro depois do resultado, para não parecer parte do quiz.
+      travarRolagem(false);
       if (fila.length === TOTAL && !simulacaoUsada) {
         agendaSim = window.setTimeout(abrirSimulacao, 1400);
       }
@@ -417,12 +425,19 @@
   if (el.adClaim) el.adClaim.addEventListener("click", function () { revelarSimulacao(true); });
   if (el.adClose) el.adClose.addEventListener("click", function () { revelarSimulacao(false); });
   if (el.adSkip) el.adSkip.addEventListener("click", function () { revelarSimulacao(false); });
-  if (el.adDone) el.adDone.addEventListener("click", function () { el.adReveal.hidden = true; });
+  if (el.adDone) el.adDone.addEventListener("click", function () {
+    el.adReveal.hidden = true;
+    travarRolagem(false);
+  });
 
   document.addEventListener("keydown", function (evento) {
     if (evento.key !== "Escape") return;
-    if (el.simulacao && !el.simulacao.hidden) revelarSimulacao(false);
-    else if (el.adReveal && !el.adReveal.hidden) el.adReveal.hidden = true;
+    if (el.simulacao && !el.simulacao.hidden) {
+      revelarSimulacao(false);
+    } else if (el.adReveal && !el.adReveal.hidden) {
+      el.adReveal.hidden = true;
+      travarRolagem(false);
+    }
   });
   el.confirm.addEventListener("click", function () {
     if (selecionada !== null) responder(selecionada);

@@ -144,7 +144,7 @@
     el.stats.appendChild(cartao(
       "Respostas",
       String(dados.total),
-      comDados.length + (comDados.length === 1 ? " questão com dados" : " questões com dados")
+      resumoPessoas(lista)
     ));
     el.stats.appendChild(cartao(
       "Média de acerto",
@@ -238,6 +238,17 @@
       col.appendChild(numero);
       el.chart.appendChild(col);
     });
+  }
+
+  // Quantas pessoas começaram (questão 1) e quantas chegaram ao fim (última questão).
+  function resumoPessoas(lista) {
+    const primeira = lista[0];
+    const ultima = lista[lista.length - 1];
+    const comecaram = primeira ? primeira.respondidas : 0;
+    const terminaram = ultima ? ultima.respondidas : 0;
+    if (!comecaram) return "nenhuma pessoa começou ainda";
+    return comecaram + (comecaram === 1 ? " pessoa começou" : " pessoas começaram") +
+      " · " + terminaram + (terminaram === 1 ? " chegou ao fim" : " chegaram ao fim");
   }
 
   function atalho(texto) {

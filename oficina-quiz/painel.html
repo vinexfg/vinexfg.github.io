@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do professor · Quiz de malware</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <main class="app painel">
+
+    <section id="gate" class="screen">
+      <p class="eyebrow">Painel do professor</p>
+      <h1>Contagens do quiz</h1>
+      <p class="welcome">Bem-vindo, professor <strong>Antonio Netto</strong>.</p>
+      <p class="lead">Só contagens, sem identificar ninguém: quantas pessoas escolheram cada alternativa em cada questão.</p>
+      <form id="gate-form" class="gate-form" novalidate>
+        <label for="pin">PIN do painel</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">Abrir painel</button>
+      </form>
+      <p id="gate-msg" class="gate-msg" hidden></p>
+      <p class="note">Endereço do painel: /painel.html — não é divulgado na página do quiz.</p>
+    </section>
+
+    <section id="dash" class="screen" hidden>
+      <header class="painel-head">
+        <div>
+          <p class="eyebrow">Painel do professor</p>
+          <h1>Contagens do quiz</h1>
+        </div>
+        <div class="painel-actions">
+          <button id="refresh" class="btn ghost" type="button">Atualizar</button>
+          <button id="reset" class="btn ghost danger" type="button">Zerar</button>
+        </div>
+      </header>
+
+      <p class="welcome">Bem-vindo, professor <strong>Antonio Netto</strong>. Este é o resumo da sua turma.</p>
+
+      <p id="status" class="painel-status">Carregando…</p>
+
+      <div id="stats" class="stats"></div>
+
+      <section class="chart-card">
+        <div class="chart-head">
+          <h2>Gráfico de acertos</h2>
+          <p id="chart-note" class="chart-note"></p>
+        </div>
+        <div id="chart" class="chart"></div>
+        <ul class="chart-legend">
+          <li><span class="dot good"></span>acerto de 70% ou mais</li>
+          <li><span class="dot mid"></span>entre 40% e 69%</li>
+          <li><span class="dot bad"></span>abaixo de 40%</li>
+          <li><span class="dot empty"></span>sem respostas</li>
+        </ul>
+      </section>
+
+      <div class="painel-bar">
+        <label for="ordem">Ordenar</label>
+        <select id="ordem">
+          <option value="numero">por número da questão</option>
+          <option value="erro">pelas mais erradas</option>
+        </select>
+      </div>
+
+      <div id="lista" class="lista"></div>
+
+      <p class="note">Sem nomes, sem cookies, sem placar individual: cada resposta enviada pelo quiz soma um na contagem. O quiz continua funcionando se esse registro falhar.</p>
+    </section>
+
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

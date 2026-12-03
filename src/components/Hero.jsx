@@ -18,6 +18,7 @@ export function Hero() {
             <img className="avatar-photo" src="/assets/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560" decoding="async" fetchPriority="high"/>
           </div>
         </div>
+        <span className="hero-edge" aria-hidden="true" />
       </section>
   );
 }

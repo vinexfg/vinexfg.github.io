@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Página não encontrada · Vinicius Almeida</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316459F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23A9C9FF'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#F2F5FA; --surface:#FFFFFF; --border:#DEE5F0;
+    --text:#101826; --muted:#55627A;
+    --accent:#1D5BD6; --accent-deep:#16459F;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A1018; --surface:#141B25; --border:#23303F;
+      --text:#EAF0F8; --muted:#A3B0C2;
+      --accent:#5B9BFF; --accent-deep:#3E7DE8;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100dvh; display:grid; place-items:center;
+    padding:2rem 1.25rem;
+    background:var(--bg); color:var(--text);
+    font-family:'DM Sans',system-ui,sans-serif; line-height:1.65;
+  }
+  main{width:100%;max-width:36rem;text-align:center}
+  .logo{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-family:'DM Mono',monospace;font-size:.95rem;font-weight:500;
+    color:var(--text);text-decoration:none;
+  }
+  .logo::before{content:"";width:.5rem;height:.5rem;border-radius:3px;background:var(--accent)}
+  .code{
+    margin:2.25rem 0 .35rem;
+    font-family:'DM Mono',monospace;font-size:.72rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  }
+  h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:400;
+    font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;letter-spacing:-.025em;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  p.texto{margin:1rem auto 0;max-width:32rem;color:var(--muted);font-size:1rem}
+  .acoes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:0 1.4rem;border-radius:999px;
+    font-size:.875rem;font-weight:500;text-decoration:none;
+    transition:transform .2s,background .2s,border-color .2s,color .2s;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#08131F}}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--border);color:var(--text);background:var(--surface)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .links{
+    display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;justify-content:center;
+    margin:2.5rem 0 0;padding:0;list-style:none;
+    font-family:'DM Mono',monospace;font-size:.75rem;
+  }
+  .links a{color:var(--muted);text-decoration:none}
+  .links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/">vinexfg</a>
+  <p class="code">Erro 404</p>
+  <h1>Essa página <em>não existe</em></h1>
+  <p class="texto">O endereço pode ter mudado, ou o link veio com algum caractere a mais. O portfólio inteiro está na página inicial.</p>
+  <div class="acoes">
+    <a class="btn btn-primary" href="/">Voltar ao início</a>
+    <a class="btn btn-outline" href="/#projects">Ver projetos</a>
+  </div>
+  <ul class="links">
+    <li><a href="https://github.com/vinexfg">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/vinicius-almeida-63bb42213/">LinkedIn</a></li>
+    <li><a href="mailto:viniciusalmeida20v@gmail.com">E-mail</a></li>
+  </ul>
+</main>
+</body>
+</html>

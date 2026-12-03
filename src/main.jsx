@@ -7,6 +7,7 @@ import { GitHubActivity } from './components/GitHubActivity';
 import { Experience } from './components/Experience';
 import { About, Certificates, Skills } from './components/Content';
 import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
 import { CursorGlow } from './components/CursorGlow';
 import { SiteGrid } from './components/SiteGrid';
 import { ScrollReveal } from './components/ScrollReveal';
@@ -29,7 +30,7 @@ function App() {
         <Certificates />
         <Contact />
       </main>
-      <footer><p>© 2026 · vinexfg · Feito com React e Vite</p></footer>
+      <Footer />
     </>
   );
 }

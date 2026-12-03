@@ -67,7 +67,11 @@
     }
 
     const corpo = await resposta.json();
-    dados = { total: Number(corpo.total) || 0, itens: Array.isArray(corpo.itens) ? corpo.itens : [] };
+    dados = {
+      total: Number(corpo.total) || 0,
+      itens: Array.isArray(corpo.itens) ? corpo.itens : [],
+      sim: corpo.sim || { clicou: 0, recusou: 0 }
+    };
     desenhar();
     return true;
   }
@@ -151,6 +155,16 @@
       "Questão mais errada",
       pior ? (pior.erroPct + "%") : "—",
       pior ? "questão " + (pior.indice + 1) + ": " + atalho(pior.q.text) : "sem dados ainda"
+    ));
+
+    const sim = dados.sim || { clicou: 0, recusou: 0 };
+    const totalSim = sim.clicou + sim.recusou;
+    el.stats.appendChild(cartao(
+      "Simulação de golpe",
+      totalSim ? Math.round((sim.clicou / totalSim) * 100) + "%" : "—",
+      totalSim
+        ? sim.clicou + " clicaram · " + sim.recusou + " recusaram"
+        : "ninguém chegou ao fim do quiz ainda"
     ));
 
     desenharGrafico(lista, totalAcertos, totalOpcoes);

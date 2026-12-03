@@ -27,7 +27,18 @@
     resultScore: document.getElementById("result-score"),
     resultMsg: document.getElementById("result-msg"),
     review: document.getElementById("review"),
-    retry: document.getElementById("retry-errors")
+    retry: document.getElementById("retry-errors"),
+    simulacao: document.getElementById("simulacao"),
+    adClaim: document.getElementById("ad-claim"),
+    adSkip: document.getElementById("ad-skip"),
+    adReveal: document.getElementById("ad-reveal"),
+    adRevealTitle: document.getElementById("ad-reveal-title"),
+    adRevealText: document.getElementById("ad-reveal-text"),
+    adSigns: document.getElementById("ad-signs"),
+    adRevealFix: document.getElementById("ad-reveal-fix"),
+    adClose: document.getElementById("ad-close"),
+    adCount: document.getElementById("ad-count"),
+    adDone: document.getElementById("ad-done")
   };
 
   let indice = 0;
@@ -40,6 +51,18 @@
 
   // Fila de questões da rodada atual: o quiz inteiro ou só as que foram erradas.
   let fila = QUESTIONS.map(function (_, i) { return i; });
+
+  // A simulação de golpe aparece uma vez por visita, só no fim da rodada completa.
+  let simulacaoUsada = false;
+  let contagemSim = null;
+  let agendaSim = null;
+
+  const SINAIS = [
+    "Pressa artificial: o cupom “expira em 2 minutos”.",
+    "Prêmio que você não disputou: ninguém ganha desconto sem ter participado de algo.",
+    "Oferta fora do site em que você estava, com botão e link próprios.",
+    "O passo seguinte seria pedir seus dados: nome, e-mail, CPF ou cartão."
+  ];
 
   function mostrar(tela) {
     [el.intro, el.quiz, el.result].forEach(function (s) {
@@ -67,6 +90,9 @@
     indice = 0;
     acertos = 0;
     erros.length = 0;
+    pararContagem();
+    if (el.simulacao) el.simulacao.hidden = true;
+    if (el.adReveal) el.adReveal.hidden = true;
     mostrar(el.quiz);
     renderizar();
   }
@@ -224,6 +250,83 @@
     }, 1000);
   }
 
+  function registrarSimulacao(acao) {
+    if (location.protocol === "file:") return;
+    try {
+      fetch("/api/simulacao", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ acao: acao }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function pararContagem() {
+    if (contagemSim !== null) {
+      window.clearInterval(contagemSim);
+      contagemSim = null;
+    }
+    if (agendaSim !== null) {
+      window.clearTimeout(agendaSim);
+      agendaSim = null;
+    }
+  }
+
+  function abrirSimulacao() {
+    agendaSim = null;
+    if (simulacaoUsada || !el.simulacao || el.result.hidden) return;
+
+    let restante = 120;
+    const pintar = function () {
+      const min = Math.floor(restante / 60);
+      const seg = restante % 60;
+      el.adCount.textContent = (min < 10 ? "0" : "") + min + ":" + (seg < 10 ? "0" : "") + seg;
+    };
+
+    pararContagem();
+    pintar();
+    el.adReveal.hidden = true;
+    el.simulacao.hidden = false;
+
+    const caixa = el.simulacao.querySelector(".ad-pop");
+    if (caixa) caixa.focus();
+
+    contagemSim = window.setInterval(function () {
+      restante = Math.max(0, restante - 1);
+      pintar();
+      if (restante === 0) {
+        window.clearInterval(contagemSim);
+        contagemSim = null;
+      }
+    }, 1000);
+  }
+
+  function revelarSimulacao(clicou) {
+    simulacaoUsada = true;
+    pararContagem();
+    el.simulacao.hidden = true;
+    registrarSimulacao(clicou ? "clicou" : "recusou");
+
+    el.adRevealTitle.textContent = clicou
+      ? "Você acabou de clicar em um golpe"
+      : "Boa: você não clicou";
+    el.adRevealText.textContent = clicou
+      ? "Este anúncio era falso, criado para a oficina. Nada foi enviado e nenhum dado seu foi pedido — a armadilha parou no clique."
+      : "Este anúncio era falso, criado para a oficina. Recusar é a atitude certa: a oferta não existe e nada seu foi pedido.";
+
+    el.adSigns.innerHTML = "";
+    SINAIS.forEach(function (texto) {
+      const li = document.createElement("li");
+      li.textContent = texto;
+      el.adSigns.appendChild(li);
+    });
+
+    el.adRevealFix.innerHTML = "<strong>O que fazer:</strong> fechar o anúncio, não informar dado nenhum e avisar o suporte ou o professor.";
+    el.adReveal.hidden = false;
+    el.adRevealTitle.focus();
+  }
+
   function avancar() {
     // Ignora toque repetido no avançar: sem isso, um toque duplo pula a questão seguinte.
     if (!travada) return;
@@ -266,6 +369,16 @@
         : "Refazer as " + erros.length + " que eu errei";
     }
 
+    if (el.simulacao) {
+      pararContagem();
+      el.simulacao.hidden = true;
+      if (el.adReveal) el.adReveal.hidden = true;
+      // O pop-up entra com um respiro depois do resultado, para não parecer parte do quiz.
+      if (fila.length === TOTAL && !simulacaoUsada) {
+        agendaSim = window.setTimeout(abrirSimulacao, 1400);
+      }
+    }
+
     el.review.innerHTML = "";
     if (erros.length === 0) {
       const p = document.createElement("p");
@@ -301,6 +414,16 @@
   el.start.addEventListener("click", iniciar);
   el.restart.addEventListener("click", iniciar);
   if (el.retry) el.retry.addEventListener("click", refazerErros);
+  if (el.adClaim) el.adClaim.addEventListener("click", function () { revelarSimulacao(true); });
+  if (el.adClose) el.adClose.addEventListener("click", function () { revelarSimulacao(false); });
+  if (el.adSkip) el.adSkip.addEventListener("click", function () { revelarSimulacao(false); });
+  if (el.adDone) el.adDone.addEventListener("click", function () { el.adReveal.hidden = true; });
+
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key !== "Escape") return;
+    if (el.simulacao && !el.simulacao.hidden) revelarSimulacao(false);
+    else if (el.adReveal && !el.adReveal.hidden) el.adReveal.hidden = true;
+  });
   el.confirm.addEventListener("click", function () {
     if (selecionada !== null) responder(selecionada);
   });

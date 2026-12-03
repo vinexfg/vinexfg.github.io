@@ -330,6 +330,151 @@ h1 {
   font-weight: 700;
 }
 
+/* Pop-up de anúncio falso: cobre a tela depois do resultado e revela a simulação no clique. */
+.ad-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3, 10, 20, .74);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: ad-fade .2s ease-out;
+}
+
+/* Sem esta regra, o display: grid acima venceria o atributo hidden. */
+.ad-overlay[hidden] { display: none; }
+
+@keyframes ad-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ad-pop {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  padding: 20px 20px 16px;
+  border: 1px solid #6b5228;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1b2338, #0d2438);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  animation: ad-pop .24s cubic-bezier(.2, .9, .25, 1.1);
+}
+
+@keyframes ad-pop {
+  from { transform: translateY(16px) scale(.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.ad-pop:focus { outline: none; }
+
+.ad-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #93a9ba;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ad-close:hover { color: var(--ink); background: rgba(255, 255, 255, .07); }
+
+.ad-tag {
+  margin: 0 24px 8px 0;
+  color: var(--warn);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.ad-kicker {
+  margin: 0 0 4px;
+  color: var(--soft);
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ad-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.ad-title:focus { outline: none; }
+
+.ad-line {
+  margin: 0 0 16px;
+  color: var(--soft);
+  font-size: 14.5px;
+}
+
+.ad-line strong {
+  color: var(--warn);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-skip {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: #8ba3b6;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ad-skip:hover { color: var(--ink); }
+
+.ad-reveal {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #0e3a34, #0d2438);
+}
+
+.ad-reveal .ad-tag { color: var(--accent); }
+
+.ad-reveal .ad-title { font-size: 21px; }
+
+.ad-signs {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ad-signs li { margin-bottom: 6px; }
+
+.ad-fix {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.ad-fix strong { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-overlay, .ad-pop { animation: none; }
+}
+
 .cases { margin: 30px 0 8px; }
 
 .cases-lead {
@@ -440,6 +585,12 @@ h1 {
   .feedback { margin-top: 14px; padding-left: 12px; }
   .feedback-text { font-size: 14.5px; }
   .score { font-size: clamp(34px, 12vw, 48px); }
+  .ad-overlay { padding: 12px; }
+  .ad-pop { padding: 16px 16px 12px; border-radius: 16px; max-height: calc(100dvh - 24px); }
+  .ad-title { font-size: 21px; }
+  .ad-reveal .ad-title { font-size: 19px; }
+  .ad-line { font-size: 14px; }
+  .ad-signs { font-size: 13.5px; }
   .case { padding: 12px 14px; }
   .case-line { font-size: 13.5px; }
   .review-item { padding: 12px; }

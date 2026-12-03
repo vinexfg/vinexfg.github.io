@@ -21,7 +21,7 @@
         <li>Sem cadastro</li>
       </ul>
       <button id="start" class="btn primary" type="button">Começar o quiz</button>
-      <p class="note">As mensagens, arquivos e janelas citados são fictícios, criados para a oficina.</p>
+      <p class="note">As mensagens, arquivos e janelas citados são fictícios. No fim aparece uma simulação de anúncio falso, em tela cheia: nada do que você fizer ali é enviado nem pede dado nenhum.</p>
     </section>
 
     <section id="screen-quiz" class="screen" hidden>
@@ -49,6 +49,29 @@
       <p class="eyebrow">Resultado</p>
       <p id="result-score" class="score"></p>
       <p id="result-msg" class="lead"></p>
+
+      <div id="simulacao" class="ad-overlay" hidden>
+        <div class="ad-pop" role="dialog" aria-modal="true" aria-labelledby="ad-title" tabindex="-1">
+          <button id="ad-close" class="ad-close" type="button" aria-label="Fechar anúncio">×</button>
+          <p class="ad-tag">Oferta exclusiva · anúncio</p>
+          <p class="ad-kicker">Você foi selecionado</p>
+          <h2 id="ad-title" class="ad-title">50% OFF no curso de segurança digital</h2>
+          <p class="ad-line">Cupom reservado por <strong id="ad-count">02:00</strong></p>
+          <button id="ad-claim" class="btn primary ad-cta" type="button">Resgatar meu desconto</button>
+          <button id="ad-skip" class="ad-skip" type="button">não tenho interesse</button>
+        </div>
+      </div>
+
+      <div id="ad-reveal" class="ad-overlay" hidden>
+        <div class="ad-pop ad-reveal" role="dialog" aria-modal="true" aria-labelledby="ad-reveal-title">
+          <p class="ad-tag">Era simulação</p>
+          <h2 id="ad-reveal-title" class="ad-title" tabindex="-1"></h2>
+          <p id="ad-reveal-text" class="ad-line"></p>
+          <ul id="ad-signs" class="ad-signs"></ul>
+          <p id="ad-reveal-fix" class="ad-fix"></p>
+          <button id="ad-done" class="btn primary" type="button">Entendi</button>
+        </div>
+      </div>
 
       <section class="cases" aria-labelledby="cases-title">
         <h2 id="cases-title" class="review-title">Casos reais</h2>

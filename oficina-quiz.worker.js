@@ -6,10 +6,17 @@
 
 const PIN_PADRAO = "oficina2026";
 
-const SCHEMA = `CREATE TABLE IF NOT EXISTS respostas (
+const SCHEMA_RESPOSTAS = `CREATE TABLE IF NOT EXISTS respostas (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   q INTEGER NOT NULL,
   escolha INTEGER,
+  criado_em TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
+
+// Simulação de golpe no fim do quiz: guarda só se a pessoa clicou ou recusou.
+const SCHEMA_SIMULACAO = `CREATE TABLE IF NOT EXISTS simulacao (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  acao TEXT NOT NULL,
   criado_em TEXT NOT NULL DEFAULT (datetime('now'))
 )`;
 
@@ -34,7 +41,7 @@ function mesmoOrigem(request) {
 
 async function garantirSchema(env) {
   if (schemaPronto) return;
-  await env.DB.prepare(SCHEMA).run();
+  await env.DB.batch([env.DB.prepare(SCHEMA_RESPOSTAS), env.DB.prepare(SCHEMA_SIMULACAO)]);
   schemaPronto = true;
 }
 
@@ -59,6 +66,24 @@ async function registrar(request, env) {
 
   await garantirSchema(env);
   await env.DB.prepare("INSERT INTO respostas (q, escolha) VALUES (?, ?)").bind(q, escolha).run();
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+}
+
+async function registrarSimulacao(request, env) {
+  if (!mesmoOrigem(request)) return json({ erro: "origem inválida" }, 403);
+
+  let corpo;
+  try {
+    corpo = await request.json();
+  } catch (e) {
+    return json({ erro: "json inválido" }, 400);
+  }
+
+  const acao = corpo && typeof corpo.acao === "string" ? corpo.acao : "";
+  if (acao !== "clicou" && acao !== "recusou") return json({ erro: "ação inválida" }, 400);
+
+  await garantirSchema(env);
+  await env.DB.prepare("INSERT INTO simulacao (acao) VALUES (?)").bind(acao).run();
   return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 }
 
@@ -94,14 +119,24 @@ async function painel(request, env) {
     return a.q - b.q;
   });
 
-  return json({ total: total, itens: itens });
+  const { results: simLinhas } = await env.DB.prepare(
+    "SELECT acao, COUNT(*) AS total FROM simulacao GROUP BY acao"
+  ).all();
+
+  const sim = { clicou: 0, recusou: 0 };
+  for (const linha of simLinhas || []) {
+    if (linha.acao === "clicou") sim.clicou = Number(linha.total) || 0;
+    else if (linha.acao === "recusou") sim.recusou = Number(linha.total) || 0;
+  }
+
+  return json({ total: total, itens: itens, sim: sim });
 }
 
 async function zerar(request, env) {
   if (!pinConfere(request, env)) return json({ erro: "pin incorreto" }, 401);
   if (!mesmoOrigem(request)) return json({ erro: "origem inválida" }, 403);
   await garantirSchema(env);
-  await env.DB.prepare("DELETE FROM respostas").run();
+  await env.DB.batch([env.DB.prepare("DELETE FROM respostas"), env.DB.prepare("DELETE FROM simulacao")]);
   return json({ ok: true });
 }
 
@@ -113,6 +148,11 @@ export default {
       if (url.pathname === "/api/resposta") {
         if (request.method !== "POST") return json({ erro: "método não permitido" }, 405);
         return await registrar(request, env);
+      }
+
+      if (url.pathname === "/api/simulacao") {
+        if (request.method !== "POST") return json({ erro: "método não permitido" }, 405);
+        return await registrarSimulacao(request, env);
       }
 
       if (url.pathname === "/api/painel") {

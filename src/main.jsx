@@ -24,9 +24,9 @@ function App() {
         <Hero />
         <About />
         <Projects />
-        <GitHubActivity />
-        <Skills />
         <Experience />
+        <Skills />
+        <GitHubActivity />
         <Certificates />
         <Contact />
       </main>

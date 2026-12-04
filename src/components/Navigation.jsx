@@ -80,8 +80,8 @@ export function Navigation() {
       <div className="nav-inner">
         <a className="nav-logo" href="#hero">vinexfg</a>
         <ul className="nav-links" id="navLinks" data-open={menuOpen ? '' : undefined}>
-          {sections.map(({href, label}) => (
-            <li key={href}>
+          {sections.map(({href, label, mobile}) => (
+            <li key={href} data-mobile={mobile ? '' : undefined}>
               <a
                 href={href}
                 aria-current={activeId === href.replace('#', '') ? 'true' : undefined}
@@ -95,7 +95,18 @@ export function Navigation() {
           <button className="theme-btn" type="button" aria-label="Modo escuro" aria-pressed={dark} onClick={() => {
             escolhaManual.current = true;
             setDark(current => !current);
-          }}>{dark ? '☀️' : '🌙'}</button>
+          }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+                </>
+              ) : (
+                <path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
       <span className="nav-progress" ref={progresso} aria-hidden="true" />

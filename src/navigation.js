@@ -1,23 +1,26 @@
 export const sections = [
   {
     "href": "#about",
-    "label": "Sobre mim"
+    "label": "Sobre mim",
+    "mobile": true
   },
   {
     "href": "#projects",
-    "label": "Projetos"
+    "label": "Projetos",
+    "mobile": true
   },
   {
-    "href": "#github",
-    "label": "GitHub"
+    "href": "#experience",
+    "label": "Experiência",
+    "mobile": true
   },
   {
     "href": "#skills",
     "label": "Habilidades"
   },
   {
-    "href": "#experience",
-    "label": "Experiência"
+    "href": "#github",
+    "label": "GitHub"
   },
   {
     "href": "#certs",
@@ -25,6 +28,7 @@ export const sections = [
   },
   {
     "href": "#contact",
-    "label": "Contato"
+    "label": "Contato",
+    "mobile": true
   }
 ];

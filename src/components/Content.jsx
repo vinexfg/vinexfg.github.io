@@ -181,6 +181,7 @@ export function Certificates() {
           </div>
         </div>
         </div>
+        <ReadingShelf />
       </section>
   );
 }
@@ -256,7 +257,6 @@ export function About() {
             ))}
           </div>
         </div>
-        <ReadingShelf />
       </section>
   );
 }

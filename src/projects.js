@@ -102,6 +102,7 @@ export const projects = [
       "SSE"
     ],
     "result": "30,2% de aumento na velocidade de atendimento",
+    "contribution": "Melhorei a acessibilidade com leitura em voz alta, navegação por teclado e avisos para leitores de tela.",
     "images": [
       {
         "src": "/assets/cantinago-cardapio.webp",

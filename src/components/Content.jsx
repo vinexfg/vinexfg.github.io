@@ -26,6 +26,7 @@ const skillGroups = [
     title: 'Infraestrutura',
     description: 'Deploy de aplicações web e automação de testes de restauração de backups do PostgreSQL em ambientes isolados.',
     tools: ['Railway', 'Render', 'Vercel', 'PowerShell'],
+    caseStudy: '/projeto/backup-restore-checker/',
   },
 ];
 
@@ -35,13 +36,14 @@ export function Skills() {
       <p className="sec-label">Especialidades</p>
       <h2 className="sec-title">Habilidades técnicas</h2>
       <div className="skills-grid">
-        {skillGroups.map(({ title, description, tools }) => (
+        {skillGroups.map(({ title, description, tools, caseStudy }) => (
           <article className="skill-card" key={title}>
             <h3 className="skill-name">{title}</h3>
             <p className="skill-desc">{description}</p>
             <ul className="skill-tools">
               {tools.map(tool => <li key={tool}>{tool}</li>)}
             </ul>
+            {caseStudy && <a className="skill-case-link" href={caseStudy}>Ver na prática</a>}
           </article>
         ))}
       </div>

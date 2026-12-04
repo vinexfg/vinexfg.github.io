@@ -479,6 +479,11 @@ section:last-child{border-bottom:none}
   background:var(--accent-light);color:var(--accent);
   font-size:.8125rem;font-weight:500;letter-spacing:.005em;
 }
+.skill-case-link{
+  display:inline-flex;align-items:center;min-height:44px;
+  color:var(--accent);font-size:.875rem;font-weight:500;text-underline-offset:.2em;
+}
+.skill-case-link:hover{color:var(--text)}
 
 /* ============================ EXPERIENCE ============================ */
 .experience-list{position:relative;padding-inline-start:clamp(1.4rem,3vw,2.5rem)}
@@ -555,6 +560,8 @@ section:last-child{border-bottom:none}
   font-size:.8125rem;line-height:1.5;
 }
 .project-desc{font-size:.9375rem;color:var(--muted);line-height:1.65;margin-bottom:1.1rem}
+.project-contribution{margin:0 0 1rem;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.project-contribution strong{display:block;color:var(--text);font-weight:600}
 .project-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto}
 .tag{
   font-family:'DM Mono',monospace;font-size:.7rem;
@@ -985,6 +992,11 @@ footer{
   .contact-form{padding:1.25rem 0 0;border-inline-start:0;border-top:1px solid var(--border)}
   .reading-stage{height:clamp(18rem,86vw,22rem);perspective:1000px}
   .reading-slide{width:min(64vw,15rem);border-radius:.9rem}
+}
+@media (min-width:340px) and (max-width:680px){
+  .about-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .stat-box{padding:.95rem .8rem}
+  .stat-box::before{inset-inline:.8rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

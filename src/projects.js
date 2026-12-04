@@ -93,7 +93,7 @@ export const projects = [
     "links": [
       {
         "href": "https://github.com/Rodrygo88/cantina_go",
-        "label": "Ver no GitHub"
+        "label": "↗ ver no GitHub"
       }
     ],
     "tags": [
@@ -125,7 +125,7 @@ export const projects = [
     "links": [
       {
         "href": "https://vinexfg.github.io/machineAirsoft/",
-        "label": "Ver demo"
+        "label": "↗ ver demo"
       }
     ],
     "tags": [

@@ -26,8 +26,8 @@ export function CursorGlow() {
 
     // Cores vindas do tema (styles.css): tinta do rastro, ponto e faísca central.
     let temaEscuro = null;
-    let tinta = '26,107,74';
-    let pontoCor = '#12543A';
+    let tinta = '29,91,214';
+    let pontoCor = '#16459F';
     let faisca = '255,255,255';
 
     function lerTema() {

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Oficina — estudo de caso · Vinicius Almeida</title>
+  <meta name="description" content="ERP para oficinas mecânicas com orçamentos, ordens de serviço e controle de estoque de peças." />
+  <link rel="canonical" href="https://vinexfg.github.io/projeto/erp-oficina/" />
+  <link rel="stylesheet" href="/paginas.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="logo" href="/">vinexfg</a>
+      <a class="voltar" href="/#projects">Voltar para os projetos</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <p class="etiqueta">Estudo de caso</p>
+    <h1>ERP Oficina: <em>do orçamento à ordem de serviço</em></h1>
+    <p class="lead">Um sistema web para organizar a rotina de uma oficina mecânica. O cadastro vincula veículos a clientes. A ficha de cada veículo reúne orçamentos, ordens de serviço e serviços anteriores.</p>
+
+    <div class="chips" aria-label="Tecnologias do projeto">
+      <span class="chip">Python</span>
+      <span class="chip">Django</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">Django Templates</span>
+    </div>
+
+    <h2>Como funciona</h2>
+    <ol class="passos caso-contribuicoes">
+      <li class="passo">
+        <span class="passo-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Montar o orçamento</h3>
+          <p>O orçamento vincula cliente e veículo. Cada item guarda o preço e o custo do momento do cadastro.</p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Aprovar e reservar</h3>
+          <p>A aprovação cria uma ordem de serviço e reserva as peças. Se o saldo disponível for insuficiente, a operação é bloqueada.</p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Encerrar a ordem</h3>
+          <p>A conclusão dá baixa nas peças reservadas. O cancelamento devolve a quantidade reservada ao saldo disponível.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Decisões técnicas</h2>
+    <ul class="lista">
+      <li><strong>Saldo disponível.</strong> O sistema desconta as reservas ativas do saldo físico antes de aprovar um novo orçamento.</li>
+      <li><strong>Histórico de estoque.</strong> Cada movimentação registra o motivo, o usuário e os saldos anterior e posterior.</li>
+      <li><strong>Testes automatizados.</strong> A suíte cobre estoque insuficiente, liberação de reservas ao cancelar e tentativas de repetir a aprovação ou a conclusão.</li>
+    </ul>
+
+    <div class="botoes">
+      <a class="botao botao-contorno" href="/#projects">Ver outros projetos</a>
+    </div>
+  </main>
+
+  <footer class="rodape">© 2026 · vinexfg · <a href="/">vinexfg.github.io</a></footer>
+</body>
+</html>

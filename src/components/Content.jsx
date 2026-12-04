@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { projects } from '../projects';
 import { ReadingShelf } from './ReadingShelf';
 
 const skillGroups = [
@@ -242,7 +243,7 @@ const aboutStats = [
   { valor: 175, rotulo: 'Testes unitários no CantinaGO' },
   { valor: 30.2, casas: 1, sufixo: '%', rotulo: 'Ganho de velocidade no atendimento' },
   { valor: 6, rotulo: 'Meses de estágio Full Stack' },
-  { valor: 5, rotulo: 'Projetos com demo ou código' },
+  { valor: projects.length, rotulo: 'Projetos no portfólio' },
 ];
 
 export function About() {

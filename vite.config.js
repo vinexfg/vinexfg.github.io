@@ -14,6 +14,7 @@ const PAGINAS = [
   { caminho: '/projeto/dentefacil/', changefreq: 'yearly', priority: '0.7' },
   { caminho: '/projeto/biblioteca-floca/', changefreq: 'yearly', priority: '0.7' },
   { caminho: '/projeto/airsoft-ops/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/erp-oficina/', changefreq: 'yearly', priority: '0.7' },
 ];
 
 // O sitemap é reescrito a cada build com a data do dia: antes a data ficava

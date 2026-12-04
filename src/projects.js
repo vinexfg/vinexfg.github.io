@@ -28,6 +28,17 @@ export const projects = [
     ]
   },
   {
+    "name": "ERP Oficina",
+    "description": "ERP web para oficinas mecânicas. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
+    "links": [
+      {
+        "href": "/projeto/erp-oficina/",
+        "label": "Estudo de caso"
+      }
+    ],
+    "tags": ["Python", "Django", "SQLite", "Django Templates"]
+  },
+  {
     "name": "DenteFácil",
     "description": "Sistema full stack de gestão para clínica odontológica com autenticação JWT, controle de usuários, geração de relatórios e deploy no Railway.",
     "links": [

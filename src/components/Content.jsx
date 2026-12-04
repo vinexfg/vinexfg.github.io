@@ -22,6 +22,11 @@ const skillGroups = [
     description: 'Colaboração em repositórios, testes automatizados e integração contínua.',
     tools: ['Git', 'GitHub', 'GitHub Actions', 'Vitest'],
   },
+  {
+    title: 'Infraestrutura',
+    description: 'Deploy de aplicações web e automação de testes de restauração de backups do PostgreSQL em ambientes isolados.',
+    tools: ['Railway', 'Render', 'Vercel', 'PowerShell'],
+  },
 ];
 
 export function Skills() {

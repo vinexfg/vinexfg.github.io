@@ -19,8 +19,8 @@ function ProjectCard({ project, onOpen }) {
           )}
         </div>
         {project.result && <p className="project-result"><strong>{project.result}</strong></p>}
-        <p className="project-desc">{project.description}</p>
         {!project.featured && project.images && <Gallery images={project.images} onOpen={onOpen} />}
+        <p className="project-desc">{project.description}</p>
         <div className="project-tags">
           {project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}
         </div>

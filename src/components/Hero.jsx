@@ -4,9 +4,9 @@ export function Hero() {
   return (
     <section id="hero">
         <HeroGrid />
-        <div>
-          <p className="hero-tag">Estágio ou júnior · Remoto · Disponível</p>
-          <h1 className="hero-name">Vinicius<br /> <strong>Almeida</strong></h1>
+        <div className="hero-copy">
+          <p className="hero-tag">Disponível para estágio ou júnior remoto</p>
+          <h1 className="hero-name"><span>Vinicius</span>{' '}<strong>Almeida</strong></h1>
           <p className="hero-desc"><strong>Desenvolvedor Full Stack com foco em Node.js.</strong> Crio aplicações web com Express, PostgreSQL e React.</p>
           <div className="hero-ctas">
             <a href="#projects" className="btn btn-primary">Ver projetos</a>

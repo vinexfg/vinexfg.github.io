@@ -24,13 +24,6 @@ export const projects = [
         "width": 1440,
         "height": 900,
         "caption": "Painel de restauração"
-      },
-      {
-        "src": "/assets/backup-restore-checker.webp",
-        "alt": "Diagrama com três etapas: backup do PostgreSQL, restauração em ambiente isolado e verificação de registros ausentes.",
-        "width": 1200,
-        "height": 675,
-        "caption": "Fluxo de restauração e verificação"
       }
     ]
   },

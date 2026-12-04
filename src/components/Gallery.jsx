@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 
-// Capturas aparecem com ~300px no celular e em duas colunas no desktop;
-// as versoes de 640 e 960px evitam baixar o arquivo grande nesses casos.
-const SIZES_SINGLE = '(max-width: 680px) 92vw, (max-width: 1100px) 88vw, 1040px';
-const SIZES_PAIR = '(max-width: 680px) 46vw, (max-width: 1100px) 44vw, 520px';
+const MOBILE_SIZE = '(max-width: 680px) calc(100vw - 4rem)';
+const SIZES_SINGLE = `${MOBILE_SIZE}, (max-width: 1200px) 42vw, 510px`;
+const SIZES_PAIR = `${MOBILE_SIZE}, (max-width: 1200px) 20vw, 245px`;
+const SIZES_FEATURED = `${MOBILE_SIZE}, (max-width: 1200px) 52vw, 630px`;
 
 function buildSrcSet(image) {
   const base = image.src.replace(/\.webp$/, '');
@@ -15,11 +15,11 @@ function buildSrcSet(image) {
 }
 
 export function Gallery({ images, onOpen, eager }) {
-  const sizes = images.length > 1 ? SIZES_PAIR : SIZES_SINGLE;
+  const sizes = eager ? SIZES_FEATURED : images.length > 1 ? SIZES_PAIR : SIZES_SINGLE;
 
   return (
     <div className={images.length > 1 ? 'project-gallery' : undefined}>
-      {images.map(image => (
+      {images.map((image, index) => (
         <figure className="project-figure" key={image.src}>
           <a
             className="project-image-link"
@@ -42,7 +42,8 @@ export function Gallery({ images, onOpen, eager }) {
               loading={eager ? 'eager' : 'lazy'}
               decoding="async"
             />
-            <span>Ampliar imagem</span>
+            <span className="project-image-zoom">Ampliar imagem</span>
+            {index > 0 && <span className="project-image-secondary">Ver imagem: {image.caption}</span>}
           </a>
           <figcaption>{image.caption}</figcaption>
         </figure>

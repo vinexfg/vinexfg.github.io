@@ -15,7 +15,7 @@ export function Hero() {
         </div>
         <div className="hero-visual">
           <div className="avatar-ring">
-            <img className="avatar-photo" src="/assets/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560" decoding="async" fetchPriority="high"/>
+            <img className="avatar-photo" src="/assets/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560" decoding="async" fetchpriority="high"/>
           </div>
         </div>
         <span className="hero-edge" aria-hidden="true" />

@@ -618,7 +618,9 @@ section:last-child{border-bottom:none}
   box-shadow:var(--shadow-lg);
 }
 .image-dialog::backdrop{background:rgba(5,14,28,.86);backdrop-filter:blur(3px)}
-.image-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}
+.image-dialog-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}
+.image-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.image-dialog-actions .btn{min-height:44px;padding:.55rem .8rem}
 .image-dialog img{
   display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 7rem);
   margin:0 auto;object-fit:contain;border-radius:.6rem;

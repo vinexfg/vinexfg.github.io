@@ -63,9 +63,12 @@ export function ImageDialog({ image, onClose }) {
     <dialog ref={dialog} className="image-dialog" aria-labelledby="projectImageTitle" onClose={onClose}>
       <div className="image-dialog-header">
         <h2 className="project-name" id="projectImageTitle">{image?.caption}</h2>
-        <form method="dialog">
-          <button className="btn btn-outline" autoFocus>Fechar</button>
-        </form>
+        <div className="image-dialog-actions">
+          {image && <a className="btn btn-outline" href={image.src} target="_blank" rel="noopener">Ver em tamanho original</a>}
+          <form method="dialog">
+            <button className="btn btn-outline" autoFocus>Fechar</button>
+          </form>
+        </div>
       </div>
       {image && <img src={image.src} alt={image.alt} decoding="async" />}
     </dialog>

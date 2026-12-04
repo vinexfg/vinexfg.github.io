@@ -136,6 +136,17 @@ strong{color:var(--text);font-weight:500}
 .passo h3{font-size:1rem;font-weight:500;margin-bottom:.15rem}
 .passo p{font-size:.9375rem;line-height:1.6;margin:0}
 
+.caso-resultado{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1.25rem;
+  margin-top:1.5rem;padding:1rem 1.25rem;max-width:none;
+  background:linear-gradient(110deg,var(--accent-light),var(--surface));
+  border:1px solid var(--border);border-radius:14px;
+}
+.caso-resultado strong{
+  font:400 clamp(2.15rem,6vw,3.3rem)/1.05 'Fraunces',Georgia,serif;color:var(--accent);
+}
+.caso-contribuicoes{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+
 figure{margin:1.5rem 0}
 figure img{
   display:block;width:100%;height:auto;border-radius:14px;

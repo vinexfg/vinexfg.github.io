@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CantinaGO — estudo de caso · Vinicius Almeida</title>
+  <meta name="description" content="Minha contribuição para a acessibilidade do CantinaGO, um sistema de pedidos para cantinas escolares." />
+  <link rel="canonical" href="https://vinexfg.github.io/projeto/cantinago/" />
+  <meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" href="/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/paginas.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="logo" href="/">vinexfg</a>
+      <a class="voltar" href="/#projects">Voltar para os projetos</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <p class="etiqueta">Estudo de caso</p>
+    <h1>CantinaGO: <em>acessibilidade</em> nos pedidos da cantina</h1>
+    <p class="lead">Desenvolvemos em equipe um sistema de pedidos para cantinas escolares. Minha contribuição foi tornar partes da interface mais fáceis de usar com teclado e tecnologias assistivas.</p>
+    <p class="caso-resultado"><strong>30,2%</strong> <span>de aumento na velocidade de atendimento reportado pelo projeto</span></p>
+
+    <figure>
+      <img src="/assets/cantinago-cardapio.webp" alt="Cardápio do CantinaGO com seleção de cantina, produtos e preços." width="760" height="560" decoding="async" />
+      <figcaption>Tela do cardápio com dados de demonstração</figcaption>
+    </figure>
+
+    <h2>Minha contribuição</h2>
+    <ul class="passos caso-contribuicoes">
+      <li class="passo">
+        <div>
+          <h3>Leitura em voz alta</h3>
+          <p>Adicionei um botão para iniciar e interromper a leitura da página usando a síntese de voz do navegador.</p>
+        </div>
+      </li>
+      <li class="passo">
+        <div>
+          <h3>Navegação por teclado</h3>
+          <p>Adaptei os itens da navegação para receber foco e responder à tecla Enter.</p>
+        </div>
+      </li>
+      <li class="passo">
+        <div>
+          <h3>Avisos para leitores de tela</h3>
+          <p>Usei uma região <code>aria-live</code> para anunciar novas notificações mesmo com o painel fechado.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h2>Como a equipe entregou</h2>
+    <p>O sistema usa React no front-end, Node.js e Express no back-end e PostgreSQL para os dados. A equipe integrou 175 testes unitários com Vitest ao fluxo de entrega no GitHub Actions e automatizou o deploy no Render e na Vercel.</p>
+
+    <div class="botoes">
+      <a class="botao botao-principal" href="https://github.com/Rodrygo88/cantina_go">Ver repositório</a>
+      <a class="botao botao-contorno" href="/#projects">Ver outros projetos</a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    © 2026 · vinexfg · <a href="/">vinexfg.github.io</a>
+  </footer>
+</body>
+</html>

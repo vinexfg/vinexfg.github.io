@@ -10,6 +10,10 @@ const PAGINAS = [
   { caminho: '/', changefreq: 'monthly', priority: '1.0' },
   { caminho: '/curriculo/', changefreq: 'monthly', priority: '0.8' },
   { caminho: '/projeto/backup-restore-checker/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/cantinago/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/dentefacil/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/biblioteca-floca/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/airsoft-ops/', changefreq: 'yearly', priority: '0.7' },
 ];
 
 // O sitemap é reescrito a cada build com a data do dia: antes a data ficava

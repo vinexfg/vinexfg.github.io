@@ -5,7 +5,7 @@ export const projects = [
     "links": [
       {
         "href": "/projeto/backup-restore-checker/",
-        "label": "↗ estudo de caso"
+        "label": "Estudo de caso"
       }
     ],
     "tags": [
@@ -32,6 +32,10 @@ export const projects = [
     "description": "Sistema full stack de gestão para clínica odontológica com autenticação JWT, controle de usuários, geração de relatórios e deploy no Railway.",
     "links": [
       {
+        "href": "/projeto/dentefacil/",
+        "label": "Estudo de caso"
+      },
+      {
         "href": "https://github.com/vinexfg/fabs",
         "label": "↗ ver repo"
       }
@@ -56,9 +60,13 @@ export const projects = [
     ]
   },
   {
-    "name": "BIBLIOTECA_FLOCA",
+    "name": "Biblioteca Floca",
     "description": "Aplicativo desktop em Python/Tkinter para empréstimos de biblioteca: cadastro com máscaras, busca e filtros por status, renovação, importação/exportação de CSV e backups rotacionados. Coberto por 22 testes automatizados.",
     "links": [
+      {
+        "href": "/projeto/biblioteca-floca/",
+        "label": "Estudo de caso"
+      },
       {
         "href": "https://github.com/vinexfg/BIBLIOTECA_FLOCA",
         "label": "↗ ver repo"
@@ -84,6 +92,10 @@ export const projects = [
     "name": "CantinaGO",
     "description": "Sistema full stack de pedidos para cantina escolar desenvolvido em equipe. Clean Architecture com 175 testes unitários, CI/CD via GitHub Actions, notificações em tempo real com SSE e deploy automático no Render + Vercel.",
     "links": [
+      {
+        "href": "/projeto/cantinago/",
+        "label": "Estudo de caso"
+      },
       {
         "href": "https://github.com/Rodrygo88/cantina_go",
         "label": "↗ ver no GitHub"
@@ -117,6 +129,10 @@ export const projects = [
     "name": "Airsoft Ops",
     "description": "Painel full-stack para gestão de equipamentos, compras, estoque e manutenção de airsoft. A versão nuvem usa Supabase com autenticação por e-mail e senha, RLS por operador e transações para compras e baixas; o piloto desktop roda com Electron e PostgreSQL embarcado.",
     "links": [
+      {
+        "href": "/projeto/airsoft-ops/",
+        "label": "Estudo de caso"
+      },
       {
         "href": "https://vinexfg.github.io/machineAirsoft/",
         "label": "↗ ver demo"

@@ -9,7 +9,7 @@ DESTINO.mkdir(parents=True, exist_ok=True)
 
 URL = (
     "https://fonts.googleapis.com/css2"
-    "?family=DM+Sans:wght@300;400;500;600"
+    "?family=DM+Sans:wght@100..1000"
     "&family=DM+Mono:wght@400;500"
     "&family=Fraunces:ital,wght@0,400;1,400"
     "&display=swap"
@@ -29,11 +29,13 @@ for subset, corpo in blocos:
         continue
     familia = re.search(r"font-family:\s*'([^']+)'", corpo).group(1)
     estilo = re.search(r"font-style:\s*(\w+)", corpo).group(1)
-    peso = re.search(r"font-weight:\s*(\d+)", corpo).group(1)
+    # DM Sans vem como fonte variavel: o peso aparece como faixa ("100 1000").
+    peso = re.search(r"font-weight:\s*([\d ]+);", corpo).group(1).strip()
     url = re.search(r"url\((https://[^)]+\.woff2)\)", corpo).group(1)
     faixa = re.search(r"unicode-range:\s*([^;]+);", corpo).group(1).strip()
 
-    nome = f"{familia.lower().replace(' ', '-')}-{peso}{'-italic' if estilo == 'italic' else ''}.woff2"
+    sufixo = "var" if " " in peso else f"{peso}{'-italic' if estilo == 'italic' else ''}"
+    nome = f"{familia.lower().replace(' ', '-')}-{sufixo}.woff2"
     destino = DESTINO / nome
     if not destino.exists():
         dados = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30).read()

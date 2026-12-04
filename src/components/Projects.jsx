@@ -11,7 +11,9 @@ function ProjectCard({ project, onOpen }) {
           {project.links.length > 0 && (
             <div className="project-links">
               {project.links.map(({ href, label }) => (
-                <a className="project-link" key={href} href={href} target="_blank" rel="noopener">{label}</a>
+                href.startsWith('/')
+                  ? <a className="project-link" key={href} href={href}>{label}</a>
+                  : <a className="project-link" key={href} href={href} target="_blank" rel="noopener">{label}</a>
               ))}
             </div>
           )}

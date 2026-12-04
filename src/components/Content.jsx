@@ -245,7 +245,7 @@ export function About() {
         <div className="about-grid">
           <div className="about-text">
             <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>
-            <p className="about-note">Mantenho meus projetos públicos no GitHub — os números atualizados de repositórios, estrelas e linguagens ficam na seção de atividade logo acima.</p>
+            <p className="about-note">Mantenho meus projetos públicos no GitHub — os números atualizados de repositórios, estrelas e linguagens ficam na seção de atividade do GitHub mais abaixo.</p>
           </div>
           <div className="about-stats">
             {aboutStats.map(({ valor, casas, sufixo, rotulo }) => (

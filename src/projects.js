@@ -28,8 +28,8 @@ export const projects = [
     ]
   },
   {
-    "name": "ERP Oficina",
-    "description": "ERP web para oficinas mecânicas. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
+    "name": "Oficina Aurora",
+    "description": "ERP web para a Oficina Aurora, oficina mecânica fictícia. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
     "links": [
       {
         "href": "/projeto/erp-oficina/",

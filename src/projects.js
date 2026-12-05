@@ -36,7 +36,23 @@ export const projects = [
         "label": "Estudo de caso"
       }
     ],
-    "tags": ["Python", "Django", "SQLite", "Django Templates"]
+    "tags": ["Python", "Django", "SQLite", "Django Templates"],
+    "images": [
+      {
+        "src": "/assets/erp-oficina-orcamento.webp",
+        "alt": "Orçamento aguardando aprovação com cliente, veículo, itens e resumo financeiro em reais.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Aprovação do orçamento"
+      },
+      {
+        "src": "/assets/erp-oficina-estoque.webp",
+        "alt": "Estoque de peças com custo, preço e saldos físico, reservado, disponível e mínimo.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Saldos de estoque"
+      }
+    ]
   },
   {
     "name": "DenteFácil",

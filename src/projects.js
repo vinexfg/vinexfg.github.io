@@ -36,7 +36,16 @@ export const projects = [
         "label": "Estudo de caso"
       }
     ],
-    "tags": ["Python", "Django", "SQLite", "Django Templates"]
+    "tags": ["Python", "Django", "SQLite", "Django Templates"],
+    "images": [
+      {
+        "src": "/assets/erp-oficina-painel.webp",
+        "alt": "Painel do ERP Oficina com ordens de serviço abertas, orçamentos pendentes, reservas ativas e alertas de estoque baixo.",
+        "width": 1270,
+        "height": 794,
+        "caption": "Painel da oficina"
+      }
+    ]
   },
   {
     "name": "DenteFácil",

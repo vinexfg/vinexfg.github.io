@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react';
 const USUARIO = 'vinexfg';
 const PERFIL = `https://github.com/${USUARIO}`;
 const API = 'https://api.github.com';
-const CHAVE_CACHE = 'github-activity:v3';
+const CHAVE_CACHE = 'github-activity:v4';
 const VALIDADE_CACHE = 30 * 60 * 1000;
-const DIAS_MAPA = 90;
 // O painel mostra o stack do dia a dia: repositórios de estudo em Python e HTML
 // ficam de fora da contagem, que misturada escondia JavaScript e TypeScript.
 const LINGUAGENS_DO_STACK = ['JavaScript', 'TypeScript'];
@@ -32,12 +31,6 @@ const corDa = nome => CORES[nome] || '#8b949e';
 
 const dataCurta = iso =>
   new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
-
-// Datas do mapa vêm como AAAA-MM-DD: formata em UTC para não voltar um dia.
-const diaCurto = iso =>
-  new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
-    new Date(`${iso}T00:00:00Z`)
-  );
 
 function lerCache() {
   try {
@@ -73,63 +66,6 @@ function comPercentuais(itens) {
   return saida;
 }
 
-// Eventos públicos dos últimos 90 dias, alinhados em semanas de domingo a sábado.
-function montarAtividade(eventos) {
-  const hoje = new Date();
-  hoje.setUTCHours(0, 0, 0, 0);
-  const inicio = new Date(hoje);
-  inicio.setUTCDate(inicio.getUTCDate() - (DIAS_MAPA - 1));
-  inicio.setUTCDate(inicio.getUTCDate() - inicio.getUTCDay());
-
-  const porDia = new Map();
-  for (const evento of eventos) {
-    if (!evento?.created_at) continue;
-    const chave = evento.created_at.slice(0, 10);
-    porDia.set(chave, (porDia.get(chave) || 0) + 1);
-  }
-
-  const dias = [];
-  const cursor = new Date(inicio);
-  while (cursor <= hoje) {
-    const chave = cursor.toISOString().slice(0, 10);
-    dias.push({ data: chave, contagem: porDia.get(chave) || 0 });
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-  }
-  while (dias.length % 7 !== 0) dias.push({ data: null, contagem: -1 });
-
-  const contagens = dias.map(dia => Math.max(dia.contagem, 0));
-  const maximo = Math.max(1, ...contagens);
-  const total = contagens.reduce((soma, valor) => soma + valor, 0);
-  const diasAtivos = contagens.filter(valor => valor > 0).length;
-
-  return {
-    dias: dias.map(dia => ({
-      data: dia.data,
-      contagem: Math.max(dia.contagem, 0),
-      nivel: dia.contagem > 0 ? Math.min(4, Math.ceil((dia.contagem / maximo) * 4)) : 0,
-    })),
-    total,
-    diasAtivos,
-    desde: dias[0].data,
-  };
-}
-
-async function buscarEventos(sinal) {
-  try {
-    const resposta = await fetch(`${API}/users/${USUARIO}/events/public?per_page=100`, {
-      headers: { Accept: 'application/vnd.github+json' },
-      signal: sinal,
-    });
-    if (!resposta.ok) return null;
-    const eventos = await resposta.json();
-    if (!Array.isArray(eventos) || !eventos.length) return null;
-    return montarAtividade(eventos);
-  } catch (erro) {
-    if (erro.name === 'AbortError') throw erro;
-    return null; // sem mapa é melhor que seção quebrada
-  }
-}
-
 async function buscarAtividade(sinal) {
   const cabecalhos = { Accept: 'application/vnd.github+json' };
   const [reposResposta, perfilResposta] = await Promise.all([
@@ -163,15 +99,12 @@ async function buscarAtividade(sinal) {
     .sort()
     .pop();
 
-  const atividade = await buscarEventos(sinal);
-
   return {
     repositorios: perfil.public_repos ?? repos.length,
     estrelas: repos.reduce((soma, repo) => soma + (repo.stargazers_count || 0), 0),
     seguidores: perfil.followers ?? 0,
     linguagens,
     ultimoPush,
-    atividade,
   };
 }
 
@@ -281,41 +214,6 @@ export function GitHubActivity() {
               </p>
             )}
           </div>
-
-          {dados.atividade && (
-            <div className="gh-panel">
-              <div className="gh-panel-head">
-                <h3>Atividade pública</h3>
-                <span className="gh-heat-total">
-                  {dados.atividade.total} eventos · {dados.atividade.diasAtivos} dias ativos
-                </span>
-              </div>
-              <div
-                className="gh-heat"
-                role="img"
-                aria-label={`Mapa dos últimos 90 dias de atividade pública: ${dados.atividade.total} eventos em ${dados.atividade.diasAtivos} dias.`}
-              >
-                {dados.atividade.dias.map((dia, indice) => (
-                  <span
-                    key={dia.data || `vazio-${indice}`}
-                    className="gh-heat-cell"
-                    data-level={dia.nivel}
-                    title={dia.data ? `${dia.contagem} evento${dia.contagem === 1 ? '' : 's'} em ${diaCurto(dia.data)}` : undefined}
-                  />
-                ))}
-              </div>
-              <div className="gh-heat-legend" aria-hidden="true">
-                <span>menos</span>
-                {[0, 1, 2, 3, 4].map(nivel => (
-                  <span key={nivel} className="gh-heat-cell" data-level={nivel} />
-                ))}
-                <span>mais</span>
-              </div>
-              <p className="gh-foot">
-                Eventos públicos que o GitHub expõe nos últimos 90 dias — não é o calendário completo de commits.
-              </p>
-            </div>
-          )}
         </>
       )}
     </section>

@@ -13,6 +13,21 @@ export function CursorGlow() {
 
     const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    // Safari antigo só tem addListener no MediaQueryList; sem isso o efeito
+    // inteiro deixava de iniciar.
+    const ouvirTema = fn => {
+      if (menosMovimento.addEventListener) menosMovimento.addEventListener('change', fn);
+      else if (menosMovimento.addListener) menosMovimento.addListener(fn);
+    };
+    const pararDeOuvirTema = fn => {
+      if (menosMovimento.removeEventListener) menosMovimento.removeEventListener('change', fn);
+      else if (menosMovimento.removeListener) menosMovimento.removeListener(fn);
+    };
+
+    // Sem Pointer Events, o rastro vem do mousemove.
+    const temPointer = 'PointerEvent' in window;
+    const eventoMove = temPointer ? 'pointermove' : 'mousemove';
+    const eventoToque = temPointer ? 'pointerdown' : 'touchstart';
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -56,7 +71,8 @@ export function CursorGlow() {
     let ponta = null;
 
     function mover(evento) {
-      if (menosMovimento.matches || (evento.pointerType !== 'mouse' && evento.pointerType !== 'pen')) {
+      // Só o toque fica de fora: alguns navegadores mandam pointerType vazio.
+      if (evento.pointerType === 'touch') {
         saiu();
         return;
       }
@@ -78,7 +94,7 @@ export function CursorGlow() {
     }
 
     function iniciouToque(evento) {
-      if (evento.pointerType === 'touch') saiu();
+      if (evento.pointerType === 'touch' || evento.type === 'touchstart') saiu();
     }
 
     function reta(a, b, cor, espessura) {
@@ -123,7 +139,9 @@ export function CursorGlow() {
       lerTema();
 
       while (pontos.length && agora - pontos[0].t > TRAIL_AGE) pontos.shift();
-      const rastro = pontos.filter(p => agora - p.t <= TRAIL_AGE);
+      // Com "reduzir movimento" ligado no sistema, fica só o ponto guiado pelo
+      // mouse: sem rastro animado, mas o efeito continua visível.
+      const rastro = menosMovimento.matches ? [] : pontos.filter(p => agora - p.t <= TRAIL_AGE);
 
       if (!ponta && rastro.length < 2) {
         if (pintado) {
@@ -159,21 +177,23 @@ export function CursorGlow() {
 
     dimensionar();
     window.addEventListener('resize', dimensionar);
-    window.addEventListener('pointermove', mover, { passive: true });
-    window.addEventListener('pointerdown', iniciouToque, { passive: true });
+    window.addEventListener(eventoMove, mover, { passive: true });
+    window.addEventListener(eventoToque, iniciouToque, { passive: true });
     document.addEventListener('pointerleave', saiu);
+    document.addEventListener('mouseleave', saiu);
     window.addEventListener('blur', saiu);
-    menosMovimento.addEventListener('change', saiu);
+    ouvirTema(saiu);
     raf = requestAnimationFrame(quadro);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
-      window.removeEventListener('pointermove', mover);
-      window.removeEventListener('pointerdown', iniciouToque);
+      window.removeEventListener(eventoMove, mover);
+      window.removeEventListener(eventoToque, iniciouToque);
       document.removeEventListener('pointerleave', saiu);
+      document.removeEventListener('mouseleave', saiu);
       window.removeEventListener('blur', saiu);
-      menosMovimento.removeEventListener('change', saiu);
+      pararDeOuvirTema(saiu);
       saiu();
     };
   }, []);

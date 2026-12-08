@@ -28,8 +28,8 @@ export const projects = [
     ]
   },
   {
-    "name": "ERP Oficina",
-    "description": "ERP web para oficinas mecânicas. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
+    "name": "Oficina Aurora",
+    "description": "ERP web para a Oficina Aurora, oficina mecânica fictícia. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
     "links": [
       {
         "href": "/projeto/erp-oficina/",
@@ -39,11 +39,18 @@ export const projects = [
     "tags": ["Python", "Django", "SQLite", "Django Templates"],
     "images": [
       {
-        "src": "/assets/erp-oficina-painel.webp",
-        "alt": "Painel do ERP Oficina com ordens de serviço abertas, orçamentos pendentes, reservas ativas e alertas de estoque baixo.",
-        "width": 1270,
-        "height": 794,
-        "caption": "Painel da oficina"
+        "src": "/assets/erp-oficina-orcamento.webp",
+        "alt": "Orçamento aguardando aprovação com cliente, veículo, itens e resumo financeiro em reais.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Aprovação do orçamento"
+      },
+      {
+        "src": "/assets/erp-oficina-estoque.webp",
+        "alt": "Estoque de peças com custo, preço e saldos físico, reservado, disponível e mínimo.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Saldos de estoque"
       }
     ]
   },

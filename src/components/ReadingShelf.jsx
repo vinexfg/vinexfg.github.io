@@ -6,36 +6,42 @@ const books = [
     author: 'Robert C. Martin',
     href: 'https://altabooks.com.br/produto/arquitetura-limpa/',
     cover: '/assets/livros/arquitetura-limpa.webp',
+    takeaway: 'Regra de negócio não pode depender de framework, banco ou tela: as dependências apontam para dentro, e cada camada fica testável sozinha.',
   },
   {
     title: 'Refatoração de CSS',
     author: 'Steve Lindstrom',
     href: 'https://novatec.com.br/livros/refatoracao-de-css/',
     cover: '/assets/livros/refatoracao-css.webp',
+    takeaway: 'CSS previsível vem de nomes que descrevem o papel do bloco e de seletores curtos — cada !important é sintoma de especificidade fora de controle.',
   },
   {
     title: 'Aprendendo SQL',
     author: 'Alan Beaulieu',
     href: 'https://www.oreilly.com/library/view/learning-sql-3rd/9781492057604/',
     cover: '/assets/livros/aprendendo-sql.webp',
+    takeaway: 'Pensar em conjuntos em vez de laços: o que eu resolvia com várias consultas cabe em um JOIN com GROUP BY.',
   },
   {
     title: 'Aprendendo Domain-Driven Design',
     author: 'Vlad Khononov',
     href: 'https://www.oreilly.com/library/view/aprende-a-utilizar/9798341641600/',
     cover: '/assets/livros/domain-driven-design.webp',
+    takeaway: 'Separar o problema da solução: modelar o domínio com a linguagem de quem usa o sistema antes de escolher a arquitetura.',
   },
   {
     title: 'Fundamentos da Arquitetura de Software',
     author: 'Mark Richards e Neal Ford',
     href: 'https://www.oreilly.com/library/view/fundamentals-of-software-architecture/9781492043447/',
     cover: '/assets/livros/fundamentos-arquitetura.webp',
+    takeaway: 'Não existe arquitetura certa, só trade-offs: cada decisão troca uma qualidade por outra, e o contexto é quem decide.',
   },
   {
     title: 'Observability Engineering',
     author: 'Charity Majors, Liz Fong-Jones e George Miranda',
     href: 'https://www.oreilly.com/library/view/observability-engineering/9781492076438/',
     cover: '/assets/livros/observability-engineering.webp',
+    takeaway: 'Métrica avisa que algo quebrou; só o evento com contexto diz por quê. Por isso log estruturado e tracing valem mais que mais dashboards.',
   },
 ];
 
@@ -209,6 +215,11 @@ export function ReadingShelf() {
           );
         })}
       </div>
+
+      <p className="reading-takeaway" aria-live="polite">
+        <span className="reading-takeaway-label">O que ficou</span>
+        {books[active].takeaway}
+      </p>
 
       <div className="reading-controls">
         <button className="reading-arrow" type="button" aria-label="Livro anterior" onClick={() => go(-1)}>←</button>

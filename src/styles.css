@@ -828,6 +828,16 @@ section:last-child{border-bottom:none}
   font-size:.78rem;color:var(--muted);line-height:1.4;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.reading-takeaway{
+  max-width:38rem;min-height:3.6rem;margin:.9rem auto .1rem;
+  font-size:.875rem;line-height:1.55;color:var(--muted);text-align:center;
+  text-wrap:pretty;
+}
+.reading-takeaway-label{
+  display:block;margin-bottom:.25rem;
+  font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+}
 .reading-controls{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:.35rem}
 .reading-arrow{
   display:grid;place-items:center;width:44px;height:44px;padding:0;

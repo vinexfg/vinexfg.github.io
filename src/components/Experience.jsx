@@ -26,12 +26,12 @@ export function Experience() {
               <p className="experience-role">Estagiário em Desenvolvimento Full Stack</p>
             </header>
             <div>
-              <p className="skill-desc">Ao longo dos seis meses, trabalhei na interface e nas operações de dados do sistema: React no front-end consumindo a API em Node.js/Express, com PostgreSQL por trás.</p>
+              <p className="skill-desc">Seis meses no time de desenvolvimento, mexendo nas três camadas do sistema: as telas em React, as rotas da API em Node.js/Express e as consultas em PostgreSQL que alimentavam os gráficos. Foi onde aprendi a acompanhar um registro do banco até ele aparecer na tela.</p>
               <ul className="experience-bullets">
-                <li><strong>Front-end em React:</strong> desenvolvi telas que consomem a API em Node.js/Express e mantêm os dados do sistema visíveis e editáveis.</li>
-                <li><strong>CRUD:</strong> implementei as operações de cadastro, leitura, edição e exclusão dos registros usados pelas telas.</li>
-                <li><strong>Gráficos:</strong> criei visualizações a partir de consultas ao PostgreSQL para acompanhar os números do sistema.</li>
-                <li><strong>Integração:</strong> acompanhei o caminho completo de cada informação, da consulta no banco até a renderização na interface.</li>
+                <li><strong>Telas em React:</strong> construí as telas do sistema consumindo a API em Node.js/Express, com os registros listados em tela e editáveis direto na interface.</li>
+                <li><strong>Do formulário ao banco:</strong> implementei o cadastro, a consulta, a edição e a exclusão dos registros por trás dessas telas — a parte que faz o que a pessoa preenche chegar ao PostgreSQL e voltar para a interface.</li>
+                <li><strong>Gráficos ligados ao banco:</strong> montei visualizações alimentadas por consultas ao PostgreSQL, para acompanhar os números do sistema sem precisar abrir o banco.</li>
+                <li><strong>Depuração de ponta a ponta:</strong> quando um dado aparecia errado na tela, eu seguia o caminho inteiro — consulta, resposta da API, componente React — e isso me deu prática para achar onde o problema começa.</li>
               </ul>
             </div>
           </article>

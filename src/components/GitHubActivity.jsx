@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 const USUARIO = 'vinexfg';
 const PERFIL = `https://github.com/${USUARIO}`;
 const API = 'https://api.github.com';
-const CHAVE_CACHE = 'github-activity:v2';
+const CHAVE_CACHE = 'github-activity:v3';
 const VALIDADE_CACHE = 30 * 60 * 1000;
-const TOTAL_DESTAQUES = 4;
 const DIAS_MAPA = 90;
+// O painel mostra o stack do dia a dia: repositórios de estudo em Python e HTML
+// ficam de fora da contagem, que misturada escondia JavaScript e TypeScript.
+const LINGUAGENS_DO_STACK = ['JavaScript', 'TypeScript'];
 
 const CORES = {
   JavaScript: '#f1e05a',
@@ -112,24 +114,6 @@ function montarAtividade(eventos) {
   };
 }
 
-function montarDestaques(repos) {
-  return repos
-    .filter(repo => !repo.fork && repo.description && repo.description.length >= 20)
-    .sort(
-      (a, b) =>
-        (b.stargazers_count || 0) - (a.stargazers_count || 0) ||
-        new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
-    )
-    .slice(0, TOTAL_DESTAQUES)
-    .map(repo => ({
-      nome: repo.name,
-      url: repo.html_url,
-      descricao: repo.description,
-      linguagem: repo.language,
-      estrelas: repo.stargazers_count || 0,
-    }));
-}
-
 async function buscarEventos(sinal) {
   try {
     const resposta = await fetch(`${API}/users/${USUARIO}/events/public?per_page=100`, {
@@ -164,12 +148,14 @@ async function buscarAtividade(sinal) {
   const proprios = repos.filter(repo => !repo.fork);
   const contagem = new Map();
   proprios.forEach(repo => {
-    if (repo.language) contagem.set(repo.language, (contagem.get(repo.language) || 0) + 1);
+    if (LINGUAGENS_DO_STACK.includes(repo.language)) {
+      contagem.set(repo.language, (contagem.get(repo.language) || 0) + 1);
+    }
   });
 
   const linguagens = comPercentuais(
     [...contagem.entries()].map(([nome, peso]) => ({ nome, peso })).sort((a, b) => b.peso - a.peso)
-  ).slice(0, 5);
+  );
 
   const ultimoPush = repos
     .map(repo => repo.pushed_at)
@@ -185,7 +171,6 @@ async function buscarAtividade(sinal) {
     seguidores: perfil.followers ?? 0,
     linguagens,
     ultimoPush,
-    destaques: montarDestaques(repos),
     atividade,
   };
 }
@@ -289,6 +274,8 @@ export function GitHubActivity() {
               ))}
             </ul>
 
+            <p className="gh-scope">Conta só os repositórios em JavaScript e TypeScript.</p>
+
             {dados.ultimoPush && (
               <p className="gh-foot">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4" /><path d="M8 4.6V8l2.6 1.7" strokeLinecap="round" /></svg>
@@ -329,34 +316,6 @@ export function GitHubActivity() {
               <p className="gh-foot">
                 Eventos públicos que o GitHub expõe nos últimos 90 dias — não é o calendário completo de commits.
               </p>
-            </div>
-          )}
-
-          {dados.destaques?.length > 0 && (
-            <div className="gh-panel">
-              <div className="gh-panel-head">
-                <h3>Repositórios em destaque</h3>
-                <a className="gh-profile-link" href={`${PERFIL}?tab=repositories`} target="_blank" rel="noopener">todos ↗</a>
-              </div>
-              <ul className="gh-repos">
-                {dados.destaques.map(repo => (
-                  <li key={repo.url}>
-                    <a className="gh-repo" href={repo.url} target="_blank" rel="noopener">
-                      <span className="gh-repo-name">{repo.nome}</span>
-                      <span className="gh-repo-desc">{repo.descricao}</span>
-                      <span className="gh-repo-meta">
-                        {repo.linguagem && (
-                          <>
-                            <span className="gh-dot" style={{ background: corDa(repo.linguagem) }} aria-hidden="true" />
-                            {repo.linguagem}
-                          </>
-                        )}
-                        {repo.estrelas > 0 && <span>★ {repo.estrelas}</span>}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
         </>

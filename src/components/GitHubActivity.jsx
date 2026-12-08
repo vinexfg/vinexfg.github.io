@@ -274,8 +274,6 @@ export function GitHubActivity() {
               ))}
             </ul>
 
-            <p className="gh-scope">Conta só os repositórios em JavaScript e TypeScript.</p>
-
             {dados.ultimoPush && (
               <p className="gh-foot">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.4" /><path d="M8 4.6V8l2.6 1.7" strokeLinecap="round" /></svg>

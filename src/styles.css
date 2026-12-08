@@ -424,7 +424,6 @@ section:last-child{border-bottom:none}
 .gh-heat-cell[data-level="4"]{background:var(--accent);opacity:1}
 .gh-heat-cell:hover{transform:scale(1.22)}
 .gh-heat-cell[data-level="0"]:hover{transform:none}
-.gh-scope{font-size:.76rem;color:var(--muted);margin:.15rem 0 1rem}
 
 /* ============================ SKILLS ============================ */
 .skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;counter-reset:skill}

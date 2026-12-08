@@ -99,6 +99,11 @@ export function SiteGrid() {
 
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
+      // Aba em segundo plano não precisa de quadro nenhum.
+      if (document.hidden) {
+        anterior = agora;
+        return;
+      }
       const delta = anterior ? Math.min(agora - anterior, 64) : 16;
       anterior = agora;
 
@@ -130,7 +135,11 @@ export function SiteGrid() {
     });
     tema.observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
 
-    if (menosMovimento.matches) {
+    // Celular e tablet não têm cursor para iluminar, e animar um canvas de tela
+    // cheia a 60fps ali só gasta bateria: um desenho por mudança de tamanho basta.
+    const semCursor = window.matchMedia('(hover: none), (pointer: coarse)');
+
+    if (menosMovimento.matches || semCursor.matches) {
       return () => {
         window.removeEventListener('resize', dimensionar);
         tema.disconnect();

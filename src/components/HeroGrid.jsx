@@ -97,7 +97,11 @@ export function HeroGrid() {
     const observador = new ResizeObserver(dimensionar);
     observador.observe(hero);
 
-    if (menosMovimento.matches) {
+    // Sem mouse não há luz a seguir: o desenho estático evita animar a capa a
+    // 60fps no celular.
+    const semCursor = window.matchMedia('(hover: none), (pointer: coarse)');
+
+    if (menosMovimento.matches || semCursor.matches) {
       desenhar();
       return () => observador.disconnect();
     }

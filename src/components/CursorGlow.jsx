@@ -8,6 +8,11 @@ export function CursorGlow() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    // Celular e tablet não têm cursor para brilhar: manter o canvas e o
+    // requestAnimationFrame rodando ali só consumia CPU. No Lighthouse mobile
+    // isso era metade do tempo de bloqueio da thread principal.
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 

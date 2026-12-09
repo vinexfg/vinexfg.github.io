@@ -655,7 +655,17 @@ section:last-child{border-bottom:none}
 .reading-shelf{margin-top:2.5rem;padding:0;border:0;overflow-x:clip}
 
 @media (max-width:640px){
-  .gh-stats{grid-template-columns:1fr}
+  /* Três números pequenos não precisam de três cards de 120 px empilhados. */
+  .gh-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .gh-stat{padding:.9rem .4rem;gap:.3rem}
+  .gh-stat-lbl{font-size:.58rem;letter-spacing:.06em;gap:.3rem}
+  .gh-stat-lbl svg{width:12px;height:12px;flex:none}
+  .gh-stat-num{font-size:clamp(1.55rem,7vw,1.9rem)}
+}
+@media (max-width:379px){
+  /* Em tela estreita o rótulo não cabe ao lado do ícone: fica só a palavra. */
+  .gh-stat-lbl svg{display:none}
+  .gh-stat-lbl{font-size:.55rem;letter-spacing:.02em}
 }
 .reading-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
 .reading-head h3{

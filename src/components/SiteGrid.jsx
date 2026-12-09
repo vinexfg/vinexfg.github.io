@@ -135,13 +135,21 @@ export function SiteGrid() {
       iniciar();
     }
 
-    function sair() {
+    function sair(evento) {
+      // Só desliga o brilho quando o ponteiro realmente sai da janela.
+      if (evento && evento.relatedTarget) return;
       ponteiro.ativo = false;
     }
 
     lerTema();
     dimensionar();
     window.addEventListener('resize', dimensionar);
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      setTimeout(() => {
+        if (!rodando) iniciar();
+      }, 300);
+    }
 
     const tema = new MutationObserver(() => {
       lerTema();
@@ -153,15 +161,30 @@ export function SiteGrid() {
     // estático e nenhum quadro é pedido. A media query não serve para decidir:
     // no Chrome do Windows, notebook com tela de toque pode responder
     // "(hover: none)" mesmo tendo trackpad, e aí o efeito sumia.
-    window.addEventListener('pointermove', mirar, { passive: true });
-    window.addEventListener('pointerleave', sair);
+    const eventosMove = 'PointerEvent' in window
+      ? ['pointermove', 'pointerenter', 'mousemove', 'mouseenter', 'mouseover']
+      : ['mousemove', 'mouseenter', 'mouseover'];
+    for (const ev of eventosMove) {
+      document.addEventListener(ev, mirar, { capture: true, passive: true });
+      window.addEventListener(ev, mirar, { passive: true });
+    }
+    document.addEventListener('pointerleave', sair, { capture: true });
+    document.addEventListener('pointerout', sair, { capture: true });
+    document.addEventListener('mouseleave', sair, { capture: true });
+    document.addEventListener('mouseout', sair, { capture: true });
     window.addEventListener('blur', sair);
 
     return () => {
       if (rodando) cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
-      window.removeEventListener('pointermove', mirar);
-      window.removeEventListener('pointerleave', sair);
+      for (const ev of eventosMove) {
+        document.removeEventListener(ev, mirar, { capture: true });
+        window.removeEventListener(ev, mirar);
+      }
+      document.removeEventListener('pointerleave', sair, { capture: true });
+      document.removeEventListener('pointerout', sair, { capture: true });
+      document.removeEventListener('mouseleave', sair, { capture: true });
+      document.removeEventListener('mouseout', sair, { capture: true });
       window.removeEventListener('blur', sair);
       tema.disconnect();
     };

@@ -28,9 +28,14 @@ export function CursorGlow() {
       else if (menosMovimento.removeListener) menosMovimento.removeListener(fn);
     };
 
-    // Sem Pointer Events, o rastro vem do mousemove.
+    // Alguns navegadores entregam pointermove, outros mousemove, e o alvo pode
+    // ser o document em vez do window. Registrar os dois em fase de captura cobre
+    // todos os motores (Chrome, Firefox, Safari) e evita que o efeito fique
+    // preso quando o evento não borbulha até o window.
     const temPointer = 'PointerEvent' in window;
-    const eventoMove = temPointer ? 'pointermove' : 'mousemove';
+    const eventosMove = temPointer
+      ? ['pointermove', 'pointerenter', 'mousemove', 'mouseenter', 'mouseover']
+      : ['mousemove', 'mouseenter', 'mouseover'];
     const eventoToque = temPointer ? 'pointerdown' : 'touchstart';
 
     const ctx = canvas.getContext('2d');
@@ -78,7 +83,7 @@ export function CursorGlow() {
     function mover(evento) {
       // Só o toque fica de fora: alguns navegadores mandam pointerType vazio.
       if (evento.pointerType === 'touch') {
-        saiu();
+        saiu(evento);
         return;
       }
 
@@ -87,13 +92,30 @@ export function CursorGlow() {
         raf = requestAnimationFrame(quadro);
       }
 
+      // Aplica o cursor invisível já no primeiro movimento, sem esperar o
+      // próximo quadro de animação: em alguns motores o rAF demora e o cursor
+      // nativo ficava visível até lá.
+      root.classList.add('has-glow-cursor');
+
       const agora = performance.now();
       ponta = { x: evento.clientX, y: evento.clientY };
       pontos.push({ x: evento.clientX, y: evento.clientY, t: agora });
       while (pontos.length > TRAIL_LIMIT) pontos.shift();
     }
 
-    function saiu() {
+    function saiu(evento) {
+      // Só limpa de verdade quando o ponteiro sai da janela (relatedTarget
+      // null). mouseleave/pointerleave com relatedTarget preenchido dispara ao
+      // passar entre elementos e apagava o efeito em vários navegadores.
+      if (evento && evento.type !== 'blur') {
+        const tipo = evento.type;
+        if (tipo === 'pointerleave' || tipo === 'mouseleave' || tipo === 'pointerout' || tipo === 'mouseout') {
+          if (evento.relatedTarget) return;
+        } else if (evento.pointerType !== 'touch' && tipo !== 'touchstart' && tipo !== 'touchmove' && tipo !== 'touchend') {
+          // Evento não reconhecido de saída: não limpa.
+          return;
+        }
+      }
       ponta = null;
       pontos.length = 0;
       root.classList.remove('has-glow-cursor');
@@ -104,7 +126,7 @@ export function CursorGlow() {
     }
 
     function iniciouToque(evento) {
-      if (evento.pointerType === 'touch' || evento.type === 'touchstart') saiu();
+      if (evento.pointerType === 'touch' || evento.type === 'touchstart' || evento.type === 'touchmove') saiu(evento);
     }
 
     function reta(a, b, cor, espessura) {
@@ -187,20 +209,46 @@ export function CursorGlow() {
 
     dimensionar();
     window.addEventListener('resize', dimensionar);
-    window.addEventListener(eventoMove, mover, { passive: true });
+
+    // Fallback para motores em que pointermove/mousemove não disparam no
+    // document/window (relatado em alguns navegadores): se houver mouse fino
+    // e nenhum movimento foi recebido, inicia o efeito mesmo assim. Em telas
+    // de toque (pointer: coarse) não força, mantendo o desenho estático.
+    if (window.matchMedia('(pointer: fine)').matches) {
+      setTimeout(() => {
+        if (!rodando) {
+          rodando = true;
+          root.classList.add('has-glow-cursor');
+          raf = requestAnimationFrame(quadro);
+        }
+      }, 300);
+    }
+    // Captura em fase de captura no document para não depender do borbulhamento
+    // até o window (que falhava em alguns motores).
+    for (const ev of eventosMove) {
+      document.addEventListener(ev, mover, { capture: true, passive: true });
+      window.addEventListener(ev, mover, { passive: true });
+    }
     window.addEventListener(eventoToque, iniciouToque, { passive: true });
-    document.addEventListener('pointerleave', saiu);
-    document.addEventListener('mouseleave', saiu);
+    document.addEventListener('pointerleave', saiu, { capture: true });
+    document.addEventListener('pointerout', saiu, { capture: true });
+    document.addEventListener('mouseleave', saiu, { capture: true });
+    document.addEventListener('mouseout', saiu, { capture: true });
     window.addEventListener('blur', saiu);
     ouvirTema(saiu);
 
     return () => {
       if (rodando) cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
-      window.removeEventListener(eventoMove, mover);
+      for (const ev of eventosMove) {
+        document.removeEventListener(ev, mover, { capture: true });
+        window.removeEventListener(ev, mover);
+      }
       window.removeEventListener(eventoToque, iniciouToque);
-      document.removeEventListener('pointerleave', saiu);
-      document.removeEventListener('mouseleave', saiu);
+      document.removeEventListener('pointerleave', saiu, { capture: true });
+      document.removeEventListener('pointerout', saiu, { capture: true });
+      document.removeEventListener('mouseleave', saiu, { capture: true });
+      document.removeEventListener('mouseout', saiu, { capture: true });
       window.removeEventListener('blur', saiu);
       pararDeOuvirTema(saiu);
       saiu();

@@ -108,6 +108,11 @@ export function HeroGrid() {
     }
 
     dimensionar();
+    if (window.matchMedia('(pointer: fine)').matches) {
+      setTimeout(() => {
+        if (!rodando) iniciar();
+      }, 300);
+    }
     const observador = new ResizeObserver(dimensionar);
     observador.observe(hero);
 
@@ -116,13 +121,22 @@ export function HeroGrid() {
     }, { threshold: 0 });
     naTela.observe(hero);
 
-    window.addEventListener('pointermove', mirar, { passive: true });
+    const eventosMove = 'PointerEvent' in window
+      ? ['pointermove', 'pointerenter', 'mousemove', 'mouseenter', 'mouseover']
+      : ['mousemove', 'mouseenter', 'mouseover'];
+    for (const ev of eventosMove) {
+      document.addEventListener(ev, mirar, { capture: true, passive: true });
+      window.addEventListener(ev, mirar, { passive: true });
+    }
 
     return () => {
       if (rodando) cancelAnimationFrame(raf);
       observador.disconnect();
       naTela.disconnect();
-      window.removeEventListener('pointermove', mirar);
+      for (const ev of eventosMove) {
+        document.removeEventListener(ev, mirar, { capture: true });
+        window.removeEventListener(ev, mirar);
+      }
     };
   }, []);
 

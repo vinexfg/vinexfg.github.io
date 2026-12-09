@@ -196,6 +196,29 @@ section{
 section:last-child{border-bottom:none}
 #about{padding-block-start:clamp(2rem,4vw,3.25rem)}
 
+/* Abaixo da dobra o navegador adia o desenho até a seção chegar perto da tela.
+   As alturas abaixo foram medidas no site (1440 px e 390 px de largura), para a
+   barra de rolagem e os links de âncora não pularem. */
+main > section:not(#hero){content-visibility:auto}
+/* O tamanho intrínseco não conta o padding da seção: aqui vão só as alturas do
+   conteúdo (altura real menos padding e borda). */
+#about{contain-intrinsic-size:auto 387px}
+#projects{contain-intrinsic-size:auto 2573px}
+#experience{contain-intrinsic-size:auto 1039px}
+#skills{contain-intrinsic-size:auto 820px}
+#github{contain-intrinsic-size:auto 297px}
+#certs{contain-intrinsic-size:auto 1548px}
+#contact{contain-intrinsic-size:auto 407px}
+@media (max-width:640px){
+  #about{contain-intrinsic-size:auto 659px}
+  #projects{contain-intrinsic-size:auto 3913px}
+  #experience{contain-intrinsic-size:auto 1944px}
+  #skills{contain-intrinsic-size:auto 1305px}
+  #github{contain-intrinsic-size:auto 220px}
+  #certs{contain-intrinsic-size:auto 2148px}
+  #contact{contain-intrinsic-size:auto 583px}
+}
+
 /* ============================ HERO ============================ */
 #hero{
   margin-top:clamp(1rem,2.4vw,1.75rem);

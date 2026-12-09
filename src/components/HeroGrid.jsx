@@ -75,36 +75,41 @@ export function HeroGrid() {
       ctx.globalAlpha = 1;
     }
 
+    let rodando = false;
+
+    // A animação começa no primeiro movimento de mouse de verdade. A media
+    // query "(hover: none)" erra em notebook com tela de toque no Windows.
+    function iniciar() {
+      if (rodando) return;
+      rodando = true;
+      anterior = 0;
+      raf = requestAnimationFrame(quadro);
+    }
+
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
       if (!visivel) return;
       const delta = anterior ? Math.min(agora - anterior, 64) : 16;
       anterior = agora;
 
-      fase = (fase + delta * 0.00008) % LINHAS;
+      // Com "reduzir movimento" ligado, a grade não anda sozinha.
+      if (!menosMovimento.matches) fase = (fase + delta * 0.00008) % LINHAS;
       suave.x += (alvo.x - suave.x) * 0.055;
       suave.y += (alvo.y - suave.y) * 0.055;
       desenhar();
     }
 
     function mirar(evento) {
+      if (evento.pointerType === 'touch') return;
       const caixa = hero.getBoundingClientRect();
       alvo.x = Math.min(1, Math.max(0, (evento.clientX - caixa.left) / caixa.width));
       alvo.y = Math.min(1, Math.max(0, (evento.clientY - caixa.top) / caixa.height));
+      iniciar();
     }
 
     dimensionar();
     const observador = new ResizeObserver(dimensionar);
     observador.observe(hero);
-
-    // Sem mouse não há luz a seguir: o desenho estático evita animar a capa a
-    // 60fps no celular.
-    const semCursor = window.matchMedia('(hover: none), (pointer: coarse)');
-
-    if (menosMovimento.matches || semCursor.matches) {
-      desenhar();
-      return () => observador.disconnect();
-    }
 
     const naTela = new IntersectionObserver(([entrada]) => {
       visivel = entrada.isIntersecting;
@@ -112,10 +117,9 @@ export function HeroGrid() {
     naTela.observe(hero);
 
     window.addEventListener('pointermove', mirar, { passive: true });
-    raf = requestAnimationFrame(quadro);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (rodando) cancelAnimationFrame(raf);
       observador.disconnect();
       naTela.disconnect();
       window.removeEventListener('pointermove', mirar);

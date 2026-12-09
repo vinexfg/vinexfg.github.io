@@ -8,11 +8,10 @@ export function CursorGlow() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    // Celular e tablet não têm cursor para brilhar: manter o canvas e o
-    // requestAnimationFrame rodando ali só consumia CPU. No Lighthouse mobile
-    // isso era metade do tempo de bloqueio da thread principal.
-    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-
+    // A media query não serve para decidir se há mouse: no Chrome do Windows,
+    // notebook com tela de toque pode responder "(hover: none)" mesmo tendo
+    // trackpad. Quem decide é o próprio evento, e o canvas só começa a animar
+    // no primeiro movimento de mouse.
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -42,6 +41,7 @@ export function CursorGlow() {
     let largura = 0;
     let altura = 0;
     let raf = 0;
+    let rodando = false;
     let pintado = false;
 
     // Cores vindas do tema (styles.css): tinta do rastro, ponto e faísca central.
@@ -80,6 +80,11 @@ export function CursorGlow() {
       if (evento.pointerType === 'touch') {
         saiu();
         return;
+      }
+
+      if (!rodando) {
+        rodando = true;
+        raf = requestAnimationFrame(quadro);
       }
 
       const agora = performance.now();
@@ -188,10 +193,9 @@ export function CursorGlow() {
     document.addEventListener('mouseleave', saiu);
     window.addEventListener('blur', saiu);
     ouvirTema(saiu);
-    raf = requestAnimationFrame(quadro);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (rodando) cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
       window.removeEventListener(eventoMove, mover);
       window.removeEventListener(eventoToque, iniciouToque);

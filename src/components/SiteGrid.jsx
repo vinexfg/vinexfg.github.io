@@ -97,6 +97,17 @@ export function SiteGrid() {
       ctx.globalAlpha = 1;
     }
 
+    let rodando = false;
+
+    // A animação começa no primeiro movimento de mouse de verdade. Antes disso
+    // fica o desenho estático, que é o que o celular vê para sempre.
+    function iniciar() {
+      if (rodando) return;
+      rodando = true;
+      anterior = 0;
+      raf = requestAnimationFrame(quadro);
+    }
+
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
       // Aba em segundo plano não precisa de quadro nenhum.
@@ -107,18 +118,21 @@ export function SiteGrid() {
       const delta = anterior ? Math.min(agora - anterior, 64) : 16;
       anterior = agora;
 
-      fase = (fase + delta * 0.00004) % LINHAS;
+      // Com "reduzir movimento" ligado, a grade não anda sozinha.
+      if (!menosMovimento.matches) fase = (fase + delta * 0.00004) % LINHAS;
       suave.x += (alvo.x - suave.x) * 0.04;
       suave.y += (alvo.y - suave.y) * 0.04;
       desenhar();
     }
 
     function mirar(evento) {
+      if (evento.pointerType === 'touch') return;
       ponteiro.x = evento.clientX;
       ponteiro.y = evento.clientY;
       ponteiro.ativo = true;
       alvo.x = Math.min(1, Math.max(0, evento.clientX / Math.max(largura, 1)));
       alvo.y = Math.min(1, Math.max(0, evento.clientY / Math.max(altura, 1)));
+      iniciar();
     }
 
     function sair() {
@@ -135,24 +149,16 @@ export function SiteGrid() {
     });
     tema.observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
 
-    // Celular e tablet não têm cursor para iluminar, e animar um canvas de tela
-    // cheia a 60fps ali só gasta bateria: um desenho por mudança de tamanho basta.
-    const semCursor = window.matchMedia('(hover: none), (pointer: coarse)');
-
-    if (menosMovimento.matches || semCursor.matches) {
-      return () => {
-        window.removeEventListener('resize', dimensionar);
-        tema.disconnect();
-      };
-    }
-
+    // Celular não manda movimento de mouse: sem ele a grade fica no desenho
+    // estático e nenhum quadro é pedido. A media query não serve para decidir:
+    // no Chrome do Windows, notebook com tela de toque pode responder
+    // "(hover: none)" mesmo tendo trackpad, e aí o efeito sumia.
     window.addEventListener('pointermove', mirar, { passive: true });
     window.addEventListener('pointerleave', sair);
     window.addEventListener('blur', sair);
-    raf = requestAnimationFrame(quadro);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (rodando) cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
       window.removeEventListener('pointermove', mirar);
       window.removeEventListener('pointerleave', sair);

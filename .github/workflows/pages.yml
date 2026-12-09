@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_3.outputs.page_url || steps.deploy_2.outputs.page_url || steps.deploy_1.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -32,11 +32,27 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
-      # deploy-pages falha de vez em quando por erro do lado do Pages.
-      # A segunda tentativa evita republicar à mão.
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
-        id: deployment
+
+      # deploy-pages falha de vez em quando: às vezes não acha o artefato
+      # (actions/deploy-pages#451) e às vezes o Pages devolve erro temporário.
+      # Repetir só o deploy, com espera crescente, resolve a maioria dos casos.
+      # Não repetir o upload: dois artefatos quebram a busca.
+      - name: Publicar no Pages
+        id: deploy_1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         continue-on-error: true
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
-        id: deployment_retry
-        if: steps.deployment.outcome == 'failure'
+      - name: Espera antes da segunda tentativa
+        if: steps.deploy_1.outcome != 'success'
+        run: sleep 5
+      - name: Publicar no Pages (tentativa 2)
+        id: deploy_2
+        if: steps.deploy_1.outcome != 'success'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        continue-on-error: true
+      - name: Espera antes da terceira tentativa
+        if: steps.deploy_1.outcome != 'success' && steps.deploy_2.outcome != 'success'
+        run: sleep 20
+      - name: Publicar no Pages (tentativa 3)
+        id: deploy_3
+        if: steps.deploy_1.outcome != 'success' && steps.deploy_2.outcome != 'success'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

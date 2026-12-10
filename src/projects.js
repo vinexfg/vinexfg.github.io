@@ -19,7 +19,7 @@ export const projects = [
     "featured": true,
     "images": [
       {
-        "src": "/assets/backup-restore-checker-painel.webp",
+        "src": "/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp",
         "alt": "Painel de testes de restauração: cartão de novo teste, taxa de aprovação e duração média por etapa.",
         "width": 1440,
         "height": 900,
@@ -39,14 +39,14 @@ export const projects = [
     "tags": ["Python", "Django", "SQLite", "Django Templates"],
     "images": [
       {
-        "src": "/assets/erp-oficina-orcamento.webp",
+        "src": "/assets/projetos/erp-oficina/erp-oficina-orcamento.webp",
         "alt": "Orçamento aguardando aprovação com cliente, veículo, itens e resumo financeiro em reais.",
         "width": 1440,
         "height": 900,
         "caption": "Aprovação do orçamento"
       },
       {
-        "src": "/assets/erp-oficina-estoque.webp",
+        "src": "/assets/projetos/erp-oficina/erp-oficina-estoque.webp",
         "alt": "Estoque de peças com custo, preço e saldos físico, reservado, disponível e mínimo.",
         "width": 1440,
         "height": 900,
@@ -78,7 +78,7 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/dentefacil-gestao.webp",
+        "src": "/assets/projetos/dentefacil/dentefacil-gestao.webp",
         "alt": "Painel de gestão do DenteFácil com indicadores de pacientes, consultas do dia e cadastros recentes.",
         "width": 1440,
         "height": 1120,
@@ -107,7 +107,7 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/biblioteca-floca-emprestimos.webp",
+        "src": "/assets/projetos/biblioteca-floca/biblioteca-floca-emprestimos.webp",
         "alt": "Tela da Biblioteca Floca com formulário, busca, filtros e tabela de empréstimos com registros de exemplo.",
         "width": 1180,
         "height": 810,
@@ -144,7 +144,7 @@ export const projects = [
     "contribution": "Melhorei a acessibilidade com leitura em voz alta, navegação por teclado e avisos para leitores de tela.",
     "images": [
       {
-        "src": "/assets/cantinago-cardapio.webp",
+        "src": "/assets/projetos/cantinago/cantinago-cardapio.webp",
         "alt": "Cardápio do CantinaGO com seleção de cantina, produtos e preços.",
         "width": 760,
         "height": 560,
@@ -175,14 +175,14 @@ export const projects = [
     ],
     "images": [
       {
-        "src": "/assets/machine-airsoft-estoque.webp",
+        "src": "/assets/projetos/airsoft-ops/machine-airsoft-estoque.webp",
         "alt": "Tela de peças e estoque com saldos, quantidades mínimas e indicação de estoque baixo.",
         "width": 1280,
         "height": 850,
         "caption": "Estoque"
       },
       {
-        "src": "/assets/machine-airsoft-manutencoes.webp",
+        "src": "/assets/projetos/airsoft-ops/machine-airsoft-manutencoes.webp",
         "alt": "Tela de ordens de manutenção com responsáveis, status e custos das peças.",
         "width": 1280,
         "height": 850,

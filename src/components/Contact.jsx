@@ -19,8 +19,22 @@ export function Contact() {
           <h2 className="sec-title" id="contact-title">Vamos conversar?</h2>
           <p>Estou aberto a novas oportunidades, freelas e colaborações.</p>
           <div className="contact-links">
-            <a className="btn btn-primary" href={contactMailto}>Enviar e-mail</a>
-            <a className="btn btn-outline" href="https://www.linkedin.com/in/vinicius-almeida-63bb42213/" target="_blank" rel="noopener">LinkedIn</a>
+            <a className="btn btn-primary" href={contactMailto}>
+              <svg className="btn-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m3.6 6.6 8.4 6 8.4-6" />
+              </svg>
+              Enviar e-mail
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="btn btn-outline" href="https://www.linkedin.com/in/vinicius-almeida-63bb42213/" target="_blank" rel="noopener">
+              <svg className="btn-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 10.5v6.5M8 7.4v.1M12 17v-3.6a2.2 2.2 0 0 1 4.4 0V17" />
+              </svg>
+              LinkedIn
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
           <p className="contact-address">{contactEmail}</p>
         </div>

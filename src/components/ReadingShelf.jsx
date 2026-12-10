@@ -66,6 +66,7 @@ const currentReads = [
 
 const SPACING = 56; // distância lateral entre capas, em % da largura do card
 const ROTATION = 34; // inclinação das capas laterais, em graus
+const PERSPECTIVE = 1400; // px: profundidade do carrossel
 
 function relativeOffset(index, active, total) {
   let offset = index - active;
@@ -80,8 +81,13 @@ function slideStyle(offset) {
   const hidden = abs > 2;
 
   return {
+    // A perspectiva vai no próprio transform de cada capa, e não só no
+    // contêiner. Assim a profundidade continua valendo em notebook cuja placa
+    // de vídeo achata o contexto 3D do elemento pai, onde as capas antes
+    // apareciam chapadas, sem inclinação nem profundidade.
     transform: [
       'translate(-50%, -50%)',
+      `perspective(${PERSPECTIVE}px)`,
       `translateX(${offset * SPACING}%)`,
       `translateZ(${offset === 0 ? 60 : -depth * 160}px)`,
       `rotateY(${offset === 0 ? 0 : (offset < 0 ? 1 : -1) * ROTATION}deg)`,

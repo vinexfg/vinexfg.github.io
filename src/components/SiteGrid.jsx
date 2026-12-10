@@ -1,11 +1,24 @@
 import { useEffect, useRef } from 'react';
 
-const LINHAS = 20; // fileiras do chão, do horizonte até perto de quem olha
-const RAIOS = 9; // raios de cada lado do ponto de fuga
-const PASSO_CHAO = 120; // px entre dois raios na base da tela
-const RAIO_LUZ = 260; // alcance do brilho ao redor do cursor
-const RAIO_ONDA = 620; // alcance da onda do clique
-const DURACAO_ONDA = 1000; // ms até a onda sumir
+// Três camadas de pontos em profundidades diferentes. A camada de trás tem
+// pontos pequenos, fracos e lentos; a da frente tem pontos maiores, mais fortes
+// e rápidos. O deslocamento com o mouse em cada camada cria o paralaxe, e não
+// há linha nenhuma atrás do texto.
+const CAMADAS = [
+  { quantidade: 80, raio: 0.55, alfa: 0.35, deriva: 0.000004, paralaxe: 5 },
+  { quantidade: 46, raio: 1.05, alfa: 0.55, deriva: 0.000009, paralaxe: 13 },
+  { quantidade: 20, raio: 1.9, alfa: 0.8, deriva: 0.000016, paralaxe: 24 },
+];
+const SEMENTE = 20250213;
+
+// Sorteio com semente: os pontos ficam sempre no mesmo lugar ao recarregar.
+function sorteador(semente) {
+  let atual = semente;
+  return () => {
+    atual = (atual * 1664525 + 1013904223) % 4294967296;
+    return atual / 4294967296;
+  };
+}
 
 export function SiteGrid() {
   const canvasRef = useRef(null);
@@ -21,16 +34,24 @@ export function SiteGrid() {
     let largura = 0;
     let altura = 0;
     let raf = 0;
-    let fase = 0.42;
+    let rodando = false;
     let anterior = 0;
-    let empurrao = 0; // avanço extra do chão enquanto a página rola
     let tinta = '24,64,140';
     let forca = 0.11;
 
-    const alvo = { x: 0.5, y: 0.5 };
-    const suave = { x: 0.5, y: 0.5 };
+    const sortear = sorteador(SEMENTE);
+    const camadas = CAMADAS.map(camada => ({
+      ...camada,
+      pontos: Array.from({ length: camada.quantidade }, () => ({
+        x: sortear(),
+        y: sortear(),
+        brilho: 0.55 + sortear() * 0.45,
+      })),
+    }));
+
+    const alvo = { x: 0, y: 0 };
+    const suave = { x: 0, y: 0 };
     const ponteiro = { x: 0, y: 0, ativo: false };
-    const onda = { x: 0, y: 0, inicio: -1 };
 
     function lerTema() {
       const estilo = getComputedStyle(raiz);
@@ -48,178 +69,61 @@ export function SiteGrid() {
       desenhar();
     }
 
-    // Névoa larga no ponto de fuga: dá a sensação de horizonte distante em vez
-    // de a grade simplesmente começar.
-    function nevoa(centroX, horizonte) {
-      ctx.save();
-      ctx.translate(centroX, horizonte);
-      ctx.scale(1, 0.42);
-      const brilho = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(largura * 0.52, 1));
-      brilho.addColorStop(0, `rgba(${tinta}, ${forca * 0.75})`);
-      brilho.addColorStop(0.45, `rgba(${tinta}, ${forca * 0.3})`);
-      brilho.addColorStop(1, `rgba(${tinta}, 0)`);
-      ctx.fillStyle = brilho;
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.max(largura * 0.52, 1), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Luz do cursor caindo no chão, como uma lanterna.
-    function luzDoChao() {
+    // Luz suave em volta do cursor. Sem linha, só um clarão que acompanha.
+    function luzDoCursor() {
       if (!ponteiro.ativo) return;
-      ctx.save();
-      ctx.translate(ponteiro.x, ponteiro.y);
-      ctx.scale(1, 0.62);
-      const luz = ctx.createRadialGradient(0, 0, 0, 0, 0, RAIO_LUZ * 1.6);
-      luz.addColorStop(0, `rgba(${tinta}, ${forca * 0.85})`);
-      luz.addColorStop(0.55, `rgba(${tinta}, ${forca * 0.3})`);
+      const luz = ctx.createRadialGradient(ponteiro.x, ponteiro.y, 0, ponteiro.x, ponteiro.y, 220);
+      luz.addColorStop(0, `rgba(${tinta}, ${forca * 0.5})`);
+      luz.addColorStop(0.5, `rgba(${tinta}, ${forca * 0.16})`);
       luz.addColorStop(1, `rgba(${tinta}, 0)`);
       ctx.fillStyle = luz;
       ctx.beginPath();
-      ctx.arc(0, 0, RAIO_LUZ * 1.6, 0, Math.PI * 2);
+      ctx.arc(ponteiro.x, ponteiro.y, 220, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
 
     function desenhar() {
       if (!largura || !altura) return;
       ctx.clearRect(0, 0, largura, altura);
+      luzDoCursor();
 
-      const horizonte = altura * (0.1 + (suave.y - 0.5) * 0.05);
-      const chao = altura * 1.06;
-      const span = Math.max(chao - horizonte, 1);
-      const centroX = largura * (0.5 + (suave.x - 0.5) * 0.1);
-
-      nevoa(centroX, horizonte);
-      luzDoChao();
-
-      // Fio de luz no horizonte: marca a distância e some nas pontas.
-      const fio = ctx.createLinearGradient(0, 0, largura, 0);
-      fio.addColorStop(0, `rgba(${tinta}, 0)`);
-      fio.addColorStop(0.5, `rgba(${tinta}, ${forca * 1.6})`);
-      fio.addColorStop(1, `rgba(${tinta}, 0)`);
-      ctx.fillStyle = fio;
-      ctx.fillRect(0, horizonte - 0.5, largura, 1.5);
-
-      // Onda do clique: um anel que corre pelo chão.
-      const agora = performance.now();
-      const idade = onda.inicio < 0 ? -1 : agora - onda.inicio;
-      const ondaAtiva = idade >= 0 && idade <= DURACAO_ONDA && !menosMovimento.matches;
-      const raioOnda = ondaAtiva ? (idade / DURACAO_ONDA) * RAIO_ONDA : 0;
-      const forcaOnda = ondaAtiva ? 1 - idade / DURACAO_ONDA : 0;
-
-      // Raios: linhas retas saindo do ponto de fuga. É o que dá a perspectiva.
-      const raios = ctx.createLinearGradient(0, horizonte, 0, chao);
-      raios.addColorStop(0, `rgba(${tinta}, 0)`);
-      raios.addColorStop(0.35, `rgba(${tinta}, ${forca * 0.4})`);
-      raios.addColorStop(1, `rgba(${tinta}, ${forca * 0.95})`);
-      ctx.strokeStyle = raios;
-      ctx.lineWidth = 1;
-      for (let raio = -RAIOS; raio <= RAIOS; raio++) {
-        ctx.beginPath();
-        ctx.moveTo(centroX, horizonte);
-        ctx.lineTo(centroX + raio * PASSO_CHAO, chao);
-        ctx.stroke();
-      }
-
-      // Fileiras do chão. Os pontos ficam na cruzamento da fileira com o raio:
-      // x cresce igual a (y - horizonte), então todos caem na linha do raio.
-      const fileiras = ctx.createLinearGradient(0, 0, largura, 0);
-      fileiras.addColorStop(0, `rgba(${tinta}, 0)`);
-      fileiras.addColorStop(0.12, `rgba(${tinta}, 1)`);
-      fileiras.addColorStop(0.88, `rgba(${tinta}, 1)`);
-      fileiras.addColorStop(1, `rgba(${tinta}, 0)`);
-      ctx.strokeStyle = fileiras;
+      const base = Math.min(1, forca * 3.2);
       ctx.fillStyle = `rgb(${tinta})`;
 
-      for (let linha = 0; linha < LINHAS; linha++) {
-        const p = ((((linha + fase) % LINHAS) + LINHAS) % LINHAS) / LINHAS;
-        if (p <= 0) continue;
-        const fundo = p * p; // comprime as fileiras perto do horizonte
-        const y = horizonte + span * fundo;
-        if (y > altura + 8) continue;
-        const espaco = PASSO_CHAO * fundo;
+      for (const camada of camadas) {
+        // Paralaxe: a camada da frente anda mais que a de trás.
+        const desvioX = suave.x * camada.paralaxe;
+        const desvioY = suave.y * camada.paralaxe;
 
-        // Linhas bem mais fracas que os pontos: o chão aparece sem sujar o texto.
-        ctx.globalAlpha = Math.min(1, forca * (0.2 + 1.1 * p));
-        ctx.lineWidth = 0.5 + p * 0.7;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(largura, y);
-        ctx.stroke();
+        for (const ponto of camada.pontos) {
+          const x = (ponto.x * largura + desvioX + largura) % largura;
+          const y = (ponto.y * altura + desvioY + altura) % altura;
+          const raio = camada.raio;
+          ctx.globalAlpha = base * camada.alfa * ponto.brilho;
 
-        // Perto do horizonte os pontos ficam juntos demais: aí a fileira sozinha
-        // já desenha a grade, e os pontos só entram quando têm espaço.
-        if (espaco < 14) continue;
-
-        const colunas = Math.min(140, Math.ceil(largura / espaco) + 1);
-
-        for (let coluna = -colunas; coluna <= colunas; coluna++) {
-          const x = centroX + coluna * espaco;
-          if (x < -2 || x > largura + 2) continue;
-
-          let brilho = 0;
-          if (ponteiro.ativo) {
-            const dx = x - ponteiro.x;
-            const dy = y - ponteiro.y;
-            const distancia = Math.sqrt(dx * dx + dy * dy);
-            if (distancia < RAIO_LUZ) {
-              const perto = 1 - distancia / RAIO_LUZ;
-              brilho = perto * perto * 0.55;
-            }
-          }
-
-          if (ondaAtiva) {
-            const dx = x - onda.x;
-            const dy = (y - onda.y) * 1.9; // o chão é achatado na tela
-            const distancia = Math.sqrt(dx * dx + dy * dy);
-            const perto = 1 - Math.abs(distancia - raioOnda) / 90;
-            if (perto > 0) brilho += perto * perto * forcaOnda;
-          }
-
-          const raio = 0.6 + 1.7 * p + brilho * 2.6;
-          ctx.globalAlpha = Math.min(1, forca * (0.6 + 3.6 * p) + brilho);
           if (raio < 1.3) {
             ctx.fillRect(x, y, raio * 2, raio * 2);
-          } else {
-            ctx.beginPath();
-            ctx.arc(x, y, raio, 0, Math.PI * 2);
-            ctx.fill();
+            continue;
           }
 
-          // Faísca nos pontos mais acesos, perto do cursor e na onda.
-          if (brilho > 0.24) {
-            ctx.globalAlpha = Math.min(0.55, (brilho - 0.24) * 0.9);
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(x, y, raio * 0.55, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = `rgb(${tinta})`;
-          }
+          // Halo fraco embaixo do ponto: dá a sensação de luz, não de bolinha.
+          ctx.globalAlpha = base * camada.alfa * ponto.brilho * 0.22;
+          ctx.beginPath();
+          ctx.arc(x, y, raio * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = base * camada.alfa * ponto.brilho;
+          ctx.beginPath();
+          ctx.arc(x, y, raio, 0, Math.PI * 2);
+          ctx.fill();
         }
-      }
-
-      // Anel da onda: elipse porque o chão está deitado na tela.
-      if (ondaAtiva && forcaOnda > 0.02) {
-        ctx.save();
-        ctx.translate(onda.x, onda.y);
-        ctx.scale(1, 0.42);
-        ctx.strokeStyle = `rgba(${tinta}, ${forcaOnda * 0.55})`;
-        ctx.lineWidth = 2.5 * forcaOnda + 0.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, raioOnda, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
       }
 
       ctx.globalAlpha = 1;
     }
 
-    let rodando = false;
-
-    // A animação começa no primeiro movimento de mouse de verdade. Antes disso
-    // fica o desenho estático, que é o que o celular vê para sempre.
+    // A animação começa no primeiro movimento de mouse. Antes disso fica o
+    // desenho estático, que é o que o celular vê para sempre.
     function iniciar() {
       if (rodando) return;
       rodando = true;
@@ -229,7 +133,6 @@ export function SiteGrid() {
 
     function quadro(agora) {
       raf = requestAnimationFrame(quadro);
-      // Aba em segundo plano não precisa de quadro nenhum.
       if (document.hidden) {
         anterior = agora;
         return;
@@ -237,17 +140,22 @@ export function SiteGrid() {
       const delta = anterior ? Math.min(agora - anterior, 64) : 16;
       anterior = agora;
 
-      // Com "reduzir movimento" ligado, a grade não anda sozinha.
+      // Com "reduzir movimento" ligado, os pontos ficam parados.
       if (!menosMovimento.matches) {
-        fase = (fase + delta * 0.00004 + empurrao) % LINHAS;
-        empurrao *= 0.9;
-        if (empurrao < 0.00002) empurrao = 0;
+        for (let i = 0; i < camadas.length; i++) {
+          const passo = camadas[i].deriva * delta + camadas[i].deriva * camadas[i].paralaxe * 0.06;
+          for (const ponto of camadas[i].pontos) {
+            ponto.x += passo;
+            ponto.y -= passo * 0.55;
+            if (ponto.x > 1) ponto.x -= 1;
+            if (ponto.y < 0) ponto.y += 1;
+          }
+        }
       }
-      suave.x += (alvo.x - suave.x) * 0.04;
-      suave.y += (alvo.y - suave.y) * 0.04;
-      desenhar();
 
-      if (onda.inicio >= 0 && agora - onda.inicio > DURACAO_ONDA) onda.inicio = -1;
+      suave.x += (alvo.x - suave.x) * 0.045;
+      suave.y += (alvo.y - suave.y) * 0.045;
+      desenhar();
     }
 
     function mirar(evento) {
@@ -255,40 +163,19 @@ export function SiteGrid() {
       ponteiro.x = evento.clientX;
       ponteiro.y = evento.clientY;
       ponteiro.ativo = true;
-      alvo.x = Math.min(1, Math.max(0, evento.clientX / Math.max(largura, 1)));
-      alvo.y = Math.min(1, Math.max(0, evento.clientY / Math.max(altura, 1)));
+      alvo.x = (evento.clientX / Math.max(largura, 1) - 0.5) * -2;
+      alvo.y = (evento.clientY / Math.max(altura, 1) - 0.5) * -2;
       iniciar();
     }
 
     function sair(evento) {
-      // Só desliga o brilho quando o ponteiro realmente sai da janela.
       if (evento && evento.relatedTarget) return;
       ponteiro.ativo = false;
-    }
-
-    // Onda a cada clique: o chão reage e o ponto de fuga dá um pulinho.
-    function tocar(evento) {
-      if (evento.pointerType === 'touch' || menosMovimento.matches) return;
-      onda.x = evento.clientX;
-      onda.y = evento.clientY;
-      onda.inicio = performance.now();
-      iniciar();
-    }
-
-    // Rolar a página empurra o chão para frente, como se a câmera andasse.
-    let ultimoScroll = window.scrollY;
-    function rolar() {
-      if (menosMovimento.matches) return;
-      const deslocamento = Math.abs(window.scrollY - ultimoScroll);
-      ultimoScroll = window.scrollY;
-      empurrao = Math.min(0.16, empurrao + deslocamento * 0.0016);
-      iniciar();
     }
 
     lerTema();
     dimensionar();
     window.addEventListener('resize', dimensionar);
-    window.addEventListener('scroll', rolar, { passive: true });
 
     if (window.matchMedia('(pointer: fine)').matches) {
       setTimeout(() => {
@@ -302,10 +189,9 @@ export function SiteGrid() {
     });
     tema.observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
 
-    // Celular não manda movimento de mouse: sem ele a grade fica no desenho
-    // estático e nenhum quadro é pedido. A media query não serve para decidir:
-    // no Chrome do Windows, notebook com tela de toque pode responder
-    // "(hover: none)" mesmo tendo trackpad, e aí o efeito sumia.
+    // Celular não manda movimento de mouse: sem ele os pontos ficam parados e
+    // nenhum quadro é pedido. A media query não serve para decidir: notebook com
+    // tela de toque no Windows pode responder "(hover: none)" mesmo tendo mouse.
     const eventosMove = 'PointerEvent' in window
       ? ['pointermove', 'pointerenter', 'mousemove', 'mouseenter', 'mouseover']
       : ['mousemove', 'mouseenter', 'mouseover'];
@@ -313,7 +199,6 @@ export function SiteGrid() {
       document.addEventListener(ev, mirar, { capture: true, passive: true });
       window.addEventListener(ev, mirar, { passive: true });
     }
-    window.addEventListener('pointerdown', tocar, { passive: true });
     document.addEventListener('pointerleave', sair, { capture: true });
     document.addEventListener('pointerout', sair, { capture: true });
     document.addEventListener('mouseleave', sair, { capture: true });
@@ -323,12 +208,10 @@ export function SiteGrid() {
     return () => {
       if (rodando) cancelAnimationFrame(raf);
       window.removeEventListener('resize', dimensionar);
-      window.removeEventListener('scroll', rolar);
       for (const ev of eventosMove) {
         document.removeEventListener(ev, mirar, { capture: true });
         window.removeEventListener(ev, mirar);
       }
-      window.removeEventListener('pointerdown', tocar);
       document.removeEventListener('pointerleave', sair, { capture: true });
       document.removeEventListener('pointerout', sair, { capture: true });
       document.removeEventListener('mouseleave', sair, { capture: true });

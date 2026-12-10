@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { CursorGlow } from './components/CursorGlow';
 import { SiteGrid } from './components/SiteGrid';
 import { ScrollReveal } from './components/ScrollReveal';
+import { CardSpotlight } from './components/CardSpotlight';
 import './styles.css';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <SiteGrid />
       <CursorGlow />
       <ScrollReveal />
+      <CardSpotlight />
       <Navigation />
       <main id="conteudo">
         <Hero />

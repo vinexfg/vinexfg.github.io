@@ -40,6 +40,7 @@
   --cursor-spark:255,255,255;
   --grid-rgb:24,64,140;
   --grid-alpha:.11;
+  --glow:rgba(29,91,214,.1);
 }
 
 [data-theme="dark"]{
@@ -68,6 +69,7 @@
   --cursor-spark:234,242,255;
   --grid-rgb:176,206,255;
   --grid-alpha:.22;
+  --glow:rgba(91,155,255,.16);
 }
 
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -402,6 +404,8 @@ main > section:not(#hero){content-visibility:auto}
   margin-bottom:clamp(1.6rem,3.5vw,2.5rem);
   max-width:22ch;
 }
+/* Uma palavra do título em itálico azul, como o sobrenome no hero. */
+.sec-title em{font-style:italic;color:var(--accent);letter-spacing:-.03em}
 
 /* ========================= GITHUB ACTIVITY ========================= */
 .gh-lead{margin-top:-1.1rem;margin-bottom:clamp(1.4rem,3vw,2rem);color:var(--muted);font-size:.9375rem;max-width:52ch}
@@ -899,6 +903,7 @@ main > section:not(#hero){content-visibility:auto}
 
 /* ============================ CONTACT ============================ */
 .contact-wrap{
+  position:relative;isolation:isolate;overflow:hidden;
   --text:#eef4ff;
   --muted:#bdcce2;
   --border:#334963;
@@ -914,6 +919,7 @@ main > section:not(#hero){content-visibility:auto}
   background:radial-gradient(ellipse at 8% 0%,#1b3f6b,transparent 64%),#0a192b;
   box-shadow:inset 0 1px 0 #a9c9ff3d,var(--shadow-md);
 }
+.contact-wrap>.contact-info,.contact-wrap>.contact-form{position:relative;z-index:1}
 .contact-info .sec-title{margin-bottom:.85rem}
 .contact-info p{color:var(--muted);line-height:1.6;max-width:38ch}
 .contact-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
@@ -978,6 +984,55 @@ footer{
   .footer-links{justify-content:flex-start}
 }
 
+/* ============================ ACABAMENTO ============================ */
+/* Grão fino por cima das cartas escuras: tira o "chapado" do gradiente.
+   É um SVG de ruído dentro do CSS, então não custa download nenhum. */
+.grain{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  border-radius:inherit;opacity:.3;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* Fio de luz que percorre a borda do hero. Sem registro de @property (navegador
+   antigo) o gradiente fica parado, que já é um resultado aceitável. */
+@property --borda-angulo{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hero-frame{
+  position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
+  padding:1px;
+  background:conic-gradient(from var(--borda-angulo),
+    transparent 0deg,transparent 250deg,
+    rgba(169,201,255,.85) 300deg,rgba(77,157,224,.3) 322deg,transparent 352deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-frame{animation:borda-gira 9s linear infinite}
+}
+@keyframes borda-gira{to{--borda-angulo:360deg}}
+
+/* Luz que segue o ponteiro dentro dos cards de projeto e de certificado. */
+@media (hover:hover) and (pointer:fine){
+  .project-card,.cert-card{position:relative;isolation:isolate}
+  .project-card::before,.cert-card::before{
+    content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+    pointer-events:none;opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 72%);
+  }
+  .project-card:hover::before,.cert-card:hover::before{opacity:1}
+}
+
+/* Sombra no chão do carrossel: as capas parecem apoiadas, não flutuando. */
+.reading-stage::after{
+  content:"";position:absolute;left:50%;bottom:0;z-index:0;
+  width:min(68%,18rem);height:2.2rem;transform:translateX(-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(12,30,60,.17),transparent 72%);
+  filter:blur(1px);
+}
+
 /* ============================ RESPONSIVE ============================ */
 @media(max-width:900px){
   .about-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
@@ -1009,6 +1064,9 @@ footer{
     grid-area:status;justify-self:start;margin:0;padding:.25rem .55rem;
     font:500 .8125rem/1.35 'DM Sans',system-ui,sans-serif;
     letter-spacing:normal;text-transform:none;
+    /* Em tela estreita o texto é maior que a coluna: sem isso a pílula
+       estourava a borda do card. */
+    max-width:100%;
   }
   .hero-name{grid-area:name;margin:0;font-size:clamp(1.95rem,7.4vw,3.15rem);line-height:1.05}
   .hero-name span{display:inline}

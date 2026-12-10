@@ -15,8 +15,9 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title">
       <div className="contact-wrap">
+        <span className="grain" aria-hidden="true" />
         <div className="contact-info">
-          <h2 className="sec-title" id="contact-title">Vamos conversar?</h2>
+          <h2 className="sec-title" id="contact-title">Vamos <em>conversar</em>?</h2>
           <p>Estou aberto a novas oportunidades, freelas e colaborações.</p>
           <div className="contact-links">
             <a className="btn btn-primary" href={contactMailto}>

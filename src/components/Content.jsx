@@ -35,7 +35,7 @@ export function Skills() {
   return (
     <section id="skills">
       <p className="sec-label">Especialidades</p>
-      <h2 className="sec-title">Habilidades técnicas</h2>
+      <h2 className="sec-title">Habilidades <em>técnicas</em></h2>
       <div className="skills-grid">
         {skillGroups.map(({ title, description, tools, caseStudy }) => (
           <article className="skill-card" key={title}>
@@ -59,7 +59,7 @@ export function Certificates() {
   return (
     <section id="certs">
         <p className="sec-label">Formação</p>
-        <h2 className="sec-title">Formação e certificados</h2>
+        <h2 className="sec-title">Formação e <em>certificados</em></h2>
         <article className="cert-card cert-card-formation">
           <span className="cert-icon" data-tone="estacio" aria-hidden="true">ES</span>
           <div className="cert-body">
@@ -250,7 +250,7 @@ export function About() {
   return (
     <section id="about">
         <p className="sec-label">Quem sou</p>
-        <h2 className="sec-title">Sobre mim</h2>
+        <h2 className="sec-title">Sobre <em>mim</em></h2>
         <div className="about-grid">
           <div className="about-text">
             <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>

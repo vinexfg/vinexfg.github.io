@@ -64,6 +64,17 @@ const currentReads = [
   },
 ];
 
+// Tamanho real de cada capa, para o navegador reservar o espaço antes de carregar.
+const COVER_SIZE = {
+  'arquitetura-limpa.webp': [180, 254],
+  'refatoracao-css.webp': [292, 419],
+};
+const COVER_SIZE_PADRAO = [250, 328];
+
+function coverSize(caminho) {
+  return COVER_SIZE[caminho.split('/').pop()] || COVER_SIZE_PADRAO;
+}
+
 const SPACING = 56; // distância lateral entre capas, em % da largura do card
 const ROTATION = 34; // inclinação das capas laterais, em graus
 const PERSPECTIVE = 1400; // px: profundidade do carrossel
@@ -131,11 +142,12 @@ export function ReadingShelf() {
         <ul className="reading-now-list" aria-labelledby="reading-now-title">
           {currentReads.map(book => {
             const pct = book.progress;
+            const [capaLargura, capaAltura] = coverSize(book.cover);
             return (
               <li key={book.href}>
                 <a className="reading-now-card" href={book.href} target="_blank" rel="noopener">
                   <div className="reading-now-cover">
-                    <img src={book.cover} alt="" loading="lazy" decoding="async" />
+                    <img src={book.cover} alt="" width={capaLargura} height={capaAltura} loading="lazy" decoding="async" />
                   </div>
                   <div className="reading-now-body">
                     <span className="reading-name">{book.title}</span>
@@ -191,6 +203,7 @@ export function ReadingShelf() {
         {books.map((book, index) => {
           const offset = relativeOffset(index, active, total);
           const isActive = offset === 0;
+          const [capaLargura, capaAltura] = coverSize(book.cover);
 
           return (
             <a
@@ -211,7 +224,7 @@ export function ReadingShelf() {
               }}
             >
               <div className="reading-cover">
-                <img src={book.cover} alt="" loading="lazy" decoding="async" />
+                <img src={book.cover} alt="" width={capaLargura} height={capaAltura} loading="lazy" decoding="async" />
               </div>
               <div className="reading-book">
                 <span className="reading-name">{book.title}</span>

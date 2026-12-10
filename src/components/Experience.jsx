@@ -22,7 +22,7 @@ export function Experience() {
           <article className="experience-item">
             <header>
               <p className="experience-period">2025 · 6 meses</p>
-              <h3><a href="https://lacpoint.com.br/">LacPoint</a></h3>
+              <h3><a href="https://lacpoint.com.br/" target="_blank" rel="noopener">LacPoint</a></h3>
               <p className="experience-role">Estagiário em Desenvolvimento Full Stack</p>
             </header>
             <div>
@@ -38,7 +38,7 @@ export function Experience() {
           <article className="experience-item">
             <header>
               <p className="experience-period">out. 2024 a mar. 2025</p>
-              <h3><a href="https://www.tp.com/pt-br/localizacoes/brasil/">Teleperformance (TP)</a></h3>
+              <h3><a href="https://www.tp.com/pt-br/localizacoes/brasil/" target="_blank" rel="noopener">Teleperformance (TP)</a></h3>
               <p className="experience-role">Expert em Atendimento ao Cliente</p>
             </header>
             <div>

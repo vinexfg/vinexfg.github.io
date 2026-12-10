@@ -353,11 +353,10 @@ main > section:not(#hero){content-visibility:auto}
 .btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(29,91,214,.7)}
 [data-theme="dark"] .btn-primary{color:#0A1018}
 [data-theme="dark"] .btn-primary:hover{background:#a9c9ff}
-/* Ícones e seta dos botões: o ícone sobe e a seta desliza no hover. */
+/* Ícones e seta dos botões: o ícone sobe e a seta desliza.
+   Só onde existe mouse: no toque o "hover" ficava grudado depois do tap. */
 .btn-ico{flex:none;transition:transform .3s cubic-bezier(.2,.7,.25,1)}
-.btn:hover .btn-ico{transform:translateY(-1px) rotate(-8deg) scale(1.1)}
 .btn-arrow{transition:transform .3s cubic-bezier(.2,.7,.25,1);margin-left:-2px}
-.btn:hover .btn-arrow{transform:translateX(4px)}
 /* Faixa de brilho atravessando o botão. */
 .btn::after{
   content:"";position:absolute;inset:-60% -40%;pointer-events:none;
@@ -366,7 +365,12 @@ main > section:not(#hero){content-visibility:auto}
 }
 .btn-primary::after{background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%)}
 .btn-outline::after{background:linear-gradient(100deg,transparent 38%,var(--accent-light) 50%,transparent 62%)}
-.btn:hover::after,.btn:focus-visible::after{transform:translateX(65%);opacity:1}
+.btn:focus-visible::after{transform:translateX(65%);opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover .btn-ico{transform:translateY(-1px) rotate(-8deg) scale(1.1)}
+  .btn:hover .btn-arrow{transform:translateX(4px)}
+  .btn:hover::after{transform:translateX(65%);opacity:1}
+}
 .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border-strong)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 #hero .btn-primary{background:#a9c9ff;color:#0a1a2e;box-shadow:0 14px 30px -14px #00000080}
@@ -530,7 +534,7 @@ main > section:not(#hero){content-visibility:auto}
 .project-card-featured .project-name{font-size:clamp(1.35rem,2.7vw,1.8rem)}
 .project-links{display:flex;flex-wrap:wrap;gap:.45rem}
 .project-link{
-  display:inline-flex;align-items:center;min-height:32px;padding:0 .7rem;
+  display:inline-flex;align-items:center;min-height:36px;padding:0 .75rem;
   border-radius:999px;background:var(--accent-light);
   font-family:'DM Mono',monospace;font-size:.72rem;
   color:var(--accent);text-decoration:none;
@@ -595,7 +599,7 @@ main > section:not(#hero){content-visibility:auto}
 .projects-note{margin:-1.1rem 0 1.4rem;color:var(--muted);font-size:.8125rem;line-height:1.5}
 
 .image-dialog{
-  position:fixed;inset:0;margin:auto;width:min(96vw,90rem);max-width:none;max-height:94dvh;
+  position:fixed;inset:0;margin:auto;width:min(96vw,90rem);max-width:none;max-height:94vh;max-height:94dvh;
   padding:clamp(.85rem,2vw,1.4rem);
   border:1px solid var(--border);border-radius:1.25rem;
   background:var(--surface);color:var(--text);overflow:auto;
@@ -606,7 +610,8 @@ main > section:not(#hero){content-visibility:auto}
 .image-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .image-dialog-actions .btn{min-height:44px;padding:.55rem .8rem}
 .image-dialog img{
-  display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 7rem);
+  display:block;width:auto;height:auto;max-width:100%;
+  max-height:calc(94vh - 7rem);max-height:calc(94dvh - 7rem);
   margin:0 auto;object-fit:contain;border-radius:.6rem;
 }
 
@@ -881,7 +886,7 @@ main > section:not(#hero){content-visibility:auto}
 .reading-arrow:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .reading-dots{display:flex;align-items:center;gap:.15rem;list-style:none}
 .reading-dots button{
-  display:grid;place-items:center;width:28px;height:28px;padding:0;
+  display:grid;place-items:center;width:32px;height:32px;padding:0;
   border:0;background:transparent;cursor:pointer;
 }
 .reading-dots button::before{
@@ -1036,12 +1041,25 @@ footer{
   .contact-form{padding:1.25rem 0 0;border-inline-start:0;border-top:1px solid var(--border)}
   .reading-stage{height:clamp(18rem,86vw,22rem);perspective:1000px}
   .reading-slide{width:min(64vw,15rem);border-radius:.9rem}
+  .contact-links .btn{width:100%;min-height:48px}
+  .reading-controls{gap:.6rem}
 }
 @media (min-width:340px) and (max-width:680px){
   .about-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
   .stat-box{padding:.95rem .8rem}
   .stat-box::before{inset-inline:.8rem}
 }
+/* Toque: alvos maiores e sem estados de "hover" grudados depois do tap. */
+@media (hover:none){
+  .nav-logo{min-height:44px}
+  .project-link{min-height:44px}
+}
+/* O rastro do mouse nunca aparece no toque: esconde a tela inteira de canvas
+   para o celular não gastar memória à toa. */
+@media (hover:none) and (pointer:coarse){
+  .glow-cursor{display:none}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

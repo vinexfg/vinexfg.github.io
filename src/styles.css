@@ -74,10 +74,12 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 /* Cursor cometa (canvas desenhado por CursorGlow) */
 .glow-cursor{position:fixed;top:0;left:0;z-index:9999;display:block;pointer-events:none}
+/* !important para nenhuma regra de componente (botão, link, card) voltar a
+   mostrar a seta do sistema por ter a mesma especificidade. */
 html.has-glow-cursor,
-html.has-glow-cursor *{cursor:none}
+html.has-glow-cursor *{cursor:none!important}
 html.has-glow-cursor input,
-html.has-glow-cursor textarea{cursor:text}
+html.has-glow-cursor textarea,html.has-glow-cursor [contenteditable]{cursor:text!important}
 
 body{
   min-height:100vh;

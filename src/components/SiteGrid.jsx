@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-const LINHAS = 18;
-const ESPACO_HORIZONTE = 22; // px entre pontos no horizonte
-const ESPACO_ATE_PERTO = 150; // px entre pontos perto de quem olha
+const LINHAS = 20; // fileiras do chão, do horizonte até perto de quem olha
+const RAIOS = 9; // raios de cada lado do ponto de fuga
+const PASSO_CHAO = 120; // px entre dois raios na base da tela
 const RAIO_LUZ = 260; // alcance do brilho ao redor do cursor
-const RAIO_ONDA = 560; // alcance da onda do clique
-const DURACAO_ONDA = 1100; // ms até a onda sumir
+const RAIO_ONDA = 620; // alcance da onda do clique
+const DURACAO_ONDA = 1000; // ms até a onda sumir
 
 export function SiteGrid() {
   const canvasRef = useRef(null);
@@ -65,17 +65,34 @@ export function SiteGrid() {
       ctx.restore();
     }
 
+    // Luz do cursor caindo no chão, como uma lanterna.
+    function luzDoChao() {
+      if (!ponteiro.ativo) return;
+      ctx.save();
+      ctx.translate(ponteiro.x, ponteiro.y);
+      ctx.scale(1, 0.62);
+      const luz = ctx.createRadialGradient(0, 0, 0, 0, 0, RAIO_LUZ * 1.6);
+      luz.addColorStop(0, `rgba(${tinta}, ${forca * 0.85})`);
+      luz.addColorStop(0.55, `rgba(${tinta}, ${forca * 0.3})`);
+      luz.addColorStop(1, `rgba(${tinta}, 0)`);
+      ctx.fillStyle = luz;
+      ctx.beginPath();
+      ctx.arc(0, 0, RAIO_LUZ * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     function desenhar() {
       if (!largura || !altura) return;
       ctx.clearRect(0, 0, largura, altura);
 
       const horizonte = altura * (0.1 + (suave.y - 0.5) * 0.05);
-      const chao = altura * 1.04;
+      const chao = altura * 1.06;
       const span = Math.max(chao - horizonte, 1);
       const centroX = largura * (0.5 + (suave.x - 0.5) * 0.1);
-      const colunasMax = Math.ceil(largura / ESPACO_HORIZONTE) + 2;
 
       nevoa(centroX, horizonte);
+      luzDoChao();
 
       // Fio de luz no horizonte: marca a distância e some nas pontas.
       const fio = ctx.createLinearGradient(0, 0, largura, 0);
@@ -85,36 +102,62 @@ export function SiteGrid() {
       ctx.fillStyle = fio;
       ctx.fillRect(0, horizonte - 0.5, largura, 1.5);
 
-      // Onda do clique: um anel que corre pelo chão e acende os pontos.
+      // Onda do clique: um anel que corre pelo chão.
       const agora = performance.now();
       const idade = onda.inicio < 0 ? -1 : agora - onda.inicio;
       const ondaAtiva = idade >= 0 && idade <= DURACAO_ONDA && !menosMovimento.matches;
       const raioOnda = ondaAtiva ? (idade / DURACAO_ONDA) * RAIO_ONDA : 0;
       const forcaOnda = ondaAtiva ? 1 - idade / DURACAO_ONDA : 0;
 
+      // Raios: linhas retas saindo do ponto de fuga. É o que dá a perspectiva.
+      const raios = ctx.createLinearGradient(0, horizonte, 0, chao);
+      raios.addColorStop(0, `rgba(${tinta}, 0)`);
+      raios.addColorStop(0.35, `rgba(${tinta}, ${forca * 0.4})`);
+      raios.addColorStop(1, `rgba(${tinta}, ${forca * 0.95})`);
+      ctx.strokeStyle = raios;
+      ctx.lineWidth = 1;
+      for (let raio = -RAIOS; raio <= RAIOS; raio++) {
+        ctx.beginPath();
+        ctx.moveTo(centroX, horizonte);
+        ctx.lineTo(centroX + raio * PASSO_CHAO, chao);
+        ctx.stroke();
+      }
+
+      // Fileiras do chão. Os pontos ficam na cruzamento da fileira com o raio:
+      // x cresce igual a (y - horizonte), então todos caem na linha do raio.
+      const fileiras = ctx.createLinearGradient(0, 0, largura, 0);
+      fileiras.addColorStop(0, `rgba(${tinta}, 0)`);
+      fileiras.addColorStop(0.12, `rgba(${tinta}, 1)`);
+      fileiras.addColorStop(0.88, `rgba(${tinta}, 1)`);
+      fileiras.addColorStop(1, `rgba(${tinta}, 0)`);
+      ctx.strokeStyle = fileiras;
       ctx.fillStyle = `rgb(${tinta})`;
-      ctx.lineCap = 'round';
 
       for (let linha = 0; linha < LINHAS; linha++) {
         const p = ((((linha + fase) % LINHAS) + LINHAS) % LINHAS) / LINHAS;
-        const y = horizonte + span * p * p;
-        if (y > altura + 6) continue;
-        const profundidade = (y - horizonte) / span;
-        const espaco = ESPACO_HORIZONTE + ESPACO_ATE_PERTO * profundidade;
-        const colunas = Math.min(colunasMax, Math.ceil(largura / espaco) + 2);
-        const inicio = centroX - (colunas * espaco) / 2;
-        const base = forca * (0.12 + 0.88 * profundidade);
-        const raioBase = 0.6 + 2 * profundidade;
+        if (p <= 0) continue;
+        const fundo = p * p; // comprime as fileiras perto do horizonte
+        const y = horizonte + span * fundo;
+        if (y > altura + 8) continue;
+        const espaco = PASSO_CHAO * fundo;
 
-        let anteriorX = 0;
-        let anteriorBrilho = 0;
+        // Linhas bem mais fracas que os pontos: o chão aparece sem sujar o texto.
+        ctx.globalAlpha = Math.min(1, forca * (0.2 + 1.1 * p));
+        ctx.lineWidth = 0.5 + p * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(largura, y);
+        ctx.stroke();
 
-        for (let coluna = 0; coluna < colunas; coluna++) {
-          const x = inicio + coluna * espaco;
-          if (x < -8 || x > largura + 8) {
-            anteriorBrilho = 0;
-            continue;
-          }
+        // Perto do horizonte os pontos ficam juntos demais: aí a fileira sozinha
+        // já desenha a grade, e os pontos só entram quando têm espaço.
+        if (espaco < 14) continue;
+
+        const colunas = Math.min(140, Math.ceil(largura / espaco) + 1);
+
+        for (let coluna = -colunas; coluna <= colunas; coluna++) {
+          const x = centroX + coluna * espaco;
+          if (x < -2 || x > largura + 2) continue;
 
           let brilho = 0;
           if (ponteiro.ativo) {
@@ -123,33 +166,21 @@ export function SiteGrid() {
             const distancia = Math.sqrt(dx * dx + dy * dy);
             if (distancia < RAIO_LUZ) {
               const perto = 1 - distancia / RAIO_LUZ;
-              brilho = perto * perto * 0.5;
+              brilho = perto * perto * 0.55;
             }
           }
 
           if (ondaAtiva) {
             const dx = x - onda.x;
-            const dy = y - onda.y;
+            const dy = (y - onda.y) * 1.9; // o chão é achatado na tela
             const distancia = Math.sqrt(dx * dx + dy * dy);
             const perto = 1 - Math.abs(distancia - raioOnda) / 90;
             if (perto > 0) brilho += perto * perto * forcaOnda;
           }
 
-          // Linhas só perto da luz: mostra a malha sem virar teia no site todo.
-          if (brilho > 0.06 && anteriorBrilho > 0.06) {
-            const linhaForca = Math.min(brilho, anteriorBrilho);
-            ctx.globalAlpha = linhaForca * 0.5;
-            ctx.strokeStyle = `rgb(${tinta})`;
-            ctx.lineWidth = 0.6 + profundidade * 0.7;
-            ctx.beginPath();
-            ctx.moveTo(anteriorX, y);
-            ctx.lineTo(x, y);
-            ctx.stroke();
-          }
-
-          const raio = raioBase + brilho * 2.6;
-          ctx.globalAlpha = Math.min(1, base + brilho);
-          if (raio < 1.2) {
+          const raio = 0.6 + 1.7 * p + brilho * 2.6;
+          ctx.globalAlpha = Math.min(1, forca * (0.6 + 3.6 * p) + brilho);
+          if (raio < 1.3) {
             ctx.fillRect(x, y, raio * 2, raio * 2);
           } else {
             ctx.beginPath();
@@ -166,14 +197,23 @@ export function SiteGrid() {
             ctx.fill();
             ctx.fillStyle = `rgb(${tinta})`;
           }
-
-          anteriorX = x;
-          anteriorBrilho = brilho;
         }
       }
 
+      // Anel da onda: elipse porque o chão está deitado na tela.
+      if (ondaAtiva && forcaOnda > 0.02) {
+        ctx.save();
+        ctx.translate(onda.x, onda.y);
+        ctx.scale(1, 0.42);
+        ctx.strokeStyle = `rgba(${tinta}, ${forcaOnda * 0.55})`;
+        ctx.lineWidth = 2.5 * forcaOnda + 0.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, raioOnda, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.globalAlpha = 1;
-      ctx.fillStyle = `rgb(${tinta})`;
     }
 
     let rodando = false;

@@ -261,7 +261,10 @@ main > section:not(#hero){content-visibility:auto}
     repeating-linear-gradient(0deg,#d9e9ff0a 0 1px,transparent 1px 38px),
     repeating-linear-gradient(90deg,#d9e9ff0a 0 1px,transparent 1px 38px);
 }
-.hero-grid{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+/* A grade fica acima das camadas de fundo do hero (::before e ::after, em
+   z-index negativo) e abaixo do texto (z-index 1); antes ela ficava atrás do
+   véu escuro e quase não aparecia, então o paralaxe do ponteiro não se via. */
+.hero-grid{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 #hero>div{position:relative;z-index:1}
 
 /* Fio de luz na base do hero: fecha o card e suaviza a emenda com o fundo da página */
@@ -1097,7 +1100,9 @@ footer{
   .project-image-secondary{display:inline;font-size:.875rem}
   .sec-title{max-width:none}
   .contact-form{padding:1.25rem 0 0;border-inline-start:0;border-top:1px solid var(--border)}
-  .reading-stage{height:clamp(18rem,86vw,22rem);perspective:1000px}
+  /* Sem "perspective" aqui: cada capa já traz a sua no transform, e as duas
+     somadas deixavam as capas do celular chapadas e cortadas na borda. */
+  .reading-stage{height:clamp(18rem,86vw,22rem)}
   .reading-slide{width:min(64vw,15rem);border-radius:.9rem}
   .contact-links .btn{width:100%;min-height:48px}
   .reading-controls{gap:.6rem}

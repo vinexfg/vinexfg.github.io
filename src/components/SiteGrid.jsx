@@ -5,9 +5,9 @@ import { useEffect, useRef } from 'react';
 // e rápidos. O deslocamento com o mouse em cada camada cria o paralaxe, e não
 // há linha nenhuma atrás do texto.
 const CAMADAS = [
-  { quantidade: 80, raio: 0.55, alfa: 0.35, deriva: 0.000004, paralaxe: 5 },
-  { quantidade: 46, raio: 1.05, alfa: 0.55, deriva: 0.000009, paralaxe: 13 },
-  { quantidade: 20, raio: 1.9, alfa: 0.8, deriva: 0.000016, paralaxe: 24 },
+  { quantidade: 80, raio: 0.55, alfa: 0.35, deriva: 0.000004, paralaxe: 8 },
+  { quantidade: 46, raio: 1.05, alfa: 0.55, deriva: 0.000009, paralaxe: 20 },
+  { quantidade: 20, raio: 1.9, alfa: 0.8, deriva: 0.000016, paralaxe: 38 },
 ];
 const SEMENTE = 20250213;
 

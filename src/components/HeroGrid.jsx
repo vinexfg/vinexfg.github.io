@@ -41,20 +41,20 @@ export function HeroGrid() {
       if (!largura || !altura) return;
       ctx.clearRect(0, 0, largura, altura);
 
-      const horizonte = altura * (0.24 + (suave.y - 0.5) * 0.1);
+      const horizonte = altura * (0.24 + (suave.y - 0.5) * 0.16);
       const chao = altura * 0.94;
       const span = Math.max(chao - horizonte, 1);
-      const centroX = largura * (0.5 + (suave.x - 0.5) * 0.24);
+      const centroX = largura * (0.5 + (suave.x - 0.5) * 0.42);
 
-      ctx.fillStyle = '#c9f7dc';
+      ctx.fillStyle = '#bcd7ff';
 
       for (let linha = 0; linha < LINHAS; linha++) {
         const p = (((linha + fase) % LINHAS) + LINHAS) % LINHAS / LINHAS;
         const y = horizonte + span * p * p;
         const profundidade = (y - horizonte) / span;
         const espaco = ESPACO_PERTO + ESPACO_LONGE * profundidade;
-        const raio = 0.5 + 2.2 * profundidade;
-        const alfa = 0.06 + 0.32 * profundidade;
+        const raio = 0.65 + 2.6 * profundidade;
+        const alfa = 0.12 + 0.5 * profundidade;
         const colunas = Math.min(COLUNAS_MAX, Math.ceil(largura / espaco) + 2);
         const inicio = centroX - (colunas * espaco) / 2;
 

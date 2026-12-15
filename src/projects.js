@@ -16,7 +16,7 @@ export const projects = [
       "TypeScript",
       "Node.js",
       "React",
-      "SQLite",
+      "PostgreSQL",
       "SSE",
       "Prometheus"
     ],
@@ -75,7 +75,7 @@ export const projects = [
     "tags": [
       "Python",
       "Django",
-      "SQLite",
+      "PostgreSQL",
       "Worker",
       "E-mail",
       "Telegram"

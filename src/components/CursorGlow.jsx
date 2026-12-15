@@ -48,6 +48,7 @@ export function CursorGlow() {
     let raf = 0;
     let rodando = false;
     let pintado = false;
+    let modalAberto = false;
 
     // Cores vindas do tema (styles.css): tinta do rastro, ponto e faísca central.
     let temaEscuro = null;
@@ -86,6 +87,10 @@ export function CursorGlow() {
         saiu(evento);
         return;
       }
+
+      // Com um diálogo modal aberto o canvas fica atrás do top layer do
+      // navegador. Nesse caso o cursor do sistema volta a aparecer.
+      if (modalAberto) return;
 
       if (!rodando) {
         rodando = true;
@@ -170,6 +175,14 @@ export function CursorGlow() {
       raf = requestAnimationFrame(quadro);
       lerTema();
 
+      if (modalAberto) {
+        if (pintado) {
+          ctx.clearRect(0, 0, largura, altura);
+          pintado = false;
+        }
+        return;
+      }
+
       while (pontos.length && agora - pontos[0].t > TRAIL_AGE) pontos.shift();
       // Com "reduzir movimento" ligado no sistema, fica só o ponto guiado pelo
       // mouse: sem rastro animado, mas o efeito continua visível.
@@ -207,6 +220,20 @@ export function CursorGlow() {
       root.classList.add('has-glow-cursor');
     }
 
+    function verificarModal() {
+      modalAberto = !!document.querySelector('dialog[open]');
+      if (!modalAberto) return;
+      ponta = null;
+      pontos.length = 0;
+      root.classList.remove('has-glow-cursor');
+      if (pintado) {
+        ctx.clearRect(0, 0, largura, altura);
+        pintado = false;
+      }
+    }
+    const observadorModal = new MutationObserver(verificarModal);
+    observadorModal.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+
     dimensionar();
     window.addEventListener('resize', dimensionar);
 
@@ -239,6 +266,7 @@ export function CursorGlow() {
 
     return () => {
       if (rodando) cancelAnimationFrame(raf);
+      observadorModal.disconnect();
       window.removeEventListener('resize', dimensionar);
       for (const ev of eventosMove) {
         document.removeEventListener(ev, mover, { capture: true });

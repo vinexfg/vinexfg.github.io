@@ -82,6 +82,11 @@ html.has-glow-cursor,
 html.has-glow-cursor *{cursor:none!important}
 html.has-glow-cursor input,
 html.has-glow-cursor textarea,html.has-glow-cursor [contenteditable]{cursor:text!important}
+/* O canvas do brilho fica atrás de um diálogo modal (top layer). Enquanto ele
+   está aberto, o cursor nativo volta para dar para clicar em Fechar. */
+html.has-glow-cursor:has(dialog[open]),
+html.has-glow-cursor:has(dialog[open]) *{cursor:auto!important}
+html.has-glow-cursor:has(dialog[open]) :is(a,button,summary,label,[role="button"]){cursor:pointer!important}
 
 body{
   min-height:100vh;

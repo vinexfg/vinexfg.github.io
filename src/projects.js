@@ -27,7 +27,7 @@ export const projects = [
         "alt": "Abertura do NexusCoreERP: partículas formam o nome NexusCore antes do cartão de entrada.",
         "width": 1440,
         "height": 900,
-        "caption": "Animação de abertura",
+        "caption": "Abertura, login e painel",
         "video": "/assets/projetos/nexus-core-erp/nexus-core-erp-abertura.mp4"
       }
     ]

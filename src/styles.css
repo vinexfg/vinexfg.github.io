@@ -588,6 +588,23 @@ main > section:not(#hero){content-visibility:auto}
   transition:transform .55s cubic-bezier(.2,.6,.3,1);
 }
 .project-image-link:hover img,.project-image-link:focus-visible img{transform:scale(1.035)}
+.project-video-frame{
+  position:relative;overflow:hidden;
+  border-radius:.75rem;border:1px solid var(--border);background:var(--surface-2);
+}
+.project-video-frame::before{
+  content:"";display:block;height:22px;
+  border-bottom:1px solid var(--border);
+  background:
+    radial-gradient(circle 5px at 15px 50%,#ff5f57 97%,transparent),
+    radial-gradient(circle 5px at 29px 50%,#febc2e 97%,transparent),
+    radial-gradient(circle 5px at 43px 50%,#28c840 97%,transparent),
+    var(--surface-2);
+}
+.project-video{
+  display:block;width:100%;height:auto;aspect-ratio:16/10;
+  object-fit:cover;object-position:top center;background:#000;
+}
 .project-image-secondary{display:none}
 .project-image-zoom{
   position:absolute;right:.55rem;bottom:.55rem;

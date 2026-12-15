@@ -16,11 +16,29 @@ function buildSrcSet(image) {
 
 export function Gallery({ images, onOpen, eager }) {
   const sizes = eager ? SIZES_FEATURED : images.length > 1 ? SIZES_PAIR : SIZES_SINGLE;
+  const reduceMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <div className={images.length > 1 ? 'project-gallery' : undefined}>
       {images.map((image, index) => (
         <figure className="project-figure" key={image.src}>
+          {image.video ? (
+            <div className="project-video-frame">
+              <video
+                className="project-video"
+                src={image.video}
+                poster={image.src}
+                width={image.width}
+                height={image.height}
+                autoPlay={!reduceMotion}
+                muted
+                loop
+                playsInline
+                controls={reduceMotion}
+                aria-label={image.alt}
+              />
+            </div>
+          ) : (
           <a
             className="project-image-link"
             href={image.src}
@@ -45,6 +63,7 @@ export function Gallery({ images, onOpen, eager }) {
             <span className="project-image-zoom">Ampliar imagem</span>
             {index > 0 && <span className="project-image-secondary">Ver imagem: {image.caption}</span>}
           </a>
+          )}
           <figcaption>{image.caption}</figcaption>
         </figure>
       ))}

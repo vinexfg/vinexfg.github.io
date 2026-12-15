@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Green Signal — estudo de caso · Vinicius Almeida</title>
+<meta name="description" content="Monitor de disponibilidade e latência para sites e APIs: worker separado, incidentes após duas falhas seguidas, gráfico de latência e avisos por e-mail e Telegram."/>
+<link rel="canonical" href="https://vinexfg.github.io/projeto/green-signal/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Vinicius Almeida"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:url" content="https://vinexfg.github.io/projeto/green-signal/"/>
+<meta property="og:title" content="Green Signal — estudo de caso · Vinicius Almeida"/>
+<meta property="og:description" content="Monitor de disponibilidade e latência para sites e APIs: worker separado, incidentes após duas falhas seguidas, gráfico de latência e avisos por e-mail e Telegram."/>
+<meta property="og:image" content="https://vinexfg.github.io/assets/projetos/green-signal/green-signal-painel.webp"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="1440"/>
+<meta property="og:image:height" content="900"/>
+<meta property="og:image:alt" content="Painel do Green Signal com disponibilidade das últimas checagens, latência, incidentes abertos e monitores."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Green Signal — estudo de caso · Vinicius Almeida"/>
+<meta name="twitter:description" content="Monitor de disponibilidade e latência para sites e APIs: worker separado, incidentes após duas falhas seguidas, gráfico de latência e avisos por e-mail e Telegram."/>
+<meta name="twitter:image" content="https://vinexfg.github.io/assets/projetos/green-signal/green-signal-painel.webp"/>
+<meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316459F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23A9C9FF'/%3E%3C/svg%3E"/>
+<link rel="preload" href="/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/paginas.css"/>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-inner">
+    <a class="logo" href="/">vinexfg</a>
+    <a class="voltar" href="/#projects">← voltar para os projetos</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <p class="etiqueta">Estudo de caso</p>
+  <h1>Green Signal: <em>saber que caiu</em> antes do cliente</h1>
+  <p class="lead">Um monitor de disponibilidade e latência para sites e APIs. O Green Signal verifica cada endereço em intervalos, valida a resposta JSON, mede o tempo de resposta e registra incidentes com início, fim e duração.</p>
+
+  <div class="chips">
+    <span class="chip">Python</span>
+    <span class="chip">Django</span>
+    <span class="chip">SQLite</span>
+    <span class="chip">Worker</span>
+    <span class="chip">E-mail</span>
+    <span class="chip">Telegram</span>
+  </div>
+
+  <h2>O problema</h2>
+  <p>Um serviço raramente cai sem aviso: antes ele fica lento, responde com erro ou devolve um JSON diferente do esperado. Quem só descobre pelo cliente perde tempo explicando o que aconteceu. E um alerta que dispara na primeira oscilação só gera ruído — um único timeout não é um incidente.</p>
+
+  <h2>Como funciona</h2>
+  <ul class="passos">
+    <li class="passo">
+      <span class="passo-num">1</span>
+      <div>
+        <h3>Cadastro do monitor</h3>
+        <p>Para cada serviço, o cadastro define nome, URL, intervalo de checagem, tempo limite, código HTTP esperado, limite de lentidão em milissegundos e, se precisar, um campo JSON obrigatório — por exemplo <code>status = ok</code>.</p>
+      </div>
+    </li>
+    <li class="passo">
+      <span class="passo-num">2</span>
+      <div>
+        <h3>Worker em processo separado</h3>
+        <p>As checagens rodam em um comando próprio, separado do servidor web. Uma trava atômica no banco impede que o mesmo monitor seja verificado por duas execuções ao mesmo tempo, e o botão “Verificar agora” apenas enfileira o pedido para o worker.</p>
+      </div>
+    </li>
+    <li class="passo">
+      <span class="passo-num">3</span>
+      <div>
+        <h3>Incidentes e avisos</h3>
+        <p>Na primeira falha, o resultado já aparece no painel. Na segunda falha seguida, um único incidente é aberto. A primeira resposta válida encerra o incidente com a duração registrada e marca o serviço como lento se o tempo passar do limite. Quando o monitor cai e quando volta, o Green Signal avisa por e-mail, por Telegram ou pelos dois.</p>
+      </div>
+    </li>
+  </ul>
+
+  <figure>
+    <img src="/assets/projetos/green-signal/green-signal-painel.webp" alt="Painel do Green Signal com disponibilidade das últimas checagens, latência, incidentes abertos e monitores." width="1440" height="900" loading="lazy" decoding="async"/>
+    <figcaption>Painel de monitoramento (dados fictícios de demonstração)</figcaption>
+  </figure>
+
+  <h2>Decisões técnicas</h2>
+  <ul class="lista">
+    <li><strong>Servidor web e worker separados:</strong> o painel só lê e comanda; quem faz as requisições externas é o worker. Assim uma verificação lenta não prende a interface.</li>
+    <li><strong>Trava no banco:</strong> cada monitor só pode ter uma checagem em andamento, mesmo com o worker e o botão manual agindo ao mesmo tempo.</li>
+    <li><strong>Um incidente, não uma enxurrada:</strong> o incidente só abre na segunda falha seguida e é encerrado na primeira resposta válida, com início, fim e duração gravados.</li>
+    <li><strong>Histórico útil:</strong> cada monitor tem gráfico de latência em SVG por período (1 hora, 24 horas ou 7 dias), busca por nome ou URL e botão para baixar o histórico de checagens em CSV.</li>
+    <li><strong>Demo local:</strong> um serviço de demonstração simula os modos normal, lento e indisponível (HTTP 503), o que permite testar o ciclo completo de incidentes sem depender da internet.</li>
+    <li><strong>Avisos isolados:</strong> um canal com erro não impede o outro, e a checagem do monitor nunca falha por causa do aviso.</li>
+  </ul>
+
+  <h2>Resultado</h2>
+  <p>Os testes automatizados cobrem as checagens HTTP, o ciclo de incidentes, as ações do painel (pausar, retomar, verificar e excluir), a busca, o período do gráfico, a exportação CSV e o envio de avisos. O Green Signal monitora o <code>/health</code> do <a href="/projeto/nexus-core-erp/">NexusCoreERP</a> e o <code>/api/health</code> do <a href="/projeto/backup-restore-checker/">Backup Restore Checker</a>.</p>
+
+  <div class="botoes">
+    <a class="botao botao-principal" href="https://github.com/vinexfg/GreenSigna" target="_blank" rel="noopener">Ver no GitHub</a>
+    <a class="botao botao-contorno" href="/#projects">Ver outros projetos</a>
+  </div>
+</main>
+
+<footer class="rodape">
+  © 2026 · vinexfg · <a href="/">vinexfg.github.io</a>
+</footer>
+</body>
+</html>

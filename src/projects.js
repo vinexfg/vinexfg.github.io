@@ -28,6 +28,68 @@ export const projects = [
     ]
   },
   {
+    "name": "NexusCoreERP",
+    "description": "ERP web em TypeScript estrito para catálogo, estoque, clientes, pedidos e faturamento em reais. O pedido baixa os saldos e registra as movimentações na mesma transação, e a emissão da fatura pode ser repetida sem duplicar.",
+    "links": [
+      {
+        "href": "/projeto/nexus-core-erp/",
+        "label": "Estudo de caso"
+      },
+      {
+        "href": "https://github.com/vinexfg/NexusCoreERP",
+        "label": "↗ ver repo"
+      }
+    ],
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "SQLite",
+      "SSE",
+      "Prometheus"
+    ],
+    "images": [
+      {
+        "src": "/assets/projetos/nexus-core-erp/nexus-core-erp-painel.webp",
+        "alt": "Painel do NexusCoreERP com faturamento total, produtos, estoque baixo, pedidos e clientes.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Visão geral do ERP"
+      }
+    ]
+  },
+  {
+    "name": "Green Signal",
+    "description": "Monitor de disponibilidade e latência de sites e APIs. Um worker em processo separado verifica cada endereço, valida a resposta JSON, abre um incidente após duas falhas seguidas e avisa por e-mail ou Telegram quando o monitor cai e quando volta.",
+    "links": [
+      {
+        "href": "/projeto/green-signal/",
+        "label": "Estudo de caso"
+      },
+      {
+        "href": "https://github.com/vinexfg/GreenSigna",
+        "label": "↗ ver repo"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Django",
+      "SQLite",
+      "Worker",
+      "E-mail",
+      "Telegram"
+    ],
+    "images": [
+      {
+        "src": "/assets/projetos/green-signal/green-signal-painel.webp",
+        "alt": "Painel do Green Signal com disponibilidade das últimas checagens, latência, incidentes abertos e monitores.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Painel de monitoramento"
+      }
+    ]
+  },
+  {
     "name": "Oficina Aurora",
     "description": "ERP web para a Oficina Aurora, oficina mecânica fictícia. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
     "links": [

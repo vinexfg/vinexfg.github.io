@@ -10,6 +10,8 @@ const PAGINAS = [
   { caminho: '/', changefreq: 'monthly', priority: '1.0' },
   { caminho: '/curriculo/', changefreq: 'monthly', priority: '0.8' },
   { caminho: '/projeto/backup-restore-checker/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/nexus-core-erp/', changefreq: 'yearly', priority: '0.7' },
+  { caminho: '/projeto/green-signal/', changefreq: 'yearly', priority: '0.7' },
   { caminho: '/projeto/cantinago/', changefreq: 'yearly', priority: '0.7' },
   { caminho: '/projeto/dentefacil/', changefreq: 'yearly', priority: '0.7' },
   { caminho: '/projeto/biblioteca-floca/', changefreq: 'yearly', priority: '0.7' },

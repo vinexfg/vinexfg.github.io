@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NexusCoreERP — estudo de caso · Vinicius Almeida</title>
+<meta name="description" content="ERP web em TypeScript para catálogo, estoque, clientes, pedidos e faturamento: baixa de saldos e movimentações na mesma transação, fatura idempotente e logs com X-Request-Id."/>
+<link rel="canonical" href="https://vinexfg.github.io/projeto/nexus-core-erp/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Vinicius Almeida"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:url" content="https://vinexfg.github.io/projeto/nexus-core-erp/"/>
+<meta property="og:title" content="NexusCoreERP — estudo de caso · Vinicius Almeida"/>
+<meta property="og:description" content="ERP web em TypeScript para catálogo, estoque, clientes, pedidos e faturamento: baixa de saldos e movimentações na mesma transação, fatura idempotente e logs com X-Request-Id."/>
+<meta property="og:image" content="https://vinexfg.github.io/assets/projetos/nexus-core-erp/nexus-core-erp-painel.webp"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="1440"/>
+<meta property="og:image:height" content="900"/>
+<meta property="og:image:alt" content="Painel do NexusCoreERP com faturamento total, produtos, estoque baixo, pedidos e clientes."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="NexusCoreERP — estudo de caso · Vinicius Almeida"/>
+<meta name="twitter:description" content="ERP web em TypeScript para catálogo, estoque, clientes, pedidos e faturamento: baixa de saldos e movimentações na mesma transação, fatura idempotente e logs com X-Request-Id."/>
+<meta name="twitter:image" content="https://vinexfg.github.io/assets/projetos/nexus-core-erp/nexus-core-erp-painel.webp"/>
+<meta name="theme-color" content="#F2F5FA" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316459F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23A9C9FF'/%3E%3C/svg%3E"/>
+<link rel="preload" href="/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/paginas.css"/>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-inner">
+    <a class="logo" href="/">vinexfg</a>
+    <a class="voltar" href="/#projects">← voltar para os projetos</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <p class="etiqueta">Estudo de caso</p>
+  <h1>NexusCoreERP: <em>estoque e faturamento</em> na mesma transação</h1>
+  <p class="lead">Um ERP web para gerenciar catálogo, estoque, clientes, pedidos e faturamento em reais. A regra central é simples de dizer e difícil de garantir: um pedido só existe se todos os saldos forem baixados e todas as movimentações forem registradas.</p>
+
+  <div class="chips">
+    <span class="chip">TypeScript</span>
+    <span class="chip">Node.js</span>
+    <span class="chip">React</span>
+    <span class="chip">SQLite</span>
+    <span class="chip">SSE</span>
+    <span class="chip">Prometheus</span>
+  </div>
+
+  <h2>O problema</h2>
+  <p>Em um ERP, dois erros aparecem rápido: o estoque que não bate com a realidade e a fatura emitida duas vezes para o mesmo pedido. Os dois nascem do mesmo descuido — gravar parte da operação e deixar o resto para depois. Se a baixa do saldo acontece e a movimentação não é gravada, ninguém consegue explicar o saldo depois. Se a fatura é emitida de novo por um clique repetido, o cliente recebe duas cobranças.</p>
+
+  <h2>Como funciona</h2>
+  <ul class="passos">
+    <li class="passo">
+      <span class="passo-num">1</span>
+      <div>
+        <h3>Pedido com vários itens</h3>
+        <p>Ao criar um pedido, o sistema confere o saldo de cada item, guarda o preço do momento, baixa os saldos e registra as movimentações. Tudo isso acontece na mesma transação: se um item não tem saldo, nada é gravado e a mensagem diz qual SKU falhou, quanto foi pedido e quanto havia.</p>
+      </div>
+    </li>
+    <li class="passo">
+      <span class="passo-num">2</span>
+      <div>
+        <h3>Fatura emitida uma vez só</h3>
+        <p>A emissão da fatura é idempotente. Pedir a fatura de um pedido que já tem uma devolve a mesma fatura, sem criar outra. Uma restrição de unicidade no banco garante uma fatura por pedido.</p>
+      </div>
+    </li>
+    <li class="passo">
+      <span class="passo-num">3</span>
+      <div>
+        <h3>Estoque ao vivo</h3>
+        <p>O painel acompanha os saldos por SSE: ao conectar, recebe o catálogo completo; depois, cada evento traz somente os itens que mudaram. O servidor aceita até 16 conexões simultâneas.</p>
+      </div>
+    </li>
+  </ul>
+
+  <figure>
+    <img src="/assets/projetos/nexus-core-erp/nexus-core-erp-painel.webp" alt="Painel do NexusCoreERP com faturamento total, produtos, estoque baixo, pedidos e clientes." width="1440" height="900" loading="lazy" decoding="async"/>
+    <figcaption>Visão geral do ERP (dados fictícios de demonstração)</figcaption>
+  </figure>
+
+  <h2>Decisões técnicas</h2>
+  <ul class="lista">
+    <li><strong>Camadas separadas:</strong> o código é dividido em domínio, aplicação, infraestrutura e HTTP, em TypeScript estrito. O domínio tem as raízes de agregado de produto, cliente, pedido e fatura, além de objetos de valor como SKU e dinheiro.</li>
+    <li><strong>Dinheiro em centavos:</strong> todos os valores monetários são inteiros em centavos, para não depender de arredondamento de ponto flutuante.</li>
+    <li><strong>Consistência transacional:</strong> pedido, linhas, saldos, movimentações e eventos são gravados na mesma transação. A API devolve erros com código, mensagem em português e o mesmo <code>requestId</code> que aparece no cabeçalho <code>X-Request-Id</code> e nos logs JSON.</li>
+    <li><strong>Saúde e métricas:</strong> <code>GET /health</code> testa o acesso ao banco e responde 200 ou 503; <code>GET /metrics</code> expõe um histograma Prometheus de duração e contagem por método, rota e código HTTP.</li>
+    <li><strong>Perfis de acesso:</strong> quem só consulta, quem cria pedidos e quem administra têm permissões diferentes. A instância local usa autenticação HTTP Basic em loopback.</li>
+    <li><strong>Fixtures para o Backup Restore Checker:</strong> o gerador de cenários produz dumps PostgreSQL com dados fictícios, um normal e um divergente, usados para testar a restauração.</li>
+  </ul>
+
+  <h2>Resultado</h2>
+  <p>O sistema inclui um script de dados de demonstração com seis clientes, dez produtos, sete pedidos e faturas, além de produtos com saldo baixo e um item esgotado. O painel usa esses dados para mostrar estoque, pedidos e faturamento, e o teste de restauração PostgreSQL foi validado sobre as fixtures geradas.</p>
+
+  <p class="aviso"><strong>Ecossistema:</strong> o NexusCoreERP expõe <code>/health</code> e é monitorado pelo <a href="/projeto/green-signal/">Green Signal</a>. As fixtures dele alimentam os testes do <a href="/projeto/backup-restore-checker/">Backup Restore Checker</a>.</p>
+
+  <div class="botoes">
+    <a class="botao botao-principal" href="https://github.com/vinexfg/NexusCoreERP" target="_blank" rel="noopener">Ver no GitHub</a>
+    <a class="botao botao-contorno" href="/#projects">Ver outros projetos</a>
+  </div>
+</main>
+
+<footer class="rodape">
+  © 2026 · vinexfg · <a href="/">vinexfg.github.io</a>
+</footer>
+</body>
+</html>

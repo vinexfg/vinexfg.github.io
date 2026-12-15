@@ -1,33 +1,5 @@
 export const projects = [
   {
-    "name": "Backup Restore Checker",
-    "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
-    "links": [
-      {
-        "href": "/projeto/backup-restore-checker/",
-        "label": "Estudo de caso"
-      }
-    ],
-    "tags": [
-      "PostgreSQL",
-      "Node.js",
-      "PowerShell",
-      "React",
-      "TypeScript",
-      "GitHub Actions"
-    ],
-    "featured": true,
-    "images": [
-      {
-        "src": "/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp",
-        "alt": "Painel de testes de restauração: cartão de novo teste, taxa de aprovação e duração média por etapa.",
-        "width": 1440,
-        "height": 900,
-        "caption": "Painel de restauração"
-      }
-    ]
-  },
-  {
     "name": "NexusCoreERP",
     "description": "ERP web em TypeScript estrito para catálogo, estoque, clientes, pedidos e faturamento em reais. O pedido baixa os saldos e registra as movimentações na mesma transação, e a emissão da fatura pode ser repetida sem duplicar.",
     "links": [
@@ -48,6 +20,7 @@ export const projects = [
       "SSE",
       "Prometheus"
     ],
+    "featured": true,
     "images": [
       {
         "src": "/assets/projetos/nexus-core-erp/nexus-core-erp-painel.webp",
@@ -55,6 +28,33 @@ export const projects = [
         "width": 1440,
         "height": 900,
         "caption": "Visão geral do ERP"
+      }
+    ]
+  },
+  {
+    "name": "Backup Restore Checker",
+    "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
+    "links": [
+      {
+        "href": "/projeto/backup-restore-checker/",
+        "label": "Estudo de caso"
+      }
+    ],
+    "tags": [
+      "PostgreSQL",
+      "Node.js",
+      "PowerShell",
+      "React",
+      "TypeScript",
+      "GitHub Actions"
+    ],
+    "images": [
+      {
+        "src": "/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp",
+        "alt": "Painel do Backup Restore Checker com a última execução, taxa de sucesso, execuções por dia e execuções recentes.",
+        "width": 1440,
+        "height": 900,
+        "caption": "Painel de restauração"
       }
     ]
   },

@@ -16,7 +16,7 @@
 <meta property="og:image:type" content="image/webp"/>
 <meta property="og:image:width" content="1440"/>
 <meta property="og:image:height" content="900"/>
-<meta property="og:image:alt" content="Painel de testes de restauração: cartão de novo teste, taxa de aprovação e duração média por etapa."/>
+<meta property="og:image:alt" content="Painel do Backup Restore Checker com a última execução, taxa de sucesso, execuções por dia e execuções recentes."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Backup Restore Checker — estudo de caso · Vinicius Almeida"/>
 <meta name="twitter:description" content="Como o Backup Restore Checker restaura backups do PostgreSQL em um ambiente isolado e verifica registros ausentes, mostrando a duração de cada etapa."/>
@@ -85,11 +85,11 @@
   </figure>
 
   <h2>O painel</h2>
-  <p>O painel existe para responder à pergunta que um teste automatizado costuma esconder: <strong>o que aconteceu, em que ordem e quanto tempo levou</strong>. Ele mostra o cartão de novo teste, a taxa de aprovação e a duração média de cada etapa — números que ajudam a perceber quando a restauração está ficando mais lenta com o tempo.</p>
+  <p>O painel existe para responder à pergunta que um teste automatizado costuma esconder: <strong>o que aconteceu, em que ordem e quanto tempo levou</strong>. Ele mostra a última execução, a taxa de sucesso, as execuções por dia, as execuções recentes e o tempo de cada etapa — preparo, backup, restauração, conferência, limpeza e total. São números que ajudam a perceber quando a restauração está ficando mais lenta com o tempo.</p>
 
   <figure>
-    <img src="/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp" alt="Painel de testes de restauração: cartão de novo teste, taxa de aprovação e duração média por etapa." width="1440" height="900" loading="lazy" decoding="async"/>
-    <figcaption>Painel de restauração (dados fictícios de demonstração)</figcaption>
+    <img src="/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp" alt="Painel do Backup Restore Checker com a última execução, taxa de sucesso, execuções por dia e execuções recentes." width="1440" height="900" loading="lazy" decoding="async"/>
+    <figcaption>Visão geral do Backup Restore Checker (dados fictícios de demonstração)</figcaption>
   </figure>
 
   <h2>Decisões técnicas</h2>

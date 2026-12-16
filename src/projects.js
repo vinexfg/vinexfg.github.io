@@ -52,10 +52,11 @@ export const projects = [
     "images": [
       {
         "src": "/assets/projetos/backup-restore-checker/backup-restore-checker-painel.webp",
-        "alt": "Painel do Backup Restore Checker com a última execução, taxa de sucesso, execuções por dia e execuções recentes.",
+        "alt": "Backup Restore Checker: código de acesso em vidro líquido e painel com a última execução, taxa de sucesso, execuções por dia e execuções recentes.",
         "width": 1440,
         "height": 900,
-        "caption": "Painel de restauração"
+        "caption": "Acesso e painel",
+        "video": "/assets/projetos/backup-restore-checker/backup-restore-checker-abertura.mp4"
       }
     ]
   },
@@ -83,10 +84,11 @@ export const projects = [
     "images": [
       {
         "src": "/assets/projetos/green-signal/green-signal-painel.webp",
-        "alt": "Painel do Green Signal com disponibilidade das últimas checagens, latência, incidentes abertos e monitores.",
+        "alt": "Green Signal: código de acesso por PIN e painel com disponibilidade das últimas checagens, latência, incidentes abertos e monitores.",
         "width": 1440,
         "height": 900,
-        "caption": "Painel de monitoramento"
+        "caption": "Acesso e painel",
+        "video": "/assets/projetos/green-signal/green-signal-abertura.mp4"
       }
     ]
   },

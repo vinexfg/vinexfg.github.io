@@ -1,0 +1,60 @@
+/* Animações das páginas de estudo de caso (Green Signal e Backup Restore Checker). */
+
+@media (prefers-reduced-motion: no-preference){
+  .logo::before{animation:logo-pulso 3.2s ease-in-out infinite}
+  @keyframes logo-pulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
+
+  html.anim main > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1);
+    transition-delay:var(--anim-delay,0ms);
+  }
+  html.anim main > *.is-visible{opacity:1;transform:none}
+
+  html.anim h2::before{transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,.61,.36,1) .15s}
+  html.anim h2.is-visible::before{transform:scaleX(1)}
+
+  html.anim .etiqueta::before{transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,.61,.36,1) .1s}
+  html.anim .etiqueta.is-visible::before{transform:scaleX(1)}
+
+  /* Filhos em cascata */
+  html.anim .passos:not(.is-visible) .passo,
+  html.anim .lista:not(.is-visible) li,
+  html.anim .chips:not(.is-visible) .chip{opacity:0}
+  html.anim .passos.is-visible .passo,
+  html.anim .lista.is-visible li,
+  html.anim .chips.is-visible .chip{
+    animation:anim-sobe .55s cubic-bezier(.22,.61,.36,1) backwards;
+    animation-delay:calc(var(--i,0) * 70ms);
+  }
+  @keyframes anim-sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Hover dos cards, chips e imagens */
+  .passo{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .passo:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+  figure img{transition:transform .35s ease,box-shadow .35s ease}
+  figure:hover img{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .chip{transition:transform .2s ease,background .2s ease}
+  .chip:hover{transform:translateY(-2px)}
+
+  /* Green Signal: ponto verde pulsando */
+  .tema-green .etiqueta::after{
+    content:"";width:.5rem;height:.5rem;border-radius:50%;
+    background:#16A34A;box-shadow:0 0 0 0 rgba(22,163,74,.45);
+    animation:pulso-verde 2.2s ease-out infinite;
+  }
+  @keyframes pulso-verde{
+    0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}
+    70%{box-shadow:0 0 0 .45rem rgba(22,163,74,0)}
+    100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+  }
+
+  /* Backup Restore Checker: números das etapas com pop e imagem com leve zoom */
+  html.anim .tema-backup .passos.is-visible .passo-num{
+    animation:anim-pop .5s cubic-bezier(.34,1.56,.64,1) backwards;
+    animation-delay:calc(.15s + var(--i,0) * 90ms);
+  }
+  @keyframes anim-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  html.anim .tema-backup figure.is-visible img{animation:anim-zoom .7s cubic-bezier(.22,.61,.36,1) backwards}
+  @keyframes anim-zoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+}

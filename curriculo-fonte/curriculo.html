@@ -19,10 +19,10 @@
   html, body { margin: 0; padding: 0; }
   body {
     width: 210mm;
-    padding: 4.5mm 17mm 4mm;
+    padding: 4mm 17mm 3.5mm;
     font-family: 'DejaVuCV', "DejaVu Sans", Verdana, Arial, sans-serif;
-    font-size: 9.4pt;
-    line-height: 1.31;
+    font-size: 9.25pt;
+    line-height: 1.29;
     color: #203044;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -34,7 +34,7 @@
   .contact b { font-weight: 400; color: #203044; }
   .contact .sep { color: #7c8894; padding: 0 4px; }
   h2 {
-    margin: 6px 0 3px;
+    margin: 5px 0 2px;
     font-size: 10.2pt;
     font-weight: 700;
     letter-spacing: .05em;
@@ -90,7 +90,7 @@
   <div class="item">
     <p class="line"><span class="t">Freelance <span>- Desenvolvedor de software sob demanda</span></span><span class="meta">2023 - atual | remoto</span></p>
     <ul>
-      <li>Desenvolvo sites, sistemas e automações para pequenos negócios, do escopo à entrega.</li>
+      <li>Desenvolvo sites, sistemas e automações para pequenos negócios, do escopo à entrega, em 3 anos de projetos.</li>
     </ul>
   </div>
 
@@ -98,7 +98,7 @@
     <p class="line"><span class="t">LacPoint <span>- Estagiário em Desenvolvimento Full Stack</span></span><span class="meta">2025 | 6 meses</span></p>
     <ul>
       <li>Desenvolvi as telas em React do sistema, consumindo a API em Node.js/Express com os registros visíveis e editáveis.</li>
-      <li>Implementei o cadastro, a consulta, a edição e a exclusão dos registros, ligando cada tela ao PostgreSQL.</li>
+      <li>Implementei as 4 operações de cadastro, consulta, edição e exclusão, ligando cada tela ao PostgreSQL.</li>
       <li>Criei gráficos a partir de consultas ao PostgreSQL para acompanhar os números do sistema.</li>
     </ul>
   </div>
@@ -112,8 +112,8 @@
     <p class="stack">TypeScript, Node.js, React, PostgreSQL, SSE e Prometheus</p>
     <ul>
       <li>Desenvolvi um ERP web que reúne 5 módulos: catálogo, estoque, clientes, pedidos e faturamento, em um só painel.</li>
-      <li>Eliminei o risco de estoque divergente e de fatura duplicada ao baixar os saldos, registrar as movimentações e emitir a fatura na mesma transação do pedido.</li>
-      <li>Cobri o ERP com 22 testes automatizados e reduzi o tempo de diagnóstico de falhas com /metrics e logs JSON.</li>
+      <li>Eliminei estoque divergente e fatura duplicada: saldos, movimentações e 1 fatura por pedido são gravados na mesma transação.</li>
+      <li>Cobri o ERP com 22 testes automatizados, aceito até 16 conexões SSE simultâneas e reduzi o diagnóstico de falhas com /metrics e logs JSON.</li>
     </ul>
   </div>
 
@@ -121,9 +121,9 @@
     <p class="line"><span class="t">Backup Restore Checker</span><a class="link" href="https://github.com/vinexfg/Backup-Restore-Checker">github.com/vinexfg/Backup-Restore-Checker</a></p>
     <p class="stack">PostgreSQL, Node.js, PowerShell, React, TypeScript e GitHub Actions</p>
     <ul>
-      <li>Restaurei backups em um PostgreSQL isolado e detectei registros ausentes após a restauração.</li>
-      <li>Criei um painel para acompanhar a execução e a duração de cada etapa.</li>
-      <li>Validei o fluxo no GitHub Actions, com execução aprovada.</li>
+      <li>Restaurei backups em um PostgreSQL isolado em 3 etapas (backup, restauração e verificação) e detectei registros ausentes.</li>
+      <li>Criei um painel com a duração das 5 etapas (preparo, backup, restauração, verificação e limpeza) e o tempo total.</li>
+      <li>Validei o fluxo no GitHub Actions, com execução aprovada, e cobri o painel com 27 testes automatizados.</li>
     </ul>
   </div>
 
@@ -131,9 +131,9 @@
     <p class="line"><span class="t">Green Signal</span><a class="link" href="https://github.com/vinexfg/GreenSigna">github.com/vinexfg/GreenSigna</a></p>
     <p class="stack">Python, Django, PostgreSQL, worker e avisos por e-mail e Telegram</p>
     <ul>
-      <li>Desenvolvi um monitor de disponibilidade e latência para sites e APIs, com worker em processo separado.</li>
+      <li>Desenvolvi um monitor de disponibilidade e latência para sites e APIs, com worker separado e gráfico de 3 períodos (1h, 24h e 7 dias).</li>
       <li>Abri incidentes após 2 falhas seguidas e encerrei na 1ª resposta válida, com duração registrada.</li>
-      <li>Enviei avisos por e-mail e Telegram e criei gráfico de latência e exportação em CSV.</li>
+      <li>Enviei avisos por 2 canais (e-mail e Telegram), com busca por nome ou URL, exportação em CSV e 31 testes automatizados.</li>
     </ul>
   </div>
 

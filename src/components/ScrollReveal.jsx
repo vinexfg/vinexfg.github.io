@@ -8,7 +8,13 @@ export function ScrollReveal() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const alvos = Array.from(document.querySelectorAll(SELETOR)).filter(
-      (elemento) => elemento.tagName !== 'CANVAS' && !elemento.hasAttribute('data-no-reveal')
+      (elemento) =>
+        elemento.tagName !== 'CANVAS' &&
+        elemento.tagName !== 'DIALOG' &&
+        !elemento.hidden &&
+        !elemento.classList.contains('sr-only') &&
+        !elemento.hasAttribute('data-no-reveal') &&
+        getComputedStyle(elemento).display !== 'contents'
     );
     if (!alvos.length) return;
 

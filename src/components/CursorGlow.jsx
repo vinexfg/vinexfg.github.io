@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 
 const TRAIL_LIMIT = 24; // pontos guardados
 const TRAIL_AGE = 240; // ms até o rastro sumir
-const HEAD_GLOW = 26; // raio do brilho da ponta
 
 export function CursorGlow() {
   const canvasRef = useRef(null);
@@ -50,11 +49,10 @@ export function CursorGlow() {
     let pintado = false;
     let modalAberto = false;
 
-    // Cores vindas do tema (styles.css): tinta do rastro, ponto e faísca central.
+    // Cores vindas do tema (styles.css): tinta do rastro e ponto.
     let temaEscuro = null;
     let tinta = '29,91,214';
     let pontoCor = '#16459F';
-    let faisca = '255,255,255';
 
     function lerTema() {
       const escuro = document.documentElement.dataset.theme === 'dark';
@@ -63,7 +61,6 @@ export function CursorGlow() {
       const cs = getComputedStyle(document.documentElement);
       tinta = (cs.getPropertyValue('--cursor-ink') || tinta).trim() || tinta;
       pontoCor = (cs.getPropertyValue('--cursor-dot') || pontoCor).trim() || pontoCor;
-      faisca = (cs.getPropertyValue('--cursor-spark') || faisca).trim() || faisca;
     }
 
     function dimensionar() {
@@ -145,29 +142,9 @@ export function CursorGlow() {
     }
 
     function desenharPonta(x, y) {
-      const brilho = ctx.createRadialGradient(x, y, 0, x, y, HEAD_GLOW);
-      if (temaEscuro) {
-        brilho.addColorStop(0, `rgba(${faisca}, .9)`);
-        brilho.addColorStop(0.3, `rgba(${tinta}, .55)`);
-        brilho.addColorStop(1, `rgba(${tinta}, 0)`);
-      } else {
-        brilho.addColorStop(0, `rgba(${tinta}, .28)`);
-        brilho.addColorStop(0.35, `rgba(${tinta}, .16)`);
-        brilho.addColorStop(1, `rgba(${tinta}, 0)`);
-      }
-      ctx.fillStyle = brilho;
-      ctx.beginPath();
-      ctx.arc(x, y, HEAD_GLOW, 0, Math.PI * 2);
-      ctx.fill();
-
       ctx.fillStyle = pontoCor;
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = `rgba(${faisca}, .9)`;
-      ctx.beginPath();
-      ctx.arc(x - 0.8, y - 1, 1.4, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -207,7 +184,7 @@ export function CursorGlow() {
         const b = rastro[i];
         if (temaEscuro) {
           reta(a, b, `rgba(${tinta}, ${0.05 + forca * 0.14})`, 2 + forca * 15);
-          reta(a, b, `rgba(${faisca}, ${0.06 + forca * 0.3})`, 0.6 + forca * 2.6);
+          reta(a, b, `rgba(${tinta}, ${0.08 + forca * 0.34})`, 0.6 + forca * 2.6);
         } else {
           reta(a, b, `rgba(${tinta}, ${0.04 + forca * 0.1})`, 2 + forca * 11);
           reta(a, b, `rgba(${tinta}, ${0.12 + forca * 0.45})`, 0.5 + forca * 2.2);

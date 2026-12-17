@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { sections } from '../navigation';
+import { liquidSwitch } from '../themeTransition';
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,9 +94,16 @@ export function Navigation() {
         </ul>
         <div className="nav-actions">
           <button className="menu-btn" ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="navLinks" onClick={() => setMenuOpen(open => !open)}>Menu</button>
-          <button className="theme-btn" type="button" aria-label="Modo escuro" aria-pressed={dark} onClick={() => {
+          <button className="theme-btn" type="button" aria-label="Modo escuro" aria-pressed={dark} onClick={event => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const next = !dark;
             escolhaManual.current = true;
-            setDark(current => !current);
+            liquidSwitch(x, y, () => {
+              document.documentElement.dataset.theme = next ? 'dark' : '';
+              flushSync(() => setDark(next));
+            });
           }}>
             {/* A chave troca o elemento no React, então a animação do ícone
                 recomeça a cada troca de tema. */}

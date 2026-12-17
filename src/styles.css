@@ -132,6 +132,19 @@ a:focus-visible,button:focus-visible{
   outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;
 }
 
+/* Troca de tema líquida (ver themeTransition.js) */
+::view-transition-old(root),
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+html.liquid-switching *,
+html.liquid-switching *::before,
+html.liquid-switching *::after{transition:none!important}
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after{
+  transition:background-color .5s ease,color .5s ease,border-color .5s ease,fill .5s ease!important;
+}
+
 /* ============================ NAV ============================ */
 nav{
   position:sticky;top:0;z-index:100;

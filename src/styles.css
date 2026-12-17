@@ -139,6 +139,18 @@ a:focus-visible,button:focus-visible{
 html.liquid-switching *,
 html.liquid-switching *::before,
 html.liquid-switching *::after{transition:none!important}
+/* Durante a revelação a página vira imagem congelada e o canvas do cursor
+   fica atrás dela. Este cursor em imagem mantém o ponto azul visível e
+   seguindo o mouse até a transição acabar. */
+html.has-glow-cursor.liquid-switching,
+html.has-glow-cursor.liquid-switching *,
+html.has-glow-cursor.liquid-switching ::view-transition,
+html.has-glow-cursor.liquid-switching ::view-transition-group(*),
+html.has-glow-cursor.liquid-switching ::view-transition-image-pair(*),
+html.has-glow-cursor.liquid-switching ::view-transition-old(*),
+html.has-glow-cursor.liquid-switching ::view-transition-new(*){
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%235B9BFF'/%3E%3Ccircle cx='15.2' cy='15' r='1.4' fill='%23eaf2ff'/%3E%3C/svg%3E") 16 16, auto!important;
+}
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after{

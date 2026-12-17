@@ -224,10 +224,6 @@ export const projects = [
       {
         "href": "/projeto/airsoft-ops/",
         "label": "Estudo de caso"
-      },
-      {
-        "href": "https://vinexfg.github.io/machineAirsoft/",
-        "label": "↗ ver demo"
       }
     ],
     "tags": [

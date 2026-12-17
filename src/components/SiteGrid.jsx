@@ -51,7 +51,6 @@ export function SiteGrid() {
 
     const alvo = { x: 0, y: 0 };
     const suave = { x: 0, y: 0 };
-    const ponteiro = { x: 0, y: 0, ativo: false };
 
     function lerTema() {
       const estilo = getComputedStyle(raiz);
@@ -69,23 +68,9 @@ export function SiteGrid() {
       desenhar();
     }
 
-    // Luz suave em volta do cursor. Sem linha, só um clarão que acompanha.
-    function luzDoCursor() {
-      if (!ponteiro.ativo) return;
-      const luz = ctx.createRadialGradient(ponteiro.x, ponteiro.y, 0, ponteiro.x, ponteiro.y, 220);
-      luz.addColorStop(0, `rgba(${tinta}, ${forca * 0.5})`);
-      luz.addColorStop(0.5, `rgba(${tinta}, ${forca * 0.16})`);
-      luz.addColorStop(1, `rgba(${tinta}, 0)`);
-      ctx.fillStyle = luz;
-      ctx.beginPath();
-      ctx.arc(ponteiro.x, ponteiro.y, 220, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
     function desenhar() {
       if (!largura || !altura) return;
       ctx.clearRect(0, 0, largura, altura);
-      luzDoCursor();
 
       const base = Math.min(1, forca * 3.2);
       ctx.fillStyle = `rgb(${tinta})`;
@@ -160,17 +145,9 @@ export function SiteGrid() {
 
     function mirar(evento) {
       if (evento.pointerType === 'touch') return;
-      ponteiro.x = evento.clientX;
-      ponteiro.y = evento.clientY;
-      ponteiro.ativo = true;
       alvo.x = (evento.clientX / Math.max(largura, 1) - 0.5) * -2;
       alvo.y = (evento.clientY / Math.max(altura, 1) - 0.5) * -2;
       iniciar();
-    }
-
-    function sair(evento) {
-      if (evento && evento.relatedTarget) return;
-      ponteiro.ativo = false;
     }
 
     lerTema();
@@ -199,11 +176,6 @@ export function SiteGrid() {
       document.addEventListener(ev, mirar, { capture: true, passive: true });
       window.addEventListener(ev, mirar, { passive: true });
     }
-    document.addEventListener('pointerleave', sair, { capture: true });
-    document.addEventListener('pointerout', sair, { capture: true });
-    document.addEventListener('mouseleave', sair, { capture: true });
-    document.addEventListener('mouseout', sair, { capture: true });
-    window.addEventListener('blur', sair);
 
     return () => {
       if (rodando) cancelAnimationFrame(raf);
@@ -212,11 +184,6 @@ export function SiteGrid() {
         document.removeEventListener(ev, mirar, { capture: true });
         window.removeEventListener(ev, mirar);
       }
-      document.removeEventListener('pointerleave', sair, { capture: true });
-      document.removeEventListener('pointerout', sair, { capture: true });
-      document.removeEventListener('mouseleave', sair, { capture: true });
-      document.removeEventListener('mouseout', sair, { capture: true });
-      window.removeEventListener('blur', sair);
       tema.disconnect();
     };
   }, []);

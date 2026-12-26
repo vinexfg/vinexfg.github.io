@@ -14,6 +14,7 @@ src/                    código React
   components/           um arquivo por seção e por efeito
   styles.css            todo o visual
   projects.js           dados dos projetos
+  smallProjects.js      dados da seção "Pequenos projetos"
   navigation.js         itens do menu
 public/                 copiado como está para o site
   assets/

@@ -10,6 +10,11 @@ export const sections = [
     "mobile": true
   },
   {
+    "href": "#small-projects",
+    "label": "Pequenos",
+    "mobile": true
+  },
+  {
     "href": "#experience",
     "label": "Experiência",
     "mobile": true

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // Luz suave que segue o ponteiro dentro dos cards de projeto e de certificado.
 // Só roda onde existe mouse fino: no toque não há hover.
-const CARDS = '.project-card, .cert-card';
+const CARDS = '.project-card, .small-project-card, .cert-card';
 
 export function CardSpotlight() {
   useEffect(() => {

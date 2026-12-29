@@ -33,34 +33,6 @@ export const projects = [
     ]
   },
   {
-    "name": "Turiste pelo RN",
-    "description": "Projeto freela (sob demanda): portal de turismo do Rio Grande do Norte. Reúne notícias, agenda, destinos, gastronomia e experiências, com busca animada em todo o site, clima de cinco cidades, gostei e comentários moderados, painel de redação e API própria em PHP.",
-    "links": [
-      {
-        "href": "https://turistepelorn.com.br",
-        "label": "↗ ver site"
-      }
-    ],
-    "tags": [
-      "Freela",
-      "React",
-      "Vite",
-      "TypeScript",
-      "PHP",
-      "MySQL",
-      "PWA"
-    ],
-    "images": [
-      {
-        "src": "/assets/projetos/turiste-pelo-rn/turiste-pelo-rn-inicio.webp",
-        "alt": "Página inicial do Turiste pelo RN com o título O extraordinário mora aqui, cartão de clima de Pipa e foto aérea de uma praia.",
-        "width": 1440,
-        "height": 824,
-        "caption": "Página inicial"
-      }
-    ]
-  },
-  {
     "name": "Backup Restore Checker",
     "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
     "links": [
@@ -117,6 +89,34 @@ export const projects = [
         "height": 900,
         "caption": "Acesso e painel",
         "video": "/assets/projetos/green-signal/green-signal-abertura.mp4"
+      }
+    ]
+  },
+  {
+    "name": "Turiste pelo RN",
+    "description": "Projeto freela (sob demanda): portal de turismo do Rio Grande do Norte. Reúne notícias, agenda, destinos, gastronomia e experiências, com busca animada em todo o site, clima de cinco cidades, gostei e comentários moderados, painel de redação e API própria em PHP.",
+    "links": [
+      {
+        "href": "https://turistepelorn.com.br",
+        "label": "↗ ver site"
+      }
+    ],
+    "tags": [
+      "Freela",
+      "React",
+      "Vite",
+      "TypeScript",
+      "PHP",
+      "MySQL",
+      "PWA"
+    ],
+    "images": [
+      {
+        "src": "/assets/projetos/turiste-pelo-rn/turiste-pelo-rn-inicio.webp",
+        "alt": "Página inicial do Turiste pelo RN com o título O extraordinário mora aqui, cartão de clima de Pipa e foto aérea de uma praia.",
+        "width": 1440,
+        "height": 824,
+        "caption": "Página inicial"
       }
     ]
   },

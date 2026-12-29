@@ -34,7 +34,7 @@ export const projects = [
   },
   {
     "name": "Turiste pelo RN",
-    "description": "Portal de turismo do Rio Grande do Norte feito sob demanda para um cliente real. Reúne notícias, agenda, destinos, gastronomia e experiências, com busca animada em todo o site, clima de cinco cidades, gostei e comentários moderados, painel de redação e API própria em PHP.",
+    "description": "Projeto freela (sob demanda): portal de turismo do Rio Grande do Norte. Reúne notícias, agenda, destinos, gastronomia e experiências, com busca animada em todo o site, clima de cinco cidades, gostei e comentários moderados, painel de redação e API própria em PHP.",
     "links": [
       {
         "href": "https://turistepelorn.com.br",
@@ -42,6 +42,7 @@ export const projects = [
       }
     ],
     "tags": [
+      "Freela",
       "React",
       "Vite",
       "TypeScript",

@@ -115,8 +115,9 @@ export const projects = [
         "src": "/assets/projetos/turiste-pelo-rn/turiste-pelo-rn-inicio.webp",
         "alt": "Página inicial do Turiste pelo RN com o título O extraordinário mora aqui, cartão de clima de Pipa e foto aérea de uma praia.",
         "width": 1440,
-        "height": 824,
-        "caption": "Página inicial"
+        "height": 900,
+        "caption": "Página inicial",
+        "video": "/assets/projetos/turiste-pelo-rn/turiste-pelo-rn-abertura.mp4"
       }
     ]
   },

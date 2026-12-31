@@ -1,7 +1,8 @@
 export const projects = [
   {
     "name": "NexusCoreERP",
-    "description": "Reúne catálogo, estoque, clientes, pedidos e faturamento em um só painel. Cada pedido baixa o estoque e registra a movimentação no mesmo instante, sem saldo divergente. A fatura pode ser emitida de novo sem duplicar cobrança.",
+    "description": "Reúne catálogo, estoque, clientes, pedidos e faturamento em um só painel. Cada pedido baixa o estoque e registra a movimentação no mesmo instante, sem saldo divergente. A fatura pode ser emitida de novo sem duplicar cobrança. É parte de um ecossistema: o Green Signal acompanha sua saúde e suas métricas, e os cenários de banco que ele gera alimentam os testes de restauração do Backup Restore Checker.",
+    "result": "1 fatura por pedido · até 16 conexões ao vivo",
     "links": [
       {
         "href": "/projeto/nexus-core-erp/",
@@ -35,6 +36,7 @@ export const projects = [
   {
     "name": "Backup Restore Checker",
     "description": "Mostra se um backup realmente volta. Restaura a cópia em um ambiente separado, sem tocar no banco em uso, e aponta registros ausentes. O painel exibe cada etapa e seu tempo, para a equipe confiar na cópia antes de precisar dela.",
+    "result": "3 etapas cronometradas, sem tocar no banco real",
     "links": [
       {
         "href": "/projeto/backup-restore-checker/",
@@ -63,6 +65,7 @@ export const projects = [
   {
     "name": "Green Signal",
     "description": "Avisa quando um site ou API cai, antes que o cliente perceba. Exige duas falhas seguidas para abrir um incidente e evitar alarme falso. O alerta chega por e-mail ou Telegram quando o serviço cai e quando volta ao ar.",
+    "result": "Incidente só depois de 2 falhas seguidas",
     "links": [
       {
         "href": "/projeto/green-signal/",
@@ -95,6 +98,7 @@ export const projects = [
   {
     "name": "Turiste pelo RN",
     "description": "Portal de turismo do Rio Grande do Norte que reúne notícias, agenda, destinos, gastronomia e experiências. O visitante planeja a viagem, consulta o clima de cinco cidades e salva o que gostou. A redação publica e modera conteúdo pelo próprio painel.",
+    "result": "Clima de 5 cidades em um só portal",
     "links": [
       {
         "href": "https://turistepelorn.com.br",
@@ -183,6 +187,7 @@ export const projects = [
   {
     "name": "Biblioteca Floca",
     "description": "Controla os empréstimos de uma biblioteca em uma tela só: cadastro, busca, renovação e filtros por status. Exporta e importa listas e mantém cópias de segurança rotacionadas, para o acervo nunca se perder. Os fluxos principais são cobertos por testes automatizados.",
+    "result": "22 testes automatizados",
     "links": [
       {
         "href": "/projeto/biblioteca-floca/",

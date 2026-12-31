@@ -236,7 +236,9 @@ export function ReadingShelf() {
         })}
       </div>
 
-      <p className="reading-takeaway" key={active} aria-live="polite">
+      <p className="sr-only" aria-live="polite">Livro selecionado: {books[active].title}. {books[active].takeaway}</p>
+
+      <p className="reading-takeaway" key={active}>
         <span className="reading-takeaway-label">O que ficou</span>
         {books[active].takeaway}
       </p>

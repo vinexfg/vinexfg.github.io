@@ -25,7 +25,7 @@ export function Hero() {
         <ul className="hero-meta" aria-label="Resumo">
           <li>Freelance desde 2023</li>
           <li>Eng. de Software, Estácio</li>
-          <li>Brasil</li>
+          <li>Natal/RN</li>
         </ul>
       </div>
     </section>

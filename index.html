@@ -30,6 +30,14 @@
 
 <link rel="preload" href="/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin/>
+<script>
+  /* Aplica o tema salvo antes da primeira pintura para não piscar o tema claro. */
+  try {
+    var tema = localStorage.getItem('theme');
+    var escuro = tema ? tema === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (escuro) document.documentElement.dataset.theme = 'dark';
+  } catch (e) {}
+</script>
 <style>
   .skip-link{
     position:fixed;top:.75rem;left:.75rem;z-index:200;

@@ -13,6 +13,7 @@ export function Navigation() {
   });
   const escolhaManual = useRef(false);
   const menuButton = useRef(null);
+  const navRef = useRef(null);
   const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
@@ -77,8 +78,18 @@ export function Navigation() {
     menuButton.current.focus();
   }
 
+  // O menu do celular fecha ao tocar fora dele.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function aoTocarFora(event) {
+      if (navRef.current && !navRef.current.contains(event.target)) setMenuOpen(false);
+    }
+    document.addEventListener('pointerdown', aoTocarFora);
+    return () => document.removeEventListener('pointerdown', aoTocarFora);
+  }, [menuOpen]);
+
   return (
-    <nav aria-label="Navegação principal" onKeyDown={handleKey}>
+    <nav ref={navRef} aria-label="Navegação principal" onKeyDown={handleKey}>
       <div className="nav-inner">
         <a className="nav-logo" href="#hero"><span className="nav-mark" aria-hidden="true">VA</span>Vinicius Almeida</a>
         <ul className="nav-links" id="navLinks" data-open={menuOpen ? '' : undefined}>
@@ -94,7 +105,7 @@ export function Navigation() {
         </ul>
         <div className="nav-actions">
           <button className="menu-btn" ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="navLinks" onClick={() => setMenuOpen(open => !open)}>Menu</button>
-          <button className="theme-btn" type="button" aria-label="Modo escuro" aria-pressed={dark} onClick={event => {
+          <button className="theme-btn" type="button" aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'} onClick={event => {
             const rect = event.currentTarget.getBoundingClientRect();
             const x = rect.left + rect.width / 2;
             const y = rect.top + rect.height / 2;

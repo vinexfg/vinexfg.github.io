@@ -40,9 +40,18 @@ export function Contact() {
           <p className="contact-address">{contactEmail}</p>
         </div>
         <form className="contact-form" onSubmit={openEmail}>
-          <input name="name" type="text" placeholder="Seu nome" aria-label="Seu nome" autoComplete="name" required />
-          <input name="email" type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autoComplete="email" required />
-          <textarea name="message" placeholder="Sua mensagem..." aria-label="Sua mensagem" required />
+          <div className="contact-field">
+            <label htmlFor="contact-name">Nome</label>
+            <input id="contact-name" name="name" type="text" autoComplete="name" required />
+          </div>
+          <div className="contact-field">
+            <label htmlFor="contact-email">E-mail</label>
+            <input id="contact-email" name="email" type="email" autoComplete="email" required />
+          </div>
+          <div className="contact-field">
+            <label htmlFor="contact-message">Mensagem</label>
+            <textarea id="contact-message" name="message" required />
+          </div>
           <button type="submit" className="btn btn-outline">Abrir no aplicativo de e-mail</button>
         </form>
       </div>

@@ -408,9 +408,24 @@ section:last-child{border-bottom:none}
 .project-image-link:hover img,.project-image-link:focus-visible img{transform:scale(1.03)}
 .project-video-frame{
   position:relative;overflow:hidden;border-radius:var(--radius);
-  border:1px solid var(--line);background:#000;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#0A0D14;box-shadow:var(--shadow);
   transition:transform .6s var(--ease),clip-path 1.05s var(--ease) .1s,border-color .2s ease,box-shadow .3s ease;
 }
+.video-toggle{
+  position:absolute;z-index:4;left:.7rem;bottom:.7rem;display:inline-flex;align-items:center;gap:.45rem;
+  min-height:44px;padding:.45rem .9rem;border:0;border-radius:999px;cursor:pointer;
+  background:#F5F7FF;color:#0C111C;font:500 .78rem/1 var(--body);letter-spacing:.01em;
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.75);
+  transition:transform .16s ease-out,background-color .2s ease,color .2s ease;
+}
+.video-toggle:hover{background:#fff}
+.video-toggle:active{transform:scale(.96)}
+.video-toggle[data-playing]{
+  background:rgba(12,17,28,.72);color:#F5F7FF;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.video-toggle[data-playing]:hover{background:rgba(12,17,28,.86)}
+.video-toggle-icon{display:grid;place-items:center;width:.75rem;height:.75rem;flex:none}
 .project-video{
   display:block;width:100%;height:auto;aspect-ratio:16/10;
   object-fit:cover;object-position:top center;background:#000;
@@ -867,9 +882,9 @@ footer{padding:2.5rem var(--gutter) 3rem;border-top:1px solid var(--line);color:
     border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);
   }
   .nav-links[data-open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
-  .nav-links li:not([data-mobile]){display:none}
   .nav-links a{display:flex;align-items:center;min-height:44px;padding:.5rem .65rem}
-  .nav-links li:last-child a{margin-left:0;padding-inline:.65rem}
+  .nav-links li:last-child{grid-column:1 / -1}
+  .nav-links li:last-child a{justify-content:center;margin-left:0;margin-top:.35rem;padding-inline:.65rem}
 }
 @media (max-width:760px){
   .hero-inner{
@@ -925,6 +940,31 @@ footer{padding:2.5rem var(--gutter) 3rem;border-top:1px solid var(--line);color:
   .btn:hover,.project-link:hover,.cert-card:hover,.reading-now-card:hover,.reading-arrow:hover{transform:none}
   .project-image-link:hover img{transform:none}
   .project-image-link:hover .project-image-zoom{opacity:0;transform:translateY(6px)}
+}
+
+/* ============================ TOQUE E PRESSÃO ============================ */
+.project-link,.theme-btn,.menu-btn,.certs-toggle,.nav-links a{transition-property:transform,background-color,border-color,color,filter,box-shadow;transition-duration:.16s,.2s,.2s,.2s,.2s,.2s;transition-timing-function:ease-out,ease,ease,ease,ease,ease}
+.project-link:active,.theme-btn:active,.menu-btn:active,.certs-toggle:active,.reading-arrow:active,.reading-now-card:active,.cert-card:not(.cert-card-static):active{transform:scale(.97)}
+.nav-links a:active{transform:scale(.98)}
+@media (hover:none){
+  /* No toque o :hover fica grudado depois do toque: volta ao estado normal. */
+  .project-link:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+  .proj-featured .project-link:hover,.small-project-card .project-link:hover{background:#F5F7FF;color:#0C111C;border-color:transparent}
+  .proj-featured .proj-links .project-link+.project-link:hover{background:transparent;color:var(--block-link)}
+  .btn-primary:hover{background:var(--cobalt);color:#fff}
+  #hero .btn-primary:hover,.contact-wrap .btn-primary:hover{background:#F5F7FF;color:#0C111C}
+  .btn-outline:hover{border-color:var(--line-strong);background:transparent;color:var(--ink)}
+  #hero .btn-outline:hover{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+  .contact-wrap .btn-outline:hover{background:transparent;border-color:var(--block-line);color:var(--block-fg)}
+  .nav-links a:not([aria-current]):hover{background-color:transparent;color:var(--muted)}
+  .nav-links li:last-child a:hover{filter:none;transform:none}
+  .reading-arrow:hover,.certs-toggle:hover{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .cert-card:hover{border-color:var(--line)}
+  .cert-card-formation:hover{border-color:var(--form-bg);background:var(--form-bg)}
+  .experience-item h3 a:hover{color:inherit;background-size:0% 1px}
+  .skill-case-link:hover{color:var(--cobalt)}
+  .footer-links a:hover{color:var(--muted);text-decoration:none}
+  .footer-top:hover{text-decoration:none}
 }
 
 /* ============================ ACESSIBILIDADE ============================ */

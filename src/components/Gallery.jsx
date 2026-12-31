@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const MOBILE_SIZE = '(max-width: 680px) calc(100vw - 4rem)';
 const SIZES_SINGLE = `${MOBILE_SIZE}, (max-width: 1200px) 42vw, 510px`;
@@ -27,9 +27,86 @@ function buildSrcSet(image) {
   return candidates.join(', ');
 }
 
+// Vídeo de abertura: o cartão mostra a captura do painel e só baixa o MP4
+// quando a pessoa pede para ver. Sem controles nativos por cima do cartão.
+function ProjectVideo({ image, sizes }) {
+  const [ativo, setAtivo] = useState(false);
+  const [tocando, setTocando] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (!ativo) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.play().catch(() => setTocando(false));
+  }, [ativo]);
+
+  function alternar() {
+    if (!ativo) {
+      setTocando(true);
+      setAtivo(true);
+      return;
+    }
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  }
+
+  return (
+    <div className="project-video-frame">
+      {ativo ? (
+        <video
+          ref={videoRef}
+          className="project-video"
+          src={image.video}
+          poster={image.src}
+          width={image.width}
+          height={image.height}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={image.alt}
+          onPlay={() => setTocando(true)}
+          onPause={() => setTocando(false)}
+        />
+      ) : (
+        <img
+          className="project-video"
+          src={image.src}
+          srcSet={buildSrcSet(image)}
+          sizes={sizes}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      <button
+        type="button"
+        className="video-toggle"
+        data-playing={tocando || undefined}
+        aria-label={tocando ? `Pausar: ${image.caption}` : `Ver em vídeo: ${image.caption}`}
+        onClick={alternar}
+      >
+        <span className="video-toggle-icon" aria-hidden="true">
+          {tocando ? (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+          ) : (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.3a.8.8 0 0 1 1.2-.7l7 4.7a.8.8 0 0 1 0 1.4l-7 4.7a.8.8 0 0 1-1.2-.7V1.3Z"/></svg>
+          )}
+        </span>
+        <span>{tocando ? 'Pausar' : 'Ver abertura'}</span>
+      </button>
+    </div>
+  );
+}
+
 export function Gallery({ images, onOpen, eager }) {
   const sizes = eager ? SIZES_FEATURED : images.length > 1 ? SIZES_PAIR : SIZES_SINGLE;
-  const reduceMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const leve = modoLeve();
 
   return (
@@ -37,22 +114,7 @@ export function Gallery({ images, onOpen, eager }) {
       {images.map((image, index) => (
         <figure className="project-figure" key={image.src}>
           {image.video ? (
-            <div className="project-video-frame">
-              <video
-                className="project-video"
-                src={image.video}
-                poster={image.src}
-                width={image.width}
-                height={image.height}
-                autoPlay={!reduceMotion && !leve}
-                preload={leve ? 'none' : 'metadata'}
-                muted
-                loop
-                playsInline
-                controls={reduceMotion || leve}
-                aria-label={image.alt}
-              />
-            </div>
+            <ProjectVideo image={image} sizes={sizes} />
           ) : (
           <a
             className="project-image-link"

@@ -9,20 +9,17 @@ import { Experience } from './components/Experience';
 import { About, Certificates, Skills } from './components/Content';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { CursorGlow } from './components/CursorGlow';
-import { SiteGrid } from './components/SiteGrid';
 import { ScrollReveal } from './components/ScrollReveal';
-import { CardSpotlight } from './components/CardSpotlight';
+import { PointerFX } from './components/PointerFX';
+import { CursorGlow } from './components/CursorGlow';
 import './styles.css';
-import './smallProjects.css';
 
 function App() {
   return (
     <>
-      <SiteGrid />
-      <CursorGlow />
       <ScrollReveal />
-      <CardSpotlight />
+      <PointerFX />
+      <CursorGlow />
       <Navigation />
       <main id="conteudo">
         <Hero />

@@ -34,8 +34,7 @@ const skillGroups = [
 export function Skills() {
   return (
     <section id="skills">
-      <p className="sec-label">Especialidades</p>
-      <h2 className="sec-title">Habilidades <em>técnicas</em></h2>
+      <h2 className="sec-title">Habilidades</h2>
       <div className="skills-grid">
         {skillGroups.map(({ title, description, tools, caseStudy }) => (
           <article className="skill-card" key={title}>
@@ -52,83 +51,81 @@ export function Skills() {
   );
 }
 
-
 export function Certificates() {
   const [maisCursos, setMaisCursos] = useState(false);
 
   return (
     <section id="certs">
-        <p className="sec-label">Formação</p>
-        <h2 className="sec-title">Formação e <em>certificados</em></h2>
-        <article className="cert-card cert-card-formation">
-          <span className="cert-icon" data-tone="estacio" aria-hidden="true">ES</span>
-          <div className="cert-body">
-            <h3 className="cert-name">Engenharia de Software</h3>
-            <p className="cert-issuer">Estácio · Graduação</p>
-            <span className="cert-badge">Em andamento</span>
-          </div>
-        </article>
-        <article className="cert-card cert-card-formation">
+      <h2 className="sec-title">Formação e certificados</h2>
+      <article className="cert-card cert-card-formation">
+        <span className="cert-icon" data-tone="estacio" aria-hidden="true">ES</span>
+        <div className="cert-body">
+          <h3 className="cert-name">Engenharia de Software</h3>
+          <p className="cert-issuer">Estácio · Graduação</p>
+          <span className="cert-badge">Em andamento</span>
+        </div>
+      </article>
+      <article className="cert-card cert-card-formation">
+        <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
+        <div className="cert-body">
+          <h3 className="cert-name">Técnico em Análise e Desenvolvimento de Sistemas</h3>
+          <p className="cert-issuer">SENAC · Curso técnico</p>
+          <span className="cert-badge">Em andamento</span>
+        </div>
+      </article>
+      <div className="certs-grid">
+        <a className="cert-card" href="/certificados/FULLSTACK.pdf" target="_blank" rel="noopener">
           <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
           <div className="cert-body">
-            <h3 className="cert-name">Técnico em Análise e Desenvolvimento de Sistemas</h3>
-            <p className="cert-issuer">SENAC · Curso técnico</p>
-            <span className="cert-badge">Em andamento</span>
+            <p className="cert-name">Desenvolvimento Full Stack</p>
+            <p className="cert-issuer">SENAC · 2026</p>
+            <span className="cert-badge">↗ ver certificado</span>
           </div>
-        </article>
-        <div className="certs-grid">
-          <a className="cert-card" href="/certificados/FULLSTACK.pdf" target="_blank" rel="noopener">
-            <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
-            <div className="cert-body">
-              <p className="cert-name">Desenvolvimento Full Stack</p>
-              <p className="cert-issuer">SENAC · 2026</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="/certificados/python-com-ia.pdf" target="_blank" rel="noopener">
-            <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
-            <div className="cert-body">
-              <p className="cert-name">Aperfeiçoamento em Python com IA</p>
-              <p className="cert-issuer">SENAC · Junho 2026</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="/certificados/power-bi-basico.pdf" target="_blank" rel="noopener">
-            <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
-            <div className="cert-body">
-              <p className="cert-name">Power BI Básico</p>
-              <p className="cert-issuer">SENAC</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <a className="cert-card" href="https://www.udemy.com/certificate/UC-5e2facf7-8439-4609-9896-5974b2b34c22/" target="_blank" rel="noopener">
-            <span className="cert-icon" data-tone="udemy" aria-hidden="true">UD</span>
-            <div className="cert-body">
-              <p className="cert-name">Banco de Dados SQL do Zero ao Avançado</p>
-              <p className="cert-issuer">Udemy · Março 2026</p>
-              <span className="cert-badge">↗ ver certificado</span>
-            </div>
-          </a>
-          <div className="cert-card cert-card-static">
-            <span className="cert-icon" data-tone="cursoemvideo" aria-hidden="true">CV</span>
-            <div className="cert-body">
-              <p className="cert-name">Git e GitHub</p>
-              <p className="cert-issuer">Curso em Vídeo · Março 2024</p>
-              <span className="cert-badge cert-badge-muted">concluído</span>
-            </div>
+        </a>
+        <a className="cert-card" href="/certificados/python-com-ia.pdf" target="_blank" rel="noopener">
+          <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
+          <div className="cert-body">
+            <p className="cert-name">Aperfeiçoamento em Python com IA</p>
+            <p className="cert-issuer">SENAC · Junho 2026</p>
+            <span className="cert-badge">↗ ver certificado</span>
+          </div>
+        </a>
+        <a className="cert-card" href="/certificados/power-bi-basico.pdf" target="_blank" rel="noopener">
+          <span className="cert-icon" data-tone="senac" aria-hidden="true">SEN</span>
+          <div className="cert-body">
+            <p className="cert-name">Power BI Básico</p>
+            <p className="cert-issuer">SENAC</p>
+            <span className="cert-badge">↗ ver certificado</span>
+          </div>
+        </a>
+        <a className="cert-card" href="https://www.udemy.com/certificate/UC-5e2facf7-8439-4609-9896-5974b2b34c22/" target="_blank" rel="noopener">
+          <span className="cert-icon" data-tone="udemy" aria-hidden="true">UD</span>
+          <div className="cert-body">
+            <p className="cert-name">Banco de Dados SQL do Zero ao Avançado</p>
+            <p className="cert-issuer">Udemy · Março 2026</p>
+            <span className="cert-badge">↗ ver certificado</span>
+          </div>
+        </a>
+        <div className="cert-card cert-card-static">
+          <span className="cert-icon" data-tone="cursoemvideo" aria-hidden="true">CV</span>
+          <div className="cert-body">
+            <p className="cert-name">Git e GitHub</p>
+            <p className="cert-issuer">Curso em Vídeo · Março 2024</p>
+            <span className="cert-badge cert-badge-muted">concluído</span>
           </div>
         </div>
-        <button
-          className="certs-toggle"
-          type="button"
-          aria-expanded={maisCursos}
-          aria-controls="certsExtras"
-          onClick={() => setMaisCursos(aberto => !aberto)}
-        >
-          {maisCursos ? 'Ocultar outros cursos' : 'Ver os outros 7 cursos'}
-          <span aria-hidden="true">{maisCursos ? '↑' : '↓'}</span>
-        </button>
-        <div className="certs-extras" id="certsExtras" hidden={!maisCursos}>
+      </div>
+      <button
+        className="certs-toggle"
+        type="button"
+        aria-expanded={maisCursos}
+        aria-controls="certsExtras"
+        onClick={() => setMaisCursos(aberto => !aberto)}
+      >
+        {maisCursos ? 'Ocultar outros cursos' : 'Ver os outros 7 cursos'}
+        <span aria-hidden="true">{maisCursos ? '↑' : '↓'}</span>
+      </button>
+      <div className="certs-extras" id="certsExtras" hidden={!maisCursos}>
         <p className="certs-more-title">Outros cursos e certificações</p>
         <div className="certs-grid certs-grid-compact">
           <a className="cert-card" href="https://www.udemy.com/certificate/UC-e48ea78b-fc7e-4b94-aa86-b176839190d6/" target="_blank" rel="noopener">
@@ -188,9 +185,9 @@ export function Certificates() {
             </div>
           </div>
         </div>
-        </div>
-        <ReadingShelf />
-      </section>
+      </div>
+      <ReadingShelf />
+    </section>
   );
 }
 
@@ -240,31 +237,30 @@ function Contador({ valor, casas = 0, sufixo = '' }) {
 }
 
 const aboutStats = [
-  { valor: 175, rotulo: 'Testes unitários no CantinaGO' },
-  { valor: 30.2, casas: 1, sufixo: '%', rotulo: 'Ganho de velocidade no atendimento' },
-  { valor: 6, rotulo: 'Meses de estágio Full Stack' },
-  { valor: projects.length, rotulo: 'Projetos no portfólio' },
+  { valor: 175, rotulo: 'testes unitários no CantinaGO' },
+  { valor: 30.2, casas: 1, sufixo: '%', rotulo: 'de aumento na velocidade de atendimento do CantinaGO' },
+  { valor: 6, rotulo: 'meses de estágio Full Stack na LacPoint' },
+  { valor: projects.length, rotulo: 'projetos no portfólio' },
 ];
 
 export function About() {
   return (
     <section id="about">
-        <p className="sec-label">Quem sou</p>
-        <h2 className="sec-title">Sobre <em>mim</em></h2>
-        <div className="about-grid">
-          <div className="about-text">
-            <p>Desenvolvo aplicações Full Stack com Node.js e Express no back-end, PostgreSQL no banco de dados e React na interface. Trabalho com arquitetura em camadas, testes automatizados e integração contínua.</p>
-            <p className="about-note">Mantenho meus projetos públicos no GitHub — os números atualizados de repositórios, estrelas e linguagens ficam na seção de atividade do GitHub mais abaixo.</p>
-          </div>
-          <div className="about-stats">
-            {aboutStats.map(({ valor, casas, sufixo, rotulo }) => (
-              <div className="stat-box" key={rotulo}>
-                <Contador valor={valor} casas={casas} sufixo={sufixo} />
-                <p className="stat-lbl">{rotulo}</p>
-              </div>
-            ))}
-          </div>
+      <h2 className="sec-title">Sobre</h2>
+      <div className="about-grid">
+        <div className="about-text">
+          <p className="about-lead">Trabalho com Node.js e Express no back-end, PostgreSQL no banco e React na interface. Organizo o código em camadas, escrevo testes e deixo a entrega no automático com integração contínua.</p>
+          <p className="about-note">Os projetos ficam públicos no GitHub. Os números de repositórios, estrelas e seguidores estão logo abaixo, na seção do GitHub.</p>
         </div>
-      </section>
+        <div className="about-stats">
+          {aboutStats.map(({ valor, casas, sufixo, rotulo }) => (
+            <div className="stat-box" key={rotulo}>
+              <Contador valor={valor} casas={casas} sufixo={sufixo} />
+              <p className="stat-lbl">{rotulo}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

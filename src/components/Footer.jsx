@@ -16,7 +16,7 @@ export function Footer() {
     <footer>
       <div className="footer-inner">
         <div className="footer-brand">
-          <a className="nav-logo" href="#hero">vinexfg</a>
+          <a className="nav-logo" href="#hero"><span className="nav-mark" aria-hidden="true">VA</span>Vinicius Almeida</a>
           <p>Desenvolvedor Full Stack com foco em Node.js, PostgreSQL e React.</p>
         </div>
         <ul className="footer-links">

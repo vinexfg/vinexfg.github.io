@@ -1,26 +1,33 @@
-import { HeroGrid } from './HeroGrid';
+import { HeroTerrain } from './HeroTerrain';
 
 export function Hero() {
   return (
-    <section id="hero">
-        <HeroGrid />
-        <div className="hero-copy">
-          <p className="hero-tag">Disponível para estágio ou júnior remoto</p>
-          <h1 className="hero-name"><span>Vinicius</span>{' '}<strong>Almeida</strong></h1>
-          <p className="hero-desc"><strong>Desenvolvedor Full Stack com foco em Node.js.</strong> Crio aplicações web com Express, PostgreSQL e React.</p>
+    <section id="hero" className="bleed">
+      <HeroTerrain />
+      <div className="hero-inner">
+        <div className="hero-main">
+          <h1 className="hero-name">
+            <span className="hero-line"><span>Vinicius</span></span>
+            <span className="hero-line hero-line-out"><span>Almeida</span></span>
+          </h1>
+          <p className="hero-desc"><strong>Desenvolvedor Full Stack</strong> em Node.js, Express, PostgreSQL e React. Desde 2023 faço sites, sistemas e automações para pequenos negócios e profissionais.</p>
           <div className="hero-ctas">
-            <a href="#projects" className="btn btn-primary">Ver projetos</a>
+            <a href="#projects" className="btn btn-primary">Ver projetos <span className="btn-arrow" aria-hidden="true">→</span></a>
             <a href="/curriculo/curriculo-vinicius-almeida.pdf" className="btn btn-outline" download>Baixar currículo</a>
           </div>
         </div>
-        <div className="hero-visual">
-          <div className="avatar-ring">
+        <figure className="hero-portrait">
+          <div className="hero-frame">
             <img className="avatar-photo" src="/assets/retrato/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560" decoding="async" fetchpriority="high"/>
           </div>
-        </div>
-        <span className="grain" aria-hidden="true" />
-        <span className="hero-frame" aria-hidden="true" />
-        <span className="hero-edge" aria-hidden="true" />
-      </section>
+          <span className="hero-status"><i aria-hidden="true" />Disponível para estágio ou vaga júnior remota</span>
+        </figure>
+        <ul className="hero-meta" aria-label="Resumo">
+          <li>Freelance desde 2023</li>
+          <li>Eng. de Software, Estácio</li>
+          <li>Brasil</li>
+        </ul>
+      </div>
+    </section>
   );
 }

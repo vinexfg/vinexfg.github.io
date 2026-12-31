@@ -4,29 +4,28 @@ import { Gallery, ImageDialog } from './Gallery';
 
 function ProjectCard({ project, onOpen }) {
   return (
-    <article className={project.featured ? 'project-card project-card-featured' : 'project-card'}>
-      <div className="project-copy">
-        <div className="project-header">
-          <h3 className="project-name">{project.name}</h3>
-          {project.links.length > 0 && (
-            <div className="project-links">
-              {project.links.map(({ href, label }) => (
-                href.startsWith('/')
-                  ? <a className="project-link" key={href} href={href}>{label}</a>
-                  : <a className="project-link" key={href} href={href} target="_blank" rel="noopener">{label}</a>
-              ))}
-            </div>
-          )}
-        </div>
-        {project.result && <p className="project-result"><strong>{project.result}</strong></p>}
-        {project.contribution && <p className="project-contribution"><strong>Minha contribuição</strong> {project.contribution}</p>}
-        {!project.featured && project.images && <Gallery images={project.images} onOpen={onOpen} />}
-        <p className="project-desc">{project.description}</p>
-        <div className="project-tags">
-          {project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}
-        </div>
+    <article className={project.featured ? 'proj proj-featured' : 'proj'}>
+      <div className="proj-media">
+        <Gallery images={project.images} onOpen={onOpen} eager={!!project.featured} />
       </div>
-      {project.featured && <Gallery images={project.images} onOpen={onOpen} eager />}
+      <div className="proj-body">
+        <h3 className="proj-name">{project.name}</h3>
+        {project.result && <p className="proj-result">{project.result}</p>}
+        {project.contribution && <p className="proj-contrib"><strong>Minha contribuição</strong> {project.contribution}</p>}
+        <p className="proj-desc">{project.description}</p>
+        <ul className="proj-tags">
+          {project.tags.map(tag => <li className="tag" key={tag}>{tag}</li>)}
+        </ul>
+        {project.links.length > 0 && (
+          <div className="proj-links">
+            {project.links.map(({ href, label }) => (
+              href.startsWith('/')
+                ? <a className="project-link" key={href} href={href}>{label}</a>
+                : <a className="project-link" key={href} href={href} target="_blank" rel="noopener">{label}</a>
+            ))}
+          </div>
+        )}
+      </div>
     </article>
   );
 }
@@ -47,10 +46,9 @@ export function Projects() {
 
   return (
     <section id="projects">
-      <p className="sec-label">Portfólio</p>
-      <h2 className="sec-title">Projetos no <em>GitHub</em></h2>
-      <p className="projects-note">Capturas com dados fictícios de demonstração.</p>
-      <div className="projects-grid">
+      <h2 className="sec-title">Projetos</h2>
+      <p className="sec-lead">Sistemas, sites e ferramentas que construí ou ajudei a construir. As capturas usam dados fictícios de demonstração.</p>
+      <div className="projects-list">
         {projects.map(project => <ProjectCard key={project.name} project={project} onOpen={openImage} />)}
       </div>
       <ImageDialog image={image} onClose={closeImage} />

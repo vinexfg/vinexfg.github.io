@@ -1,7 +1,28 @@
 import { useEffect } from 'react';
 
-// Elementos que ganham o fade-in ao se aproximarem da tela.
-const SELETOR = 'main > section > *';
+// Elementos que ganham a entrada ao se aproximarem da tela. Os containers de
+// lista ficam de fora: quem entra em cascata são os itens de dentro deles.
+const SELETOR = [
+  'main > section > *',
+  '.proj',
+  '.experience-item',
+  '.skill-card',
+  '.cert-card',
+  '.reading-now-list > li',
+  '.reading-shelf .reading-head',
+  '.reading-shelf .reading-takeaway',
+  '.reading-shelf .reading-controls',
+].join(',');
+
+const CONTAINERS = new Set([
+  'projects-list',
+  'experience-list',
+  'skills-grid',
+  'certs-grid',
+  'certs-extras',
+  'reading-shelf',
+  'reading-now-list',
+]);
 
 export function ScrollReveal() {
   useEffect(() => {
@@ -12,9 +33,11 @@ export function ScrollReveal() {
         elemento.tagName !== 'CANVAS' &&
         elemento.tagName !== 'DIALOG' &&
         !elemento.hidden &&
+        !elemento.closest('[hidden]') &&
         !elemento.classList.contains('sr-only') &&
         !elemento.hasAttribute('data-no-reveal') &&
-        getComputedStyle(elemento).display !== 'contents'
+        getComputedStyle(elemento).display !== 'contents' &&
+        !Array.from(elemento.classList).some((classe) => CONTAINERS.has(classe))
     );
     if (!alvos.length) return;
 
@@ -23,7 +46,7 @@ export function ScrollReveal() {
       const pai = elemento.parentElement;
       const indice = porPai.get(pai) || 0;
       porPai.set(pai, indice + 1);
-      elemento.style.setProperty('--reveal-delay', `${Math.min(indice, 2) * 70}ms`);
+      elemento.style.setProperty('--reveal-delay', `${Math.min(indice, 3) * 65}ms`);
       elemento.classList.add('reveal');
     }
 

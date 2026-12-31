@@ -80,7 +80,7 @@ export function Navigation() {
   return (
     <nav aria-label="Navegação principal" onKeyDown={handleKey}>
       <div className="nav-inner">
-        <a className="nav-logo" href="#hero">vinexfg</a>
+        <a className="nav-logo" href="#hero"><span className="nav-mark" aria-hidden="true">VA</span>Vinicius Almeida</a>
         <ul className="nav-links" id="navLinks" data-open={menuOpen ? '' : undefined}>
           {sections.map(({href, label, mobile}) => (
             <li key={href} data-mobile={mobile ? '' : undefined}>

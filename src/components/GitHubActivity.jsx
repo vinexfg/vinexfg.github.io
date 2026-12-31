@@ -123,8 +123,7 @@ export function GitHubActivity() {
 
   return (
     <section id="github" aria-labelledby="github-title">
-      <p className="sec-label">No código</p>
-      <h2 className="sec-title" id="github-title">Atividade no <em>GitHub</em></h2>
+      <h2 className="sec-title" id="github-title">GitHub</h2>
       <p className="gh-lead">Números reais, direto da API pública do GitHub.</p>
       <p className="sr-only" aria-live="polite">{anuncio}</p>
 

@@ -5,6 +5,19 @@ const SIZES_SINGLE = `${MOBILE_SIZE}, (max-width: 1200px) 42vw, 510px`;
 const SIZES_PAIR = `${MOBILE_SIZE}, (max-width: 1200px) 20vw, 245px`;
 const SIZES_FEATURED = `${MOBILE_SIZE}, (max-width: 1200px) 52vw, 630px`;
 
+// No celular (toque, tela estreita ou economia de dados), o vídeo não toca
+// sozinho: fica o pôster e o botão de play. Assim os MP4 de abertura não
+// baixam na primeira visita.
+function modoLeve() {
+  if (typeof window === 'undefined') return false;
+  const toque = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
+  const telaPequena = window.matchMedia?.('(max-width: 760px)').matches ?? false;
+  const economia =
+    (window.matchMedia?.('(prefers-reduced-data: reduce)').matches ?? false) ||
+    (typeof navigator !== 'undefined' && navigator.connection?.saveData === true);
+  return toque || telaPequena || economia;
+}
+
 function buildSrcSet(image) {
   const base = image.src.replace(/\.webp$/, '');
   const candidates = [];
@@ -17,6 +30,7 @@ function buildSrcSet(image) {
 export function Gallery({ images, onOpen, eager }) {
   const sizes = eager ? SIZES_FEATURED : images.length > 1 ? SIZES_PAIR : SIZES_SINGLE;
   const reduceMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const leve = modoLeve();
 
   return (
     <div className={images.length > 1 ? 'project-gallery' : undefined}>
@@ -30,11 +44,12 @@ export function Gallery({ images, onOpen, eager }) {
                 poster={image.src}
                 width={image.width}
                 height={image.height}
-                autoPlay={!reduceMotion}
+                autoPlay={!reduceMotion && !leve}
+                preload={leve ? 'none' : 'metadata'}
                 muted
                 loop
                 playsInline
-                controls={reduceMotion}
+                controls={reduceMotion || leve}
                 aria-label={image.alt}
               />
             </div>
@@ -57,7 +72,7 @@ export function Gallery({ images, onOpen, eager }) {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              loading={eager ? 'eager' : 'lazy'}
+              loading={eager && !leve ? 'eager' : 'lazy'}
               decoding="async"
             />
             <span className="project-image-zoom">Ampliar imagem</span>

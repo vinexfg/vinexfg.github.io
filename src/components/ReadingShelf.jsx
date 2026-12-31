@@ -189,6 +189,7 @@ export function ReadingShelf() {
         aria-label={`Leituras técnicas, livro ${active + 1} de ${total}: ${books[active].title}`}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
+        onPointerCancel={() => { dragStart.current = null; }}
         onKeyDown={event => {
           if (event.key === 'ArrowLeft') {
             event.preventDefault();

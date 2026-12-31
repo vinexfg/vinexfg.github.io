@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 // Efeitos que seguem o ponteiro: tilt 3D + brilho nas mídias de projeto,
 // brilho nos cards e uma paralaxe leve no hero. Só roda com mouse fino e
-// desliga sozinho com "reduzir movimento" ligado.
+// desliga sozinho com "reduzir movimento" ligado (no celular nem escuta).
 const MIDIA = '.project-image-link, .project-video-frame';
 const BRILHO = '.cert-card:not(.cert-card-static), .reading-now-card';
 
@@ -13,6 +13,8 @@ export function PointerFX() {
     let tilt = null;
     let brilho = null;
     let hero = null;
+
+    const ativo = () => fino.matches && !menosMovimento.matches;
 
     function limparTilt() {
       if (!tilt) return;
@@ -42,7 +44,7 @@ export function PointerFX() {
 
     function mover(evento) {
       if (evento.pointerType === 'touch') return;
-      if (!fino.matches || menosMovimento.matches) {
+      if (!ativo()) {
         limpar();
         return;
       }
@@ -97,15 +99,31 @@ export function PointerFX() {
       limpar();
     }
 
-    document.addEventListener('pointermove', mover, { passive: true });
-    document.documentElement.addEventListener('pointerleave', sairJanela);
-    window.addEventListener('blur', sairJanela);
-
-    return () => {
+    function desligar() {
       document.removeEventListener('pointermove', mover);
       document.documentElement.removeEventListener('pointerleave', sairJanela);
       window.removeEventListener('blur', sairJanela);
       limpar();
+    }
+
+    function ligar() {
+      if (!ativo()) {
+        desligar();
+        return;
+      }
+      document.addEventListener('pointermove', mover, { passive: true });
+      document.documentElement.addEventListener('pointerleave', sairJanela);
+      window.addEventListener('blur', sairJanela);
+    }
+
+    ligar();
+    fino.addEventListener('change', ligar);
+    menosMovimento.addEventListener('change', ligar);
+
+    return () => {
+      desligar();
+      fino.removeEventListener('change', ligar);
+      menosMovimento.removeEventListener('change', ligar);
     };
   }, []);
 

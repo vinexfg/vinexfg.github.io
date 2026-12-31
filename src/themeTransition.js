@@ -62,6 +62,11 @@ export function blobFrames(x, y, w, h) {
 const prefersReducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+// No celular, a troca usa só o esmaecimento de cor: a animação com caminho
+// (clip-path) por cima de uma foto da página inteira pesa em aparelho fraco.
+const prefereFadeSimples = () =>
+  window.matchMedia?.('(max-width: 760px), (hover: none), (pointer: coarse)').matches ?? false;
+
 /**
  * Executa `apply` (que precisa atualizar o DOM de forma síncrona) dentro de
  * uma revelação líquida centrada em (x, y). Sem View Transitions, cai num
@@ -69,7 +74,7 @@ const prefersReducedMotion = () =>
  */
 export function liquidSwitch(x, y, apply) {
   const root = document.documentElement;
-  if (!document.startViewTransition || prefersReducedMotion()) {
+  if (!document.startViewTransition || prefersReducedMotion() || prefereFadeSimples()) {
     root.classList.add('theme-fade');
     apply();
     window.setTimeout(() => root.classList.remove('theme-fade'), 600);

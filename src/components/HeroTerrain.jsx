@@ -17,7 +17,7 @@ export function HeroTerrain() {
     if (!canvas || !host || !ctx) return;
 
     const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = 1;
     let largura = 0;
     let altura = 0;
     let raf = 0;
@@ -33,6 +33,9 @@ export function HeroTerrain() {
       const caixa = host.getBoundingClientRect();
       largura = Math.max(1, caixa.width);
       altura = Math.max(1, caixa.height);
+      // No celular, um pixel de canvas vale 1,5 (em vez de 2): a linha fina
+      // continua nítida e o desenho fica bem mais leve.
+      dpr = Math.min(window.devicePixelRatio || 1, largura < 768 ? 1.5 : 2);
       canvas.width = Math.round(largura * dpr);
       canvas.height = Math.round(altura * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -46,14 +49,19 @@ export function HeroTerrain() {
       const focoX = largura * 0.17;
       const focoY = altura * 0.26;
 
-      for (let i = 0; i < LINHAS; i++) {
-        const p = i / (LINHAS - 1);
+      // Em tela estreita, menos linhas e pontos mais espaçados: mesmo
+      // relevo, menos trabalho por quadro.
+      const linhas = largura < 768 ? 16 : LINHAS;
+      const passo = largura < 768 ? 18 : PASSO;
+
+      for (let i = 0; i < linhas; i++) {
+        const p = i / (linhas - 1);
         const base = altura * (0.26 + 0.78 * p);
         const amp = 5 + 32 * p;
         const alfa = 0.07 + 0.22 * p;
 
         ctx.beginPath();
-        for (let x = -24; x <= largura + 24; x += PASSO) {
+        for (let x = -24; x <= largura + 24; x += passo) {
           const u = x / largura;
           let y = base
             + amp * Math.sin(u * 5.1 + t * 0.32 + i * 0.44)
@@ -138,7 +146,11 @@ export function HeroTerrain() {
 
     const naTela = new IntersectionObserver(([entrada]) => {
       visivel = entrada.isIntersecting;
-    }, { threshold: 0 });
+      // Fora da tela, o desenho para de verdade: no celular isso poupa
+      // bateria enquanto a pessoa rola o resto da página.
+      if (visivel) iniciar();
+      else parar();
+    }, { threshold: 0, rootMargin: '80px 0px' });
     naTela.observe(host);
 
     if (menosMovimento.addEventListener) menosMovimento.addEventListener('change', mudarMovimento);

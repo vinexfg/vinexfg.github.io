@@ -238,7 +238,7 @@ function Contador({ valor, casas = 0, sufixo = '' }) {
 
 const aboutStats = [
   { valor: 175, rotulo: 'testes unitários no CantinaGO' },
-  { valor: 30.2, casas: 1, sufixo: '%', rotulo: 'de aumento na velocidade de atendimento do CantinaGO' },
+  { valor: 1, rotulo: 'fatura por pedido no NexusCoreERP: o banco impede cobrança duplicada' },
   { valor: 6, rotulo: 'meses de estágio Full Stack na LacPoint' },
   { valor: projects.length, rotulo: 'projetos no portfólio' },
 ];

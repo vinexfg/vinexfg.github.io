@@ -18,7 +18,7 @@ export function Contact() {
         <span className="grain" aria-hidden="true" />
         <div className="contact-info">
           <h2 className="sec-title" id="contact-title">Vamos conversar?</h2>
-          <p>Estou aberto a vagas, freelas e colaborações.</p>
+          <p>Estou aberto a estágio, vaga júnior, freelas e colaborações. Remoto ou presencial em Natal/RN.</p>
           <div className="contact-links">
             <a className="btn btn-primary" href={contactMailto}>
               <svg className="btn-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

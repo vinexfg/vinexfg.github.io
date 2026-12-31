@@ -249,7 +249,7 @@ export function About() {
       <h2 className="sec-title">Sobre</h2>
       <div className="about-grid">
         <div className="about-text">
-          <p className="about-lead">Trabalho com Node.js e Express no back-end, PostgreSQL no banco e React na interface. Organizo o código em camadas, escrevo testes e deixo a entrega no automático com integração contínua.</p>
+          <p className="about-lead">Sou Vinicius Almeida, desenvolvedor Full Stack. Trabalho com Node.js e Express no back-end, PostgreSQL no banco e React na interface. Organizo o código em camadas, escrevo testes e deixo a entrega no automático com integração contínua.</p>
           <p className="about-note">Os projetos ficam públicos no GitHub. Os números de repositórios, estrelas e seguidores estão logo abaixo, na seção do GitHub.</p>
         </div>
         <div className="about-stats">

@@ -20,7 +20,7 @@ export function Hero() {
           <div className="hero-frame">
             <img className="avatar-photo" src="/assets/retrato/vinicius-almeida.webp" alt="Foto de Vinicius Almeida" width="560" height="560" decoding="async" fetchpriority="high"/>
           </div>
-          <span className="hero-status"><i aria-hidden="true" />Disponível para estágio ou vaga júnior remota</span>
+          <span className="hero-status"><i aria-hidden="true" />Disponível para estágio ou vaga júnior · remoto ou presencial em Natal/RN</span>
         </figure>
         <ul className="hero-meta" aria-label="Resumo">
           <li>Freelance desde 2023</li>

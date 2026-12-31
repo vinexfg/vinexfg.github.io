@@ -1,7 +1,7 @@
 export const projects = [
   {
     "name": "NexusCoreERP",
-    "description": "ERP web em TypeScript estrito para catálogo, estoque, clientes, pedidos e faturamento em reais. O pedido baixa os saldos e registra as movimentações na mesma transação, e a emissão da fatura pode ser repetida sem duplicar.",
+    "description": "Reúne catálogo, estoque, clientes, pedidos e faturamento em um só painel. Cada pedido baixa o estoque e registra a movimentação no mesmo instante, sem saldo divergente. A fatura pode ser emitida de novo sem duplicar cobrança.",
     "links": [
       {
         "href": "/projeto/nexus-core-erp/",
@@ -34,7 +34,7 @@ export const projects = [
   },
   {
     "name": "Backup Restore Checker",
-    "description": "Restaura backups em um ambiente PostgreSQL isolado e verifica se há registros ausentes. O painel mostra a execução e a duração de cada etapa.",
+    "description": "Mostra se um backup realmente volta. Restaura a cópia em um ambiente separado, sem tocar no banco em uso, e aponta registros ausentes. O painel exibe cada etapa e seu tempo, para a equipe confiar na cópia antes de precisar dela.",
     "links": [
       {
         "href": "/projeto/backup-restore-checker/",
@@ -62,7 +62,7 @@ export const projects = [
   },
   {
     "name": "Green Signal",
-    "description": "Monitor de disponibilidade e latência de sites e APIs. Um worker em processo separado verifica cada endereço, valida a resposta JSON, abre um incidente após duas falhas seguidas e avisa por e-mail ou Telegram quando o monitor cai e quando volta.",
+    "description": "Avisa quando um site ou API cai, antes que o cliente perceba. Exige duas falhas seguidas para abrir um incidente e evitar alarme falso. O alerta chega por e-mail ou Telegram quando o serviço cai e quando volta ao ar.",
     "links": [
       {
         "href": "/projeto/green-signal/",
@@ -94,7 +94,7 @@ export const projects = [
   },
   {
     "name": "Turiste pelo RN",
-    "description": "Projeto freela (sob demanda): portal de turismo do Rio Grande do Norte. Reúne notícias, agenda, destinos, gastronomia e experiências, com busca animada em todo o site, clima de cinco cidades, gostei e comentários moderados, painel de redação e API própria em PHP.",
+    "description": "Portal de turismo do Rio Grande do Norte que reúne notícias, agenda, destinos, gastronomia e experiências. O visitante planeja a viagem, consulta o clima de cinco cidades e salva o que gostou. A redação publica e modera conteúdo pelo próprio painel.",
     "links": [
       {
         "href": "https://turistepelorn.com.br",
@@ -123,7 +123,7 @@ export const projects = [
   },
   {
     "name": "Oficina Aurora",
-    "description": "ERP web para a Oficina Aurora, oficina mecânica fictícia. Organiza clientes, veículos, orçamentos e ordens de serviço, com reserva de peças na aprovação e baixa no estoque ao concluir o serviço.",
+    "description": "Organiza o dia a dia de uma oficina mecânica: clientes, veículos, orçamentos e ordens de serviço. O orçamento aprovado reserva as peças, e a conclusão do serviço dá baixa no estoque. Assim a oficina não promete peça que não tem.",
     "links": [
       {
         "href": "/projeto/erp-oficina/",
@@ -150,7 +150,7 @@ export const projects = [
   },
   {
     "name": "DenteFácil",
-    "description": "Sistema full stack de gestão para clínica odontológica com autenticação JWT, controle de usuários, geração de relatórios e deploy no Railway.",
+    "description": "Reúne pacientes, consultas e relatórios de uma clínica odontológica em um só sistema. Cada usuário acessa só o que lhe cabe, e a equipe vê no painel os pacientes, as consultas do dia e os cadastros recentes.",
     "links": [
       {
         "href": "/projeto/dentefacil/",
@@ -182,7 +182,7 @@ export const projects = [
   },
   {
     "name": "Biblioteca Floca",
-    "description": "Aplicativo desktop em Python/Tkinter para empréstimos de biblioteca: cadastro com máscaras, busca e filtros por status, renovação, importação/exportação de CSV e backups rotacionados. Coberto por 22 testes automatizados.",
+    "description": "Controla os empréstimos de uma biblioteca em uma tela só: cadastro, busca, renovação e filtros por status. Exporta e importa listas e mantém cópias de segurança rotacionadas, para o acervo nunca se perder. Os fluxos principais são cobertos por testes automatizados.",
     "links": [
       {
         "href": "/projeto/biblioteca-floca/",
@@ -211,7 +211,7 @@ export const projects = [
   },
   {
     "name": "CantinaGO",
-    "description": "Sistema full stack de pedidos para cantina escolar desenvolvido em equipe. Clean Architecture com 175 testes unitários, CI/CD via GitHub Actions, notificações em tempo real com SSE e deploy automático no Render + Vercel.",
+    "description": "Agiliza os pedidos da cantina escolar. O aluno faz o pedido pelo celular e a cozinha recebe na hora, sem fila nem papel. O pedido avança em tempo real e os avisos atendem leitores de tela; a equipe acompanha cada pedido até ficar pronto.",
     "links": [
       {
         "href": "/projeto/cantinago/",
@@ -248,7 +248,7 @@ export const projects = [
   },
   {
     "name": "Airsoft Ops",
-    "description": "Painel full-stack para gestão de equipamentos, compras, estoque e manutenção de airsoft. A versão nuvem usa Supabase com autenticação por e-mail e senha, RLS por operador e transações para compras e baixas; o piloto desktop roda com Electron e PostgreSQL embarcado.",
+    "description": "Controla equipamentos, compras, estoque e manutenção de airsoft em um só lugar. Cada operador vê e altera só o que é seu, e as compras e baixas de estoque não deixam saldo errado. Funciona na nuvem ou no desktop, com banco local.",
     "links": [
       {
         "href": "/projeto/airsoft-ops/",

@@ -41,12 +41,14 @@ export function ScrollReveal() {
     );
     if (!alvos.length) return;
 
+    // No celular a cascata é mais curta para a seção terminar de entrar logo.
+    const passo = window.matchMedia('(max-width: 760px)').matches ? 45 : 65;
     const porPai = new Map();
     for (const elemento of alvos) {
       const pai = elemento.parentElement;
       const indice = porPai.get(pai) || 0;
       porPai.set(pai, indice + 1);
-      elemento.style.setProperty('--reveal-delay', `${Math.min(indice, 3) * 65}ms`);
+      elemento.style.setProperty('--reveal-delay', `${Math.min(indice, 3) * passo}ms`);
       elemento.classList.add('reveal');
     }
 

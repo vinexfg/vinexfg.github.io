@@ -32,6 +32,7 @@ function buildSrcSet(image) {
 function ProjectVideo({ image, sizes }) {
   const [ativo, setAtivo] = useState(false);
   const [tocando, setTocando] = useState(false);
+  const frameRef = useRef(null);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -39,6 +40,19 @@ function ProjectVideo({ image, sizes }) {
     const video = videoRef.current;
     if (!video) return;
     video.play().catch(() => setTocando(false));
+  }, [ativo]);
+
+  // Vídeo tocando fora da tela continua decodificando à toa: pausa ao sair.
+  useEffect(() => {
+    if (!ativo) return;
+    const frame = frameRef.current;
+    if (!frame || !('IntersectionObserver' in window)) return;
+    const observador = new IntersectionObserver(([entrada]) => {
+      const video = videoRef.current;
+      if (video && !entrada.isIntersecting && !video.paused) video.pause();
+    }, { threshold: 0 });
+    observador.observe(frame);
+    return () => observador.disconnect();
   }, [ativo]);
 
   function alternar() {
@@ -54,7 +68,7 @@ function ProjectVideo({ image, sizes }) {
   }
 
   return (
-    <div className="project-video-frame">
+    <div className="project-video-frame" ref={frameRef}>
       {ativo ? (
         <video
           ref={videoRef}

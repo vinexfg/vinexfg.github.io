@@ -99,7 +99,7 @@ function slideStyle(offset) {
     transform: [
       'translate(-50%, -50%)',
       `perspective(${PERSPECTIVE}px)`,
-      `translateX(${offset * SPACING}%)`,
+      `translateX(calc(${offset * SPACING}% + var(--drag, 0px)))`,
       `translateZ(${offset === 0 ? 60 : -depth * 160}px)`,
       `rotateY(${offset === 0 ? 0 : (offset < 0 ? 1 : -1) * ROTATION}deg)`,
       `scale(${offset === 0 ? 1.04 : 1 - depth * 0.06})`,
@@ -113,21 +113,66 @@ function slideStyle(offset) {
 export function ReadingShelf() {
   const [active, setActive] = useState(0);
   const total = books.length;
-  const dragStart = useRef(null);
+  const stageRef = useRef(null);
+  const arraste = useRef(null);
+  const suprimir = useRef(false);
+  const quadro = useRef(0);
 
   const go = useCallback((step) => {
     setActive(current => (current + step + total) % total);
   }, [total]);
 
-  function handlePointerDown(event) {
-    dragStart.current = event.clientX;
+  // Arraste ao vivo: as capas acompanham o dedo (ou o mouse) pela variável
+  // --drag e, ao soltar, encaixam no livro anterior ou no próximo.
+  function pintarArraste() {
+    if (quadro.current) return;
+    quadro.current = requestAnimationFrame(() => {
+      quadro.current = 0;
+      stageRef.current?.style.setProperty('--drag', `${arraste.current?.delta ?? 0}px`);
+    });
   }
 
-  function handlePointerUp(event) {
-    if (dragStart.current === null) return;
-    const delta = event.clientX - dragStart.current;
-    dragStart.current = null;
-    if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
+  function handlePointerDown(event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    arraste.current = { id: event.pointerId, x: event.clientX, y: event.clientY, delta: 0, ativo: false };
+  }
+
+  function handlePointerMove(event) {
+    const atual = arraste.current;
+    if (!atual || event.pointerId !== atual.id) return;
+    const dx = event.clientX - atual.x;
+    const dy = event.clientY - atual.y;
+    if (!atual.ativo) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      // Gesto mais vertical que horizontal é rolagem da página: solta o palco.
+      if (Math.abs(dy) > Math.abs(dx)) {
+        arraste.current = null;
+        return;
+      }
+      atual.ativo = true;
+      stageRef.current?.classList.add('is-dragging');
+    }
+    atual.delta = dx;
+    pintarArraste();
+  }
+
+  function encerrarArraste(event) {
+    const atual = arraste.current;
+    if (!atual || (event && event.pointerId !== atual.id)) return;
+    arraste.current = null;
+    cancelAnimationFrame(quadro.current);
+    quadro.current = 0;
+    const palco = stageRef.current;
+    if (palco) {
+      palco.style.setProperty('--drag', '0px');
+      palco.classList.remove('is-dragging');
+    }
+    if (atual.ativo) {
+      // O clique que vem depois do toque não deve trocar o livro de novo.
+      suprimir.current = true;
+      window.setTimeout(() => { suprimir.current = false; }, 80);
+      if (Math.abs(atual.delta) > 40) go(atual.delta < 0 ? 1 : -1);
+    }
   }
 
   return (
@@ -183,13 +228,15 @@ export function ReadingShelf() {
       </div>
 
       <div
+        ref={stageRef}
         className="reading-stage"
         role="group"
         aria-roledescription="carrossel"
         aria-label={`Leituras técnicas, livro ${active + 1} de ${total}: ${books[active].title}`}
         onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={() => { dragStart.current = null; }}
+        onPointerMove={handlePointerMove}
+        onPointerUp={encerrarArraste}
+        onPointerCancel={encerrarArraste}
         onKeyDown={event => {
           if (event.key === 'ArrowLeft') {
             event.preventDefault();
@@ -219,6 +266,10 @@ export function ReadingShelf() {
               aria-hidden={Math.abs(offset) > 2 || undefined}
               tabIndex={isActive ? 0 : -1}
               onClick={event => {
+                if (suprimir.current) {
+                  event.preventDefault();
+                  return;
+                }
                 if (isActive) return;
                 event.preventDefault();
                 setActive(index);

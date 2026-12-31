@@ -36,12 +36,24 @@ export function Navigation() {
       setActiveId(current);
     }
 
+    // Um cálculo por quadro, no máximo: a rolagem no celular não lê o
+    // layout várias vezes por evento.
+    let raf = 0;
+    function agendar() {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        updateActive();
+      });
+    }
+
     updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    window.addEventListener('resize', updateActive);
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
     return () => {
-      window.removeEventListener('scroll', updateActive);
-      window.removeEventListener('resize', updateActive);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', agendar);
+      window.removeEventListener('resize', agendar);
     };
   }, []);
 

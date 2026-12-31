@@ -25,6 +25,10 @@ export function HeroTerrain() {
     let visivel = true;
     let t = 0;
     let anterior = 0;
+    let ultimoDesenho = 0;
+    let leve = false;
+    let linhas = LINHAS;
+    let passo = PASSO;
 
     const alvo = { x: 0.74, y: 0.44 };
     const suave = { x: 0.74, y: 0.44 };
@@ -35,7 +39,10 @@ export function HeroTerrain() {
       altura = Math.max(1, caixa.height);
       // No celular, um pixel de canvas vale 1,5 (em vez de 2): a linha fina
       // continua nítida e o desenho fica bem mais leve.
-      dpr = Math.min(window.devicePixelRatio || 1, largura < 768 ? 1.5 : 2);
+      leve = largura < 768;
+      linhas = leve ? 12 : LINHAS;
+      passo = leve ? 20 : PASSO;
+      dpr = Math.min(window.devicePixelRatio || 1, leve ? 1.5 : 2);
       canvas.width = Math.round(largura * dpr);
       canvas.height = Math.round(altura * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -51,8 +58,6 @@ export function HeroTerrain() {
 
       // Em tela estreita, menos linhas e pontos mais espaçados: mesmo
       // relevo, menos trabalho por quadro.
-      const linhas = largura < 768 ? 16 : LINHAS;
-      const passo = largura < 768 ? 18 : PASSO;
 
       for (let i = 0; i < linhas; i++) {
         const p = i / (linhas - 1);
@@ -89,6 +94,10 @@ export function HeroTerrain() {
         anterior = agora;
         return;
       }
+      // No celular o desenho roda a ~30 quadros por segundo: o ondular é
+      // lento, então o olho não nota a diferença e a bateria agradece.
+      if (leve && agora - ultimoDesenho < 31) return;
+      ultimoDesenho = agora;
       const delta = anterior ? Math.min(agora - anterior, 50) : 16;
       anterior = agora;
       t += delta / 1000;
